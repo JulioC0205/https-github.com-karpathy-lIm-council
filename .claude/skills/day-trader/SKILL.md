@@ -24,7 +24,7 @@ Recuérdalas cuando el usuario plantee una operación que las incumpla:
 Usa el script en lugar de calcular de cabeza:
 
 ```bash
-python3 scripts/position_size.py --cuenta 10000 --riesgo 1 --entrada 50.20 --stop 49.80 --objetivo 51.00
+python3 .claude/skills/day-trader/scripts/position_size.py --cuenta 10000 --riesgo 1 --entrada 50.20 --stop 49.80 --objetivo 51.00
 ```
 
 Opciones: `--cuenta` (capital), `--riesgo` (% por operación), `--entrada`, `--stop`, `--objetivo` (opcional), `--multiplicador` (valor por punto, para futuros; por defecto 1).
