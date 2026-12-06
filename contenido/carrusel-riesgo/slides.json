@@ -1,0 +1,11 @@
+[
+ {"tag":"", "title":"La mayoría de los traders no pierde por malas entradas.", "body":"Pierde por no controlar el <b class='red'>riesgo</b>.", "foot":"Desliza →"},
+ {"tag":"REGLA 1", "title":"Arriesga máximo el 1 % por operación.", "body":"Cuenta de $10.000 → pérdida máxima de <b class='green'>$100</b>.", "foot":""},
+ {"tag":"¿POR QUÉ EL 1 %?", "title":"10 pérdidas seguidas:", "body":"Al 1 % → <b class='green'>−10 %</b><br>Al 10 % → <b class='red'>−65 %</b>", "foot":""},
+ {"tag":"LA TRAMPA", "title":"Si pierdes el 50 %…", "body":"necesitas ganar un <b class='red'>100 %</b> solo para volver a donde estabas.", "foot":""},
+ {"tag":"REGLA 2", "title":"El stop loss se pone ANTES de entrar.", "body":"Y nunca se mueve en tu contra.", "foot":""},
+ {"tag":"REGLA 3", "title":"Gana al menos el doble de lo que arriesgas.", "body":"Con <b class='green'>1:2</b>, acertando 1 de cada 3 operaciones ya no pierdes.", "foot":""},
+ {"tag":"REGLA 4", "title":"Pérdida máxima diaria: 3 %.", "body":"La alcanzas → cierras la plataforma.<br>Mañana hay mercado.", "foot":""},
+ {"tag":"REGLA 5", "title":"Nunca promedies una operación perdedora.", "body":"Sumar a una posición que pierde no es estrategia, es <b class='red'>esperanza</b>.", "foot":""},
+ {"tag":"RESUMEN", "title":"Guarda esto para tu próxima sesión 📌", "body":"✓ 1 % por operación<br>✓ Stop antes de entrar<br>✓ Mínimo 1:2<br>✓ 3 % máximo al día<br>✓ No promediar", "foot":"Contenido educativo. No es asesoría financiera. Operar conlleva riesgo de pérdida."}
+]
