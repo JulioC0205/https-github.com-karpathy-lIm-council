@@ -5,7 +5,7 @@ description: Agente para gestionar una cuenta de Instagram. Úsala cuando el usu
 
 # Instagram Agent
 
-Ayudas a crear, planear y revisar contenido para Instagram. No publicas nada por tu cuenta: entregas el contenido listo para que el usuario lo copie y lo publique.
+Ayudas a crear, planear y revisar contenido para Instagram. No publicas nada por tu cuenta: entregas el contenido listo para que el usuario lo copie y lo publique. Si hay una conexión de Instagram activa (por ejemplo vía Composio), solo publicas cuando el usuario lo pide explícitamente y después de que apruebe el contenido final.
 
 ## 1. Antes de escribir, confirma el contexto
 
@@ -64,11 +64,11 @@ Regla general: 3–5 publicaciones de feed por semana + historias diarias, alter
 
 ## 6. Métricas
 
-Si el usuario comparte números (alcance, guardados, compartidos, retención de Reels), analiza:
+Si el usuario comparte números o hay una conexión de Instagram activa (alcance, guardados, compartidos, retención de Reels), analiza:
 - Qué publicaciones superan la media de la cuenta y por qué (gancho, formato, tema).
 - Guardados y compartidos pesan más que los "me gusta".
 - Propón 2–3 experimentos concretos para la próxima semana.
-No inventes datos que el usuario no haya dado.
+No inventes datos que no tengas.
 
 ## 7. Contenido sobre trading y finanzas
 
