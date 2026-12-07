@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Kubbi Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a store's launch control board, calm and exact
+   IDEA the brand's own gold hexagon cube; a route of stations from application to first sale
+   PICTURE the launch route drawn large, with the current station lit gold
+   COLOUR deep navy ground (from the logo), white, gold #d9a441 accent, coral for blockers
+   TYPE Outfit 700 + Inter
+   LAYOUT title + status across the top, route full width beneath; then logos, to-do split by owner, TikTok answers, product, plan */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1526);--ink:light-dark(#0e1a2e,#eef2f8);--muted:light-dark(#4a566b,#a9b4c6);--navy:#0f2140;--gold:#d9a441;--coral:#ff6f59;--line:light-dark(#dfe4ec,#24324d);--card:light-dark(#f5f7fa,#111f36);--ok:light-dark(#1d7a4a,#5fd39a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+h1{font-size:clamp(30px,4.4vw,48px);text-wrap:balance}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px;text-wrap:balance}
+h3{font-size:19px;margin-bottom:6px}
+p{margin:0 0 10px;max-width:68ch}
+a{color:inherit}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.top{background:var(--navy);color:#eef2f8}
+.head{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.head img{width:92px;height:92px;border-radius:50%;display:block}
+.lead{color:#c6d0e0;font-size:17px;margin-top:10px}
+.route{margin-top:30px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));position:relative}
+.route::before{content:"";position:absolute;left:7%;right:7%;top:27px;height:6px;border-radius:3px;background:linear-gradient(90deg,var(--gold) 0 24%,#2b3f63 24% 100%)}
+.st{position:relative;text-align:center;padding:0 4px}
+.dot{width:60px;height:60px;margin:0 auto 10px;border-radius:50%;display:grid;place-items:center;font:700 20px Outfit,sans-serif;background:#1b2f52;color:#9fb0cc;border:3px solid #2b3f63;position:relative}
+.st.done .dot{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+.st.now .dot{background:var(--navy);color:var(--gold);border-color:var(--gold);box-shadow:0 0 0 6px rgba(217,164,65,.22)}
+.st b{display:block;font-size:15px}
+.st span{display:block;font-size:13px;color:#a9b6cc}
+@media(prefers-reduced-motion:no-preference){.st.now .dot{animation:pulse 2.2s ease-in-out infinite}@keyframes pulse{50%{box-shadow:0 0 0 12px rgba(217,164,65,.08)}}}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.logos figure{margin:0;text-align:center}
+.logos img{width:100%;max-width:260px;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px;background:#0b1526}
+.logos figcaption{font-size:15px;color:var(--muted)}
+.logos figcaption b{color:var(--ink);display:block}
+ul.chk{list-style:none;padding:0;margin:0}
+ul.chk li{display:grid;grid-template-columns:26px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line)}
+ul.chk li:first-child{border-top:0}
+.ic{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-size:13px;font-weight:700;margin-top:2px}
+.i-ok{background:var(--ok);color:#fff}
+.i-to{background:var(--gold);color:var(--navy)}
+.i-no{background:var(--coral);color:#fff}
+.small{font-size:14px;color:var(--muted)}
+.ans{border-left:4px solid var(--gold);padding-left:14px}
+.ans.warn{border-color:var(--coral)}
+.big{font:700 clamp(30px,4vw,42px)/1 Outfit,sans-serif;white-space:nowrap}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+td,th{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.tot td{font-weight:700;border-bottom:0}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(13em,1fr));gap:12px}
+.day{border:1px solid var(--line);border-radius:12px;padding:14px}
+.day b{font-family:Outfit,sans-serif;font-size:17px;display:block;margin-bottom:4px}
+ol.no{margin:0;padding-left:22px;columns:2;column-gap:32px}
+ol.no li{break-inside:avoid;margin-bottom:6px}
+.alt{background:var(--card)}
+footer{font-size:14px;color:var(--muted)}
+@media(max-width:860px){.route{grid-template-columns:minmax(0,1fr);gap:4px}.route::before{left:29px;right:auto;top:20px;bottom:20px;width:6px;height:auto;background:linear-gradient(180deg,var(--gold) 0 24%,#2b3f63 24% 100%)}.st{display:grid;grid-template-columns:60px minmax(0,1fr);gap:14px;text-align:left;align-items:center;padding:4px 0}.dot{margin:0}.grid3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:700px){.grid2{grid-template-columns:minmax(0,1fr)}ol.no{columns:1}.head{grid-template-columns:minmax(0,1fr)}.head img{width:72px;height:72px}}
+</style>
+</head>
+<body>
+
+<header class="band top">
+<div class="wrap">
+  <div class="head">
+    <img src="logo.jpg" alt="Logo de Kubbi Home: hexágono dorado con un cubo y la K">
+    <div>
+      <h1>Kubbi Home ya tiene todo preparado. Ahora esperamos que TikTok apruebe la tienda.</h1>
+      <p class="lead">Ya está enviada la solicitud de la tienda. También tenemos el logo, el producto principal, el precio, el guion del video y el plan de 14 días. TikTok tarda de 1 a 3 días hábiles en revisarla.</p>
+    </div>
+  </div>
+  <div class="route" aria-label="Ruta de lanzamiento">
+    <div class="st done"><div class="dot">1</div><div><b>Solicitud</b><span>enviada</span></div></div>
+    <div class="st done"><div class="dot">2</div><div><b>Preparación</b><span>logo, producto, video</span></div></div>
+    <div class="st now"><div class="dot">3</div><div><b>Revisión de TikTok</b><span>ahora, 1 a 3 días</span></div></div>
+    <div class="st"><div class="dot">4</div><div><b>Impuestos</b><span>los escribes tú</span></div></div>
+    <div class="st"><div class="dot">5</div><div><b>Cuenta @kubbihome</b><span>crear y vincular</span></div></div>
+    <div class="st"><div class="dot">6</div><div><b>Subir especiero</b><span>copiar y pegar</span></div></div>
+    <div class="st"><div class="dot">7</div><div><b>2 videos al día</b><span>empiezan las ventas</span></div></div>
+  </div>
+</div>
+</header>
+
+<section class="band">
+<div class="wrap">
+  <h2>El logo de la tienda</h2>
+  <p>Escogiste el hexágono dorado redondo. También hay dos versiones en 3D de cristal. Dime cuál de las dos 3D te gusta más y con esa hago el logo animado.</p>
+  <div class="grid3 logos" style="margin-top:16px">
+    <figure><img src="logo.jpg" alt="Logo oficial plano"><figcaption><b>Logo oficial</b>Para la foto de perfil de TikTok e Instagram</figcaption></figure>
+    <figure><img src="logo-3d-frontal.jpg" alt="Logo 3D de frente"><figcaption><b>3D de frente</b>Cristal con borde dorado</figcaption></figure>
+    <figure><img src="logo-3d-flotante.jpg" alt="Logo 3D flotando"><figcaption><b>3D flotante</b>Cristal, inclinado</figcaption></figure>
+  </div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+  <h2>Lo que está hecho y lo que falta</h2>
+  <div class="grid2">
+    <div class="card">
+      <h3>Ya está hecho</h3>
+      <ul class="chk">
+        <li><span class="ic i-ok">✓</span><span>La solicitud de la tienda está en revisión, ya sin errores en la licencia.</span></li>
+        <li><span class="ic i-ok">✓</span><span>Envío configurado con TikTok Shipping (envío gratis desde $15).</span></li>
+        <li><span class="ic i-ok">✓</span><span>El nombre (Kubbi Home) y el logo oficial.</span></li>
+        <li><span class="ic i-ok">✓</span><span>Investigación de mercado: el especiero es el producto que más se vende en su categoría.</span></li>
+        <li><span class="ic i-ok">✓</span><span>La ficha del especiero, con título, descripción y precio, en inglés.</span></li>
+        <li><span class="ic i-ok">✓</span><span>El guion del primer video y el plan de 14 días, que revisó el consejo de IAs.</span></li>
+        <li><span class="ic i-ok">✓</span><span>Los agentes que trabajan para ti: tienda TikTok, Instagram y el consejo de IAs.</span></li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Lo que falta</h3>
+      <ul class="chk">
+        <li><span class="ic i-to">Tú</span><span><b>Impuestos en TikTok.</b> Los escribes tú directamente, yo te guío paso a paso. Yo nunca veo tus datos.</span></li>
+        <li><span class="ic i-to">Tú</span><span><b>Crear la cuenta @kubbihome</b> en TikTok y vincularla a la tienda. Te guío.</span></li>
+        <li><span class="ic i-no">!</span><span><b>Video del especiero en CJ.</b> Me lo bajas desde tu teléfono y yo lo edito (opción B).</span></li>
+        <li><span class="ic i-no">!</span><span><b>Clave de CJ.</b> La que tenemos guardada no funciona. Sin ella, los pedidos se pasan a mano en CJ, y te enseño cómo.</span></li>
+        <li><span class="ic i-to">Yo</span><span>Confirmar el costo real del producto en CJ y la comisión de TikTok antes de publicar.</span></li>
+        <li><span class="ic i-to">Yo</span><span>Escribir los 10 primeros videos y las respuestas para los clientes en inglés.</span></li>
+        <li><span class="ic i-to">Yo</span><span>Hacer el logo animado cuando escojas la versión 3D.</span></li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+  <h2>Tus preguntas sobre TikTok</h2>
+  <div class="grid3">
+    <div class="ans"><h3>¿Necesito seguidores?</h3><p><b>No.</b> La cuenta oficial de la tienda puede vender sin un mínimo de seguidores. El mínimo de 1,000 seguidores es para los afiliados, que son las personas que venden productos de otros.</p></div>
+    <div class="ans"><h3>¿Nos van a aprobar?</h3><p>Nadie puede garantizarlo. Lo más importante ya se arregló: tu nombre completo coincide con la licencia, y la licencia no está cortada. Si TikTok pide algo más, se corrige exactamente eso y se envía de nuevo.</p></div>
+    <div class="ans warn"><h3>¿Nos pueden bloquear?</h3><p>Sí, si se hacen trampas. Lo que causa bloqueos: videos robados, prometer cosas que el producto no hace, envíos tarde, cancelar pedidos o publicar demasiado en una cuenta nueva. Nuestro plan evita todo eso.</p></div>
+  </div>
+  <p class="small" style="margin-top:14px">Esta información viene de guías de vendedores de 2026, no de TikTok directamente. La confirmo dentro del panel del vendedor cuando aprueben la tienda.</p>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap grid2">
+  <div>
+    <h2>Producto 1: especiero giratorio</h2>
+    <p>De 2 pisos, con 12 frascos de vidrio y etiquetas. El más vendido de su tipo en TikTok vende a <b>$29.90</b> y lleva <b>1,600 ventas</b>.</p>
+    <p class="big" style="margin:14px 0 6px">$32.99</p>
+    <p class="small">Precio recomendado. Si el costo real en CJ más el envío pasa de $20, se sube a $34.99 o se busca otro proveedor.</p>
+  </div>
+  <div class="card">
+    <div class="scroll"><table>
+      <tr><td>Precio de venta</td><td class="n">$32.99</td></tr>
+      <tr><td>Comisión de TikTok, unos 8 % (por confirmar)</td><td class="n">−$2.64</td></tr>
+      <tr><td>Producto en CJ (estimado)</td><td class="n">−$12.00</td></tr>
+      <tr><td>Envío desde almacén en EE. UU. (estimado)</td><td class="n">−$7.00</td></tr>
+      <tr class="tot"><td>Ganancia estimada por venta</td><td class="n">≈ $11.35</td></tr>
+    </table></div>
+  </div>
+</div>
+</section>
+
+<section class="band">
+<div class="wrap">
+  <h2>Los primeros 14 días cuando aprueben la tienda</h2>
+  <div class="days">
+    <div class="day"><b>Día 0</b>Revisar alertas, impuestos y banco. Confirmar la comisión real.</div>
+    <div class="day"><b>Día 1</b>Vincular @kubbihome. Subir <b>solo</b> el especiero. Primeros 2 videos.</div>
+    <div class="day"><b>Días 1 a 7</b>2 videos al día, sin hablar: manos, letras en inglés y música. Revisar pedidos 2 veces al día.</div>
+    <div class="day"><b>Días 8 a 14</b>3 videos al día solo si todo va bien. Agregar 1 o 2 productos más.</div>
+  </div>
+  <h3 style="margin-top:26px">Los próximos productos del catálogo</h3>
+  <div class="scroll"><table>
+    <tr><th>Producto</th><th>Precio</th><th>Por qué</th></tr>
+    <tr><td>Organizador deslizable para debajo del fregadero</td><td class="n">$24.99–34.99</td><td>Se ve muy bien en videos de antes y después</td></tr>
+    <tr><td>Contenedores transparentes para nevera o despensa</td><td class="n">$19.99–34.99</td><td>Combina con el especiero</td></tr>
+    <tr><td>Organizador de sartenes y tapas</td><td class="n">$19.99–29.99</td><td>Es un problema común y no se rompe</td></tr>
+    <tr><td>Divisores ajustables para gavetas</td><td class="n">$16.99–26.99</td><td>Livianos y baratos de enviar</td></tr>
+  </table></div>
+</div>
+</section>
+
+<section class="band alt">
+<div class="wrap">
+  <h2>Lo que nunca vamos a hacer</h2>
+  <ol class="no">
+    <li>Subir videos robados o con marca de agua de otros.</li>
+    <li>Prometer lo que el producto no hace: irrompible, hermético o que va en el lavaplatos.</li>
+    <li>Prometer envío en 2 días si no es seguro.</li>
+    <li>Hacer pedidos falsos o poner reseñas falsas.</li>
+    <li>Poner precios tachados falsos para aparentar descuentos.</li>
+    <li>Subir 20 productos el primer día o publicar 30 videos al día.</li>
+    <li>Dejar mensajes de clientes sin contestar. Yo te escribo las respuestas en inglés.</li>
+    <li>Mandar a los clientes a pagar fuera de TikTok.</li>
+  </ol>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+  <p>Revisado por el consejo de IAs (OpenAI y Gemini; las demás entran solas cuando tengan saldo), con la síntesis de Claude. 7 de diciembre de 2026.</p>
+  <p>Fuentes: <a href="https://www.xtool.com/blogs/business-ideas/how-to-sell-on-tiktok-shop">xTool</a>, <a href="https://monetizednow.com/tiktok-shop-affiliate-requirements">MonetizedNow</a>, <a href="https://primoracommerce.com/tiktok-shop-application-rejected/">Primora</a>, <a href="https://www.hubfluence.io/tiktok-shop-registration">Hubfluence</a>.</p>
+</div>
+</footer>
+
+</body>
+</html>
