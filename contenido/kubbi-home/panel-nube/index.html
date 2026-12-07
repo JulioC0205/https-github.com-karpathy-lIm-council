@@ -115,6 +115,13 @@ tr.click:hover td{background:var(--glass)}
 .lang p{margin:0;flex:1}
 .lang button{align-self:flex-start}
 .flag{font-size:12px;font-weight:600;color:var(--cyan)}
+.langsw{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;margin-top:6px}
+.langsw span{font-size:14px;color:var(--muted);font-weight:600;padding:0 4px}
+.langsw button[aria-pressed=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1203;border-color:transparent}
+.resp1{padding:16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center}
+.resp1 b{display:block;font:600 16px Outfit,sans-serif;color:var(--gold2);margin-bottom:4px}
+.resp1 p{margin:0}
+.resp1 .alt{display:block;font-size:13.5px;color:var(--muted);margin-top:6px}
 .copy .en{font-weight:500;margin:4px 0}
 .copy .es{color:var(--muted);font-size:14px}
 pre{white-space:pre-wrap;font:15px/1.5 Inter,system-ui,sans-serif;margin:0;padding:14px}
@@ -134,7 +141,7 @@ ol.steps li{margin-bottom:7px}
 .banner{margin-bottom:16px;padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--coral) 50%,transparent);background:color-mix(in srgb,var(--coral) 10%,transparent);font-size:14.5px}
 footer{color:var(--muted);font-size:13px;margin-top:30px}
 @media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.film{max-width:420px;width:100%;margin:0 auto}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{grid-template-columns:repeat(2,minmax(0,1fr))}form.f{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.resp{grid-template-columns:minmax(0,1fr)}.grid3,.grid2{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.sync span{display:none}.copy{grid-template-columns:minmax(0,1fr)}form.f{grid-template-columns:minmax(0,1fr)}.fld.w2{grid-column:auto}table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.stack td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}table.stack td::before{content:attr(data-l);color:var(--muted);text-align:left}}
+@media(max-width:640px){.resp1{grid-template-columns:minmax(0,1fr)}.resp{grid-template-columns:minmax(0,1fr)}.grid3,.grid2{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.sync span{display:none}.copy{grid-template-columns:minmax(0,1fr)}form.f{grid-template-columns:minmax(0,1fr)}.fld.w2{grid-column:auto}table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.stack td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}table.stack td::before{content:attr(data-l);color:var(--muted);text-align:left}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
@@ -256,28 +263,20 @@ footer{color:var(--muted);font-size:13px;margin-top:30px}
     <table class="stack" id="prodT"><thead><tr><th>Producto</th><th>Estado</th><th class="n">Precio</th><th class="n">Costo CJ</th><th class="n">Envío</th><th class="n">Ganancia</th><th class="n">Margen</th></tr></thead><tbody></tbody></table>
   </div>
   <div class="glass card sec">
-    <h3>Ficha del especiero para TikTok (en inglés)</h3>
-    <pre class="glass" id="fTitle">2-Tier 360° Rotating Spice Rack Organizer with 12 Glass Spice Jars & Labels – Countertop Lazy Susan for Kitchen, Pantry & Cabinet – Space-Saving Seasoning Storage</pre>
-    <div><button data-copy="fTitle">Copiar el título</button></div>
-    <pre class="glass" id="fDesc">Turn your messy spice cabinet into a neat, easy-to-reach display.
-
-• 360° rotation, 2 tiers – spin to grab any spice in seconds.
-• 12 glass jars included – clear glass so you can see what's inside.
-• Labels included – organize by name.
-• Space-saving – fits on the countertop, in the pantry or inside a cabinet.
-• Easy to clean – wipe clean.
-
-What's in the box: 1 two-tier rotating rack, 12 glass jars with lids, spice labels.
-Please check the dimensions before ordering.</pre>
-    <div><button data-copy="fDesc">Copiar la descripción</button></div>
-    <p class="note">Antes de subirla, ajusta las medidas a lo que diga CJ.</p>
+    <div class="row"><h3 style="margin:0">Ficha del especiero</h3><div class="langsw" role="group" aria-label="Idioma de la ficha"><span>Idioma:</span><button data-lang="en">🇺🇸 English</button><button data-lang="es">🇪🇸 Español</button></div></div>
+    <pre class="glass" id="fTitle"></pre>
+    <div><button data-copy="fTitle" class="cpT">Copiar el título</button></div>
+    <pre class="glass" id="fDesc"></pre>
+    <div><button data-copy="fDesc" class="cpD">Copiar la descripción</button></div>
+    <p class="note">La tienda de TikTok en EE. UU. se sube en inglés; la versión en español sirve para clientes que escriben en español o para publicaciones en español. Antes de subirla, ajusta las medidas a lo que diga CJ.</p>
   </div>
 </section>
 
 <!-- CLIENTES -->
 <section class="view" id="v-clientes" hidden>
   <h2>Respuestas para clientes</h2>
-  <p class="note">Contesta siempre dentro de TikTok y <b>en el mismo idioma en que te escribe el cliente</b>: si escribe en inglés, copia la de inglés; si escribe en español, copia la de español. Las dos dicen lo mismo.</p>
+  <p class="note">Contesta siempre dentro de TikTok. Escoge el <b>idioma en que te escribe el cliente</b> y todas las respuestas cambian a ese idioma. Las dos versiones dicen exactamente lo mismo.</p>
+  <div class="langsw glass" role="group" aria-label="Idioma del cliente"><span>Idioma del cliente:</span><button data-lang="en">🇺🇸 English</button><button data-lang="es">🇪🇸 Español</button></div>
   <div class="sec" id="resp" style="display:grid;gap:14px"></div>
 </section>
 
@@ -453,7 +452,19 @@ function renderProductos(){
     const inp=(f,step)=>'<input type="number" step="'+step+'" min="0" data-pid="'+esc(id)+'" data-pf="'+f+'" value="'+esc(p[f])+'" style="max-width:7.5em;text-align:right'+((f==='costo'||f==='envio')?';background:color-mix(in srgb,var(--gold) 14%,transparent)':'')+'" aria-label="'+f+'">';
     return '<tr><td data-l="Producto"><b>'+esc(id)+'</b> · '+esc(p.nombre)+'</td><td data-l="Estado"><span class="tag">'+esc(p.estado)+'</span></td><td class="n" data-l="Precio">'+inp('precio','0.01')+'</td><td class="n" data-l="Costo CJ">'+inp('costo','0.01')+'</td><td class="n" data-l="Envío">'+inp('envio','0.01')+'</td><td class="n" data-l="Ganancia" style="color:'+(m>=.3?'var(--ok)':'var(--coral)')+';font-weight:600">'+esc(money(g))+'</td><td class="n" data-l="Margen">'+esc((m*100).toFixed(1))+' %</td></tr>'}).join('');
 }
-$('resp').innerHTML=RESP.map((r,i)=>'<div class="resp glass"><b class="rt">'+esc(r[0])+'</b><div class="lang"><span class="flag">English</span><p>'+esc(r[1])+'</p><button data-r="'+i+'" data-l="1">Copiar en inglés</button></div><div class="lang"><span class="flag">Español</span><p>'+esc(r[2])+'</p><button data-r="'+i+'" data-l="2">Copiar en español</button></div></div>').join('');
+const FICHA={en:{t:"2-Tier 360° Rotating Spice Rack Organizer with 12 Glass Spice Jars & Labels – Countertop Lazy Susan for Kitchen, Pantry & Cabinet – Space-Saving Seasoning Storage",d:"Turn your messy spice cabinet into a neat, easy-to-reach display.\n\n• 360° rotation, 2 tiers – spin to grab any spice in seconds.\n• 12 glass jars included – clear glass so you can see what's inside.\n• Labels included – organize by name.\n• Space-saving – fits on the countertop, in the pantry or inside a cabinet.\n• Easy to clean – wipe clean.\n\nWhat's in the box: 1 two-tier rotating rack, 12 glass jars with lids, spice labels.\nPlease check the dimensions before ordering."},
+es:{t:"Especiero giratorio 360° de 2 pisos con 12 frascos de vidrio y etiquetas – Organizador de especias para encimera, despensa y gabinete – Ahorra espacio",d:"Convierta su gabinete de especias desordenado en un exhibidor ordenado y fácil de alcanzar.\n\n• Gira 360°, 2 pisos – gírelo y tome cualquier especia en segundos.\n• Incluye 12 frascos de vidrio – vidrio transparente para ver lo que hay dentro.\n• Incluye etiquetas – organice por nombre.\n• Ahorra espacio – cabe en la encimera, en la despensa o dentro de un gabinete.\n• Fácil de limpiar – se limpia con un paño.\n\nQué incluye la caja: 1 especiero giratorio de 2 pisos, 12 frascos de vidrio con tapa y etiquetas para especias.\nPor favor, revise las medidas antes de comprar."}};
+let LANG='en';try{LANG=localStorage.getItem('kubbi-lang')||'en'}catch(e){}
+function renderLang(){
+  const k=LANG==='es'?2:1,o=LANG==='es'?1:2;
+  document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
+  $('resp').innerHTML=RESP.map((r,i)=>'<div class="resp1 glass"><div><b>'+esc(r[0])+'</b><p>'+esc(r[k])+'</p><span class="alt">'+(LANG==='es'?'En inglés: ':'En español: ')+esc(r[o])+'</span></div><button class="gold" data-r="'+i+'" data-l="'+k+'">'+(LANG==='es'?'Copiar en español':'Copiar en inglés')+'</button></div>').join('');
+  $('fTitle').textContent=FICHA[LANG].t;$('fDesc').textContent=FICHA[LANG].d;
+  document.querySelectorAll('.cpT').forEach(b=>b.textContent=LANG==='es'?'Copiar el título en español':'Copiar el título en inglés');
+  document.querySelectorAll('.cpD').forEach(b=>b.textContent=LANG==='es'?'Copiar la descripción en español':'Copiar la descripción en inglés');
+}
+document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;LANG=b.dataset.lang;try{localStorage.setItem('kubbi-lang',LANG)}catch(er){}renderLang();toast(LANG==='es'?'Idioma del cliente: español':'Idioma del cliente: inglés')});
+renderLang();
 $('pEstado').innerHTML=ESTADOS.map(e=>'<option>'+esc(e)+'</option>').join('');
 function renderAll(){renderHoy();renderPedidos();renderVideos();renderProductos()}
 
