@@ -1,0 +1,9 @@
+KUBBI HOME - CÓMO USAR ESTA CARPETA
+
+1. Haz doble clic en "1 - ABRIR PANEL KUBBI HOME.html". Se abre en tu navegador.
+2. "2 - BASE DE DATOS KUBBI HOME.xlsx" es la base de datos (pedidos, productos, videos). Se abre con Excel.
+3. La carpeta "archivos-marca" tiene los logos y el logo animado.
+4. La carpeta "respaldos" es para la copia del Excel de cada domingo.
+
+No muevas los archivos de lugar: el panel los busca aquí.
+Nunca escribas en el panel ni en el Excel contraseñas, códigos, banco, impuestos ni datos de clientes.

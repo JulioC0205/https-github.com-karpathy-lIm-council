@@ -120,12 +120,10 @@ def main():
 
     # Etapa 3
     votos = {}
+    ev = etiquetar(mejoras) if mejoras else {}
     if len(mejoras) >= 2:
-        ev = etiquetar(mejoras)
         versiones = "\n\n".join(f"=== Versión {ev[n]} ===\n{t}" for n, (t, _) in mejoras.items())
         votos, _ = ronda(list(mejoras), lambda n: P_VOTO.format(problema=problema, versiones=versiones))
-    else:
-        ev = {}
 
     # Informe
     L = ["# Informe del consejo de IAs", "", "## Problema", problema.strip(), ""]

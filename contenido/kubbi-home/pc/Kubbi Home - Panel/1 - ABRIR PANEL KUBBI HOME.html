@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Kubbi Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@500;700&family=Inter:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work: a daily control board for one shop owner; plain, calm, large targets
+   IDEA the shop's own counter: today's card on top, the manual and the copy drawer below
+   PICTURE the "Hoy" board itself: six cards with a state switch and a traffic light
+   COLOUR navy from the logo, white, gold accent, coral for alerts, green for done
+   TYPE Outfit 700 + Inter (falls back to system fonts offline)
+   LAYOUT navy header with state switch; 3x2 cards; sections below with a one-line nav */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0b1526);--ink:light-dark(#0e1a2e,#eef2f8);--muted:light-dark(#4a566b,#a9b4c6);--navy:#0f2140;--gold:#d9a441;--coral:#e8553f;--ok:light-dark(#1d7a4a,#5fd39a);--line:light-dark(#dfe4ec,#24324d);--card:light-dark(#f5f7fa,#111f36)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Outfit,Inter,"Segoe UI",sans-serif;line-height:1.1;letter-spacing:-.01em;margin:0}
+h1{font-size:clamp(28px,4vw,42px)}
+h2{font-size:clamp(24px,3vw,32px);margin-bottom:14px}
+h3{font-size:20px;margin-bottom:8px}
+p{margin:0 0 10px;max-width:72ch}
+a{color:inherit}
+.band{padding:clamp(24px,3.5vw,48px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--navy);color:#eef2f8}
+.hd{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:20px;align-items:center}
+.hd img{width:76px;height:76px;border-radius:50%;display:block}
+.hd p{color:#c6d0e0;margin:6px 0 0}
+.states{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px}
+.states button{background:#1b2f52;color:#dfe6f2;border:2px solid #2b3f63}
+.states button[aria-pressed=true]{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+button,.btn{font:600 16px Inter,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:10px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--gold)}
+button:focus-visible,.btn:focus-visible,input:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.btn.main{background:var(--gold);color:var(--navy);border-color:var(--gold)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px;overflow-x:auto;padding:8px max(4vw,16px)}
+nav a{flex:none;padding:8px 12px;border-radius:8px;text-decoration:none;font-weight:600;font-size:15px}
+nav a:hover{background:var(--card)}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;display:flex;flex-direction:column;gap:10px}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.big{font:700 22px/1.25 Outfit,Inter,sans-serif}
+.light{display:flex;gap:8px;align-items:center;font-weight:600}
+.light i{width:18px;height:18px;border-radius:50%;display:inline-block}
+.warn{border-left:4px solid var(--coral);padding:8px 12px;background:color-mix(in srgb,var(--coral) 8%,transparent);border-radius:0 8px 8px 0;font-size:15px}
+ul.al{margin:0;padding-left:20px;font-size:15px}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:grid;grid-template-columns:32px minmax(0,1fr);gap:8px;padding:8px 0;border-top:1px solid var(--line);align-items:start}
+.chk li:first-child{border-top:0}
+.chk input{width:24px;height:24px;margin:2px 0 0;accent-color:var(--gold)}
+.chk li.done span{color:var(--muted);text-decoration:line-through}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tabs button[aria-selected=true]{background:var(--navy);color:#fff;border-color:var(--navy)}
+ol.steps{margin:0;padding-left:24px}
+ol.steps li{margin-bottom:8px}
+.copy{border:1px solid var(--line);border-radius:12px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:start;margin-bottom:10px}
+.copy .en{font-weight:600}
+.copy .es{color:var(--muted);font-size:15px}
+pre{white-space:pre-wrap;font:15px/1.5 Inter,system-ui,sans-serif;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px;margin:0 0 10px}
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(15em,1fr));gap:12px}
+.day{border:1px solid var(--line);border-radius:12px;padding:12px}
+.day b{font-family:Outfit,Inter,sans-serif;font-size:18px}
+.vid{display:grid;grid-template-columns:28px minmax(0,1fr);gap:6px;margin-top:8px;font-size:15px}
+.vid input{width:22px;height:22px;accent-color:var(--gold)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%}
+th,td{padding:9px 8px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+td.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.brand{display:grid;grid-template-columns:minmax(0,360px) repeat(3,minmax(0,1fr));gap:16px;align-items:center}
+.brand img,.brand video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block;background:#030810}
+.alt{background:var(--card)}
+.alt .card,.alt .copy,.alt pre{background:var(--bg)}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--navy);color:#fff;padding:12px 20px;border-radius:10px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .2s}
+#toast.on{opacity:1}
+footer{font-size:14px;color:var(--muted)}
+@media(max-width:960px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}.brand{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.cards,.two,.brand{grid-template-columns:minmax(0,1fr)}.hd{grid-template-columns:auto minmax(0,1fr)}.hd .date{grid-column:1/-1}.copy{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+
+<header class="band">
+<div class="wrap">
+  <div class="hd">
+    <img src="archivos-marca/logo.jpg" alt="Logo de Kubbi Home">
+    <div>
+      <h1>Panel diario de Kubbi Home</h1>
+      <p>Julio: ábrelo cada mañana. Si hay pedidos, revísalo también por la tarde.</p>
+    </div>
+    <div class="date" id="hoy"></div>
+  </div>
+  <div class="states" role="group" aria-label="Estado de la tienda">
+    <button data-st="rev">En revisión</button>
+    <button data-st="apr">Aprobada</button>
+    <button data-st="act">Vendiendo</button>
+    <button data-st="rec">Rechazada</button>
+  </div>
+</div>
+</header>
+
+<nav aria-label="Secciones"><div class="wrap">
+  <a href="#hoy-panel">Hoy</a><a href="#rutina">Rutina de 10 min</a><a href="#si-pasa">Si pasa algo</a><a href="#copiar">Copiar y pegar</a><a href="#cj">Pedidos en CJ</a><a href="#plan">Plan 14 días</a><a href="#productos">Productos</a><a href="#marca">Logos</a><a href="#reglas">Reglas</a>
+</div></nav>
+
+<section class="band" id="hoy-panel">
+<div class="wrap">
+  <div class="cards">
+    <div class="card">
+      <h3>1 · Estado de la tienda</h3>
+      <div class="big" id="stTxt"></div>
+      <p id="stMean"></p>
+      <div class="acts"><a class="btn main" href="https://seller-us.tiktok.com" target="_blank" rel="noopener">Abrir TikTok Seller Center</a></div>
+      <p class="small" style="font-size:14px;color:var(--muted)">El panel no sabe solo el estado real: tú lo marcas arriba después de revisar TikTok.</p>
+    </div>
+    <div class="card">
+      <h3>2 · Lo más importante hoy</h3>
+      <div class="big" id="accion"></div>
+      <div class="acts"><a class="btn" href="#rutina">Ver la rutina</a></div>
+    </div>
+    <div class="card">
+      <h3>3 · Pedidos</h3>
+      <p>Los pedidos se revisan en TikTok. Por ahora se pasan a CJ a mano.</p>
+      <div class="warn">No escribas nombres, direcciones ni teléfonos en este panel. Eso queda solo en TikTok y CJ.</div>
+      <div class="acts"><a class="btn" href="https://cjdropshipping.com" target="_blank" rel="noopener">Abrir CJ</a><a class="btn" href="#cj">Pasos de un pedido</a><a class="btn" href="2 - BASE DE DATOS KUBBI HOME.xlsx">Abrir Excel</a></div>
+    </div>
+    <div class="card">
+      <h3>4 · Mensajes de clientes</h3>
+      <p>Contesta dentro de TikTok, en inglés, con las respuestas seguras. Un clic las copia.</p>
+      <div class="acts" id="quickResp"></div>
+    </div>
+    <div class="card">
+      <h3>5 · Videos de hoy</h3>
+      <div id="vidHoy"></div>
+      <div class="acts"><a class="btn" href="#plan">Ver el plan</a></div>
+    </div>
+    <div class="card">
+      <h3>6 · Alertas</h3>
+      <div class="light" id="semaforo"></div>
+      <ul class="al">
+        <li>La comisión de TikTok (8 %) es un estimado: falta confirmarla.</li>
+        <li>Falta confirmar el costo y el envío del producto en CJ.</li>
+        <li>Falta confirmar si CJ puede enviar con la etiqueta de TikTok Shipping.</li>
+        <li>Falta confirmar el permiso para usar los videos y fotos de CJ.</li>
+        <li>La clave de CJ no funciona, así que los pedidos se pasan a mano.</li>
+      </ul>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="rutina">
+<div class="wrap two">
+  <div>
+    <h2>Rutina de 10 minutos</h2>
+    <p>Marca cada paso cuando lo hagas. Mañana empieza en blanco otra vez.</p>
+    <ul class="chk" id="rutinaList"></ul>
+    <button id="rutinaReset" style="margin-top:12px">Empezar de nuevo hoy</button>
+  </div>
+  <div class="card">
+    <h3>Cada domingo: copia de seguridad</h3>
+    <ol class="steps">
+      <li>Abre la carpeta <b>Kubbi Home - Panel</b>.</li>
+      <li>Copia el archivo <b>2 - BASE DE DATOS KUBBI HOME.xlsx</b>.</li>
+      <li>Pégalo dentro de la carpeta <b>respaldos</b>.</li>
+      <li>Ponle la fecha en el nombre, por ejemplo <b>base-2026-12-13.xlsx</b>.</li>
+    </ol>
+    <h3 style="margin-top:14px">Nunca compartas con nadie</h3>
+    <p>Los códigos de verificación, las contraseñas, los datos del banco y de impuestos, ni las fotos de tu licencia. Esos datos se escriben solo dentro de TikTok.</p>
+  </div>
+</div>
+</section>
+
+<section class="band" id="si-pasa">
+<div class="wrap">
+  <h2>Si pasa algo</h2>
+  <div class="tabs" role="tablist">
+    <button role="tab" data-tab="t1" aria-selected="true">TikTok rechaza la tienda</button>
+    <button role="tab" data-tab="t2" aria-selected="false">Llega un pedido</button>
+    <button role="tab" data-tab="t3" aria-selected="false">Un cliente reclama</button>
+  </div>
+  <div id="t1" class="tp">
+    <p><b>Tranquilo. No abras otra tienda y no cambies todo.</b> Se corrige solo lo que TikTok pida.</p>
+    <ol class="steps">
+      <li>Entra a TikTok Seller Center y lee el <b>motivo exacto</b> del rechazo.</li>
+      <li>Tómale una foto a la pantalla y mándamela.</li>
+      <li>Corrige <b>solo eso</b>: una foto más clara, el nombre igual al de la licencia o la dirección correcta.</li>
+      <li>Antes de reenviar, revisa que la foto se vea completa, sin cortes y con el nombre igual.</li>
+      <li>Reenvía una sola vez y espera. No la mandes muchas veces seguidas.</li>
+    </ol>
+  </div>
+  <div id="t2" class="tp" hidden>
+    <p><b>Un pedido nuevo va primero.</b> No publiques más videos hasta dejarlo pasado a CJ.</p>
+    <ol class="steps">
+      <li>En TikTok, mira el número de pedido, el producto, la cantidad y la fecha límite de envío.</li>
+      <li>Anótalo en el Excel, en la hoja <b>Pedidos</b>, con el estado <b>Nuevo</b>.</li>
+      <li>Sigue los pasos de <a href="#cj">Pedidos en CJ</a>.</li>
+      <li>Cuando CJ dé el número de rastreo (tracking), súbelo en TikTok y cambia el estado en el Excel.</li>
+      <li>Si el cliente pregunta, copia la respuesta <b>Pedido sin tracking aún</b>.</li>
+    </ol>
+  </div>
+  <div id="t3" class="tp" hidden>
+    <p><b>Contesta amable, corto y dentro de TikTok.</b> No prometas un reembolso, un cambio ni una fecha que no esté confirmada.</p>
+    <ol class="steps">
+      <li>Mira de qué se trata: no le llegó, le llegó tarde, llegó roto, recibió otro producto o quiere cancelar.</li>
+      <li>Busca el pedido en TikTok y en el Excel.</li>
+      <li>Copia la respuesta que corresponda en <a href="#copiar">Copiar y pegar</a>.</li>
+      <li>Si llegó roto, pide fotos del producto y de la caja por TikTok.</li>
+      <li>Anota el reclamo en el Excel (estado <b>Reclamo</b>) y mándame una foto si no sabes qué hacer.</li>
+    </ol>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="copiar">
+<div class="wrap">
+  <h2>Copiar y pegar</h2>
+  <div class="two">
+    <div>
+      <h3>Respuestas para clientes (inglés)</h3>
+      <div id="respList"></div>
+    </div>
+    <div>
+      <h3>Ficha del especiero para TikTok</h3>
+      <p style="font-size:15px;color:var(--muted)">Cópiala al subir el producto. Antes, ajusta las medidas a lo que diga CJ.</p>
+      <pre id="fTitle">2-Tier 360° Rotating Spice Rack Organizer with 12 Glass Spice Jars & Labels – Countertop Lazy Susan for Kitchen, Pantry & Cabinet – Space-Saving Seasoning Storage</pre>
+      <button data-copy="fTitle">Copiar el título</button>
+      <pre id="fDesc" style="margin-top:12px">Turn your messy spice cabinet into a neat, easy-to-reach display.
+
+• 360° rotation, 2 tiers – spin to grab any spice in seconds.
+• 12 glass jars included – clear glass so you can see what's inside.
+• Labels included – organize by name.
+• Space-saving – fits on the countertop, in the pantry or inside a cabinet.
+• Easy to clean – wipe clean.
+
+What's in the box: 1 two-tier rotating rack, 12 glass jars with lids, spice labels.
+Please check the dimensions before ordering.</pre>
+      <button data-copy="fDesc">Copiar la descripción</button>
+    </div>
+  </div>
+</div>
+</section>
+
+<section class="band" id="cj">
+<div class="wrap two">
+  <div>
+    <h2>Pasar un pedido a CJ (a mano)</h2>
+    <ul class="chk" id="cjList"></ul>
+    <button id="cjReset" style="margin-top:12px">Empezar otro pedido</button>
+  </div>
+  <div class="card">
+    <h3>Antes de confirmar en CJ</h3>
+    <p>Si el costo de CJ más el envío pasa de <b>$20</b> en el especiero, <b>no confirmes</b>. Mándame una foto primero.</p>
+    <div class="warn">Tienes el envío con TikTok Shipping. Antes del primer pedido confirmo contigo cómo despacha CJ, si con la etiqueta de TikTok o con su propio rastreo.</div>
+  </div>
+</div>
+</section>
+
+<section class="band alt" id="plan">
+<div class="wrap">
+  <h2>Plan de videos de 14 días</h2>
+  <p>Son 2 videos al día, sin hablar: manos, letras en inglés y música de moda. Marca cada video cuando lo publiques, y anota las vistas en el Excel.</p>
+  <div class="days" id="days"></div>
+</div>
+</section>
+
+<section class="band" id="productos">
+<div class="wrap">
+  <h2>Productos</h2>
+  <div class="scroll"><table>
+    <tr><th>Producto</th><th>Estado</th><th>Precio</th><th>Ganancia aprox.</th></tr>
+    <tr><td>Especiero giratorio, 2 pisos, 12 frascos</td><td>Listo</td><td class="n">$32.99</td><td class="n">≈ $11.35</td></tr>
+    <tr><td>Organizador para debajo del fregadero</td><td>Investigar</td><td class="n">$29.99</td><td class="n">≈ $9.59</td></tr>
+    <tr><td>Contenedores transparentes para nevera</td><td>Investigar</td><td class="n">$26.99</td><td class="n">≈ $9.83</td></tr>
+    <tr><td>Organizador de sartenes y tapas</td><td>Investigar</td><td class="n">$24.99</td><td class="n">≈ $8.99</td></tr>
+    <tr><td>Divisores para gavetas</td><td>Investigar</td><td class="n">$19.99</td><td class="n">≈ $8.39</td></tr>
+  </table></div>
+  <p style="font-size:14px;color:var(--muted);margin-top:8px">Las ganancias son estimadas: falta confirmar el costo en CJ y la comisión de TikTok. Los números exactos están en el Excel, en la hoja Productos.</p>
+</div>
+</section>
+
+<section class="band alt" id="marca">
+<div class="wrap">
+  <h2>Logos y archivos</h2>
+  <div class="brand">
+    <video src="archivos-marca/kubbi-animado.mp4" autoplay muted loop playsinline controls aria-label="Logo animado"></video>
+    <img src="archivos-marca/logo.jpg" alt="Logo oficial">
+    <img src="archivos-marca/logo-3d-flotante.jpg" alt="Logo 3D flotante">
+    <img src="archivos-marca/logo-3d-frontal.jpg" alt="Logo 3D de frente">
+  </div>
+  <p style="margin-top:12px">Todos están en la carpeta <b>archivos-marca</b>. Usa el logo oficial como foto de perfil de @kubbihome, y el animado al principio o al final de los videos.</p>
+</div>
+</section>
+
+<section class="band" id="reglas">
+<div class="wrap">
+  <h2>Reglas para que TikTok no nos bloquee</h2>
+  <ol class="steps" style="columns:2;column-gap:32px">
+    <li>Nada de videos robados ni con marca de agua de otros.</li>
+    <li>No prometer lo que el producto no hace: irrompible, hermético o que va en el lavaplatos.</li>
+    <li>No prometer fechas de entrega.</li>
+    <li>Nada de pedidos falsos ni reseñas falsas.</li>
+    <li>Nada de precios tachados falsos.</li>
+    <li>Nada de 20 productos el primer día ni 30 videos al día.</li>
+    <li>Contestar a todos los clientes.</li>
+    <li>Nunca mandar a un cliente a pagar fuera de TikTok.</li>
+  </ol>
+</div>
+</section>
+
+<footer class="band">
+<div class="wrap">
+  <p>El panel se abre con doble clic. Para TikTok, CJ y las letras se necesita internet. Las marcas de este panel se guardan solo en este navegador; los datos reales van en el Excel.</p>
+  <p>Diseñado con el consejo de IAs (OpenAI y Gemini) y Claude. 7 de diciembre de 2026.</p>
+</div>
+</footer>
+
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const KEY='kubbi-panel-v1';
+let S={};try{S=JSON.parse(localStorage.getItem(KEY)||'{}')}catch(e){S={}}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}};
+const $=id=>document.getElementById(id);
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const d=new Date();const today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('hoy').textContent=d.toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long'});
+
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1600)}
+function copy(text){
+  const ok=()=>toast('Copiado. Ahora pégalo en TikTok.');
+  const fb=()=>{const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('No se pudo copiar: selecciona el texto a mano.')}a.remove()};
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(text).then(ok,fb)}else fb();
+}
+
+const ST={rev:['En revisión por TikTok','Todavía no se puede vender. TikTok tarda de 1 a 3 días hábiles.','Revisa TikTok Seller Center. Si no hay mensajes, no cambies nada.'],
+apr:['¡Aprobada!','Ya casi se puede vender. Faltan los impuestos, @kubbihome y subir el especiero.','Pon los impuestos directamente en TikTok, crea @kubbihome y mándame una foto.'],
+act:['Vendiendo','La tienda está activa con el especiero.','Primero revisa los pedidos y los mensajes; después publica los 2 videos.'],
+rec:['Rechazada','TikTok pide corregir algo. Tiene arreglo.','Lee el motivo exacto y mándame una foto. Mira "Si pasa algo".']};
+function setState(k){S.st=k;save();
+  document.querySelectorAll('.states button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===k));
+  $('stTxt').textContent=ST[k][0];$('stMean').textContent=ST[k][1];$('accion').textContent=ST[k][2];
+  const sem=k==='rec'?['var(--coral)','Rojo: hay que corregir algo en TikTok']:k==='act'?['var(--gold)','Amarillo: vendiendo, con datos por confirmar']:['var(--gold)','Amarillo: hay datos por confirmar antes de vender'];
+  $('semaforo').innerHTML='<i style="background:'+sem[0]+'"></i>'+esc(sem[1]);
+  renderVidHoy();
+}
+document.querySelectorAll('.states button').forEach(b=>b.addEventListener('click',()=>{setState(b.dataset.st);toast('Estado guardado: '+ST[b.dataset.st][0])}));
+
+const RESP=[
+['Gracias por comprar','Thank you so much for your order! 💛 We hope you love it.','¡Gracias por tu pedido! Esperamos que te encante.'],
+['Pedido sin tracking aún','Hi! Thank you for your order. We are processing it and will update the tracking information as soon as it is available.','Lo estamos procesando y pondremos el rastreo en cuanto esté.'],
+['¿Dónde está? (con tracking)',"Hi! Thanks for your order 😊 You can see the latest tracking update in your TikTok order. We'll keep an eye on it too!",'Puedes ver el rastreo en tu pedido de TikTok; nosotros también lo vigilamos.'],
+['Llegó roto o dañado',"I'm sorry for the inconvenience. Please send photos of the item and the packaging through TikTok Shop so we can review the issue and follow the correct process.",'Lo sentimos. Manda fotos del producto y la caja por TikTok para revisarlo.'],
+['Quiere cancelar o devolver','Thanks for letting us know. Please use the cancel/return option in your TikTok order and we will review it as soon as possible.','Usa la opción de cancelar o devolver en tu pedido de TikTok y lo revisamos.'],
+['¿Qué medidas tiene?','Great question! The exact size is listed in the product details. Please check your cabinet space before ordering.','Las medidas están en la ficha; revisa tu espacio antes de comprar.'],
+['¿Trae frascos?','Yes! It comes with 12 glass jars and labels.','Sí, trae 12 frascos de vidrio y etiquetas.'],
+['¿Cuánto tarda?','The estimated delivery date is shown at checkout and in your TikTok order.','La fecha estimada aparece al pagar y en tu pedido de TikTok.']];
+$('respList').innerHTML=RESP.map((r,i)=>'<div class="copy"><div><b>'+esc(r[0])+'</b><div class="en">'+esc(r[1])+'</div><div class="es">'+esc(r[2])+'</div></div><button data-r="'+i+'">Copiar</button></div>').join('');
+$('quickResp').innerHTML=[1,3,4].map(i=>'<button data-r="'+i+'">'+esc(RESP[i][0])+'</button>').join('');
+document.addEventListener('click',e=>{const b=e.target.closest('[data-r]');if(b)copy(RESP[+b.dataset.r][1]);const c=e.target.closest('[data-copy]');if(c)copy($(c.dataset.copy).textContent)});
+
+function checklist(id,items,key,daily){
+  const el=$(id);const get=()=>{const v=S[key]||{};return daily&&v.day!==today?{day:today,done:{}}:v.done?v:{day:today,done:{}}};
+  const draw=()=>{const v=get();el.innerHTML=items.map((t,i)=>'<li class="'+(v.done[i]?'done':'')+'"><input type="checkbox" id="'+id+i+'" '+(v.done[i]?'checked':'')+'><label for="'+id+i+'"><span>'+esc(t)+'</span></label></li>').join('')};
+  el.addEventListener('change',e=>{const i=e.target.id.slice(id.length);const v=get();v.done[i]=e.target.checked;S[key]=v;save();draw()});
+  draw();return()=>{S[key]={day:today,done:{}};save();draw()};
+}
+const resetR=checklist('rutinaList',['Abrir TikTok Seller Center y mirar si hay aprobación, rechazo o mensajes.','Marcar arriba el estado de la tienda.','Revisar si hay pedidos nuevos. Si hay uno, atenderlo primero.','Revisar los mensajes de clientes y contestar con las respuestas seguras.','Publicar los 2 videos del día (si no hay pedidos atrasados ni reclamos).','Anotar en el Excel los pedidos, los videos y las vistas, y guardar.'],'rutina',true);
+$('rutinaReset').addEventListener('click',resetR);
+const resetC=checklist('cjList',['En TikTok: ver el número de pedido, el producto, la cantidad y la fecha límite de envío.','Anotarlo en el Excel (hoja Pedidos, estado: Nuevo).','Abrir CJ y buscar el producto exacto (misma variante y cantidad).','Revisar el costo, el envío y el inventario. Si pasa de $20, parar y mandarme una foto.','Crear el pedido en CJ y pegar la dirección del cliente desde TikTok.','Revisar el nombre, la calle, la ciudad, el estado y el ZIP antes de confirmar.','Anotar en el Excel el número de pedido de CJ (estado: Pedido en CJ).','Cuando CJ dé el número de rastreo, subirlo en TikTok (estado: Tracking subido).'],'cj',false);
+$('cjReset').addEventListener('click',resetC);
+
+const PLAN=[['Welcome to Kubbi Home','Spice cabinet looks like this? Try this.'],['3 signs your spices are out of control','Spin. Grab. Done.'],['Small kitchen organization idea','Stop buying the same spice twice'],['POV: you can finally find the paprika','Does it include jars? Yes, 12 + labels'],['Kitchen organization find under $35','This makes spices easier to see'],['3 spice storage mistakes','Before you buy, check your cabinet size'],['Pantry reset idea for small homes','Launch week coupon (only if real)'],['No drilling. No complicated setup.','For anyone tired of messy spice jars'],['Loose bottles vs. organizer','3 benefits in 7 seconds'],['Tiny kitchen organization idea','One of the easiest spice cabinet fixes'],['Organize spices by how often you use them','This helps keep spices easy to find'],['Apartment kitchen organization idea','Countertop or cabinet? Comment below'],['Stop digging through spice bottles','Small pantry organization tip'],['Kubbi Home spice rack recap','Follow Kubbi Home for more finds']];
+const V=()=>S.vid||(S.vid={});
+function drawPlan(){$('days').innerHTML=PLAN.map((p,i)=>'<div class="day"><b>Día '+(i+1)+'</b>'+p.map((h,j)=>{const k=i+'-'+j;return '<label class="vid"><input type="checkbox" data-v="'+k+'" '+(V()[k]?'checked':'')+'><span>'+esc(h)+'</span></label>'}).join('')+'</div>').join('')}
+$('days').addEventListener('change',e=>{const k=e.target.dataset.v;if(!k)return;V()[k]=e.target.checked;if(e.target.checked&&!S.start)S.start=today;save();renderVidHoy()});
+function renderVidHoy(){
+  if(S.st!=='act'){$('vidHoy').innerHTML='<p>Mientras tanto, preparamos los videos. Cuando la tienda esté vendiendo, aquí verás los 2 videos de cada día.</p>';return}
+  let i=PLAN.findIndex((p,n)=>!V()[n+'-0']||!V()[n+'-1']);if(i<0){$('vidHoy').innerHTML='<p><b>¡Terminaste los 14 días!</b> Mándame las vistas y armamos el plan siguiente.</p>';return}
+  $('vidHoy').innerHTML='<p><b>Día '+(i+1)+'</b></p>'+PLAN[i].map((h,j)=>'<p>'+(V()[i+'-'+j]?'✓ ':'○ ')+esc(h)+'</p>').join('');
+}
+drawPlan();setState(S.st||'rev');
+
+document.querySelectorAll('[role=tab]').forEach(b=>b.addEventListener('click',()=>{
+  document.querySelectorAll('[role=tab]').forEach(x=>x.setAttribute('aria-selected',x===b));
+  document.querySelectorAll('.tp').forEach(p=>p.hidden=p.id!==b.dataset.tab);
+}));
+}
+</script>
+</body>
+</html>
