@@ -17,8 +17,8 @@ PROVEEDORES = {
              ["grok-4", "grok-3-mini"]),
     "Perplexity": ("https://api.perplexity.ai/chat/completions",
                    ["sonar-pro", "sonar"]),
-    "Meta": ("https://api.llama.com/compat/v1/chat/completions",
-             ["Llama-4-Maverick-17B-128E-Instruct-FP8", "Llama-3.3-70B-Instruct"]),
+    "Meta": ("https://api.meta.ai/v1/chat/completions",
+             ["muse-spark-1.3", "muse-spark-1.2", "muse-spark-1.1"]),
     "HuggingFace": ("https://router.huggingface.co/v1/chat/completions",
                     ["meta-llama/Llama-3.3-70B-Instruct", "Qwen/Qwen2.5-72B-Instruct"]),
 }

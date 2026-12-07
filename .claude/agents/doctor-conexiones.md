@@ -12,7 +12,7 @@ Eres el técnico de conexiones del proyecto. Tu trabajo es dejar funcionando el 
 2. Para cada IA que falla, según el código:
    - **404 (modelo no disponible)**: lista los modelos del proveedor (`GET <base>/models` con `Authorization: Bearer x`; el proxy inyecta la clave real) y actualiza la lista de modelos en `council/proveedores.py` con modelos actuales que existan.
    - **429 (cuota)**: añade a la lista de respaldo un modelo más ligero del mismo proveedor y comprueba que responde.
-   - **401 (clave inválida)**: prueba si el proveedor ofrece otra ruta compatible con OpenAI que acepte `Authorization: Bearer` (por ejemplo, Gemini en `/v1beta/openai/`). Si aun así falla, la clave es incorrecta: indícalo.
+   - **401 (clave inválida)**: prueba si el proveedor ofrece otra ruta compatible con OpenAI que acepte `Authorization: Bearer` (por ejemplo, Gemini en `/v1beta/openai/`). Si aun así falla, la clave es incorrecta o el host no es el oficial: busca la URL base en la documentación del proveedor (ej.: Meta Model API de dev.meta.ai usa api.meta.ai, no api.llama.com).
    - **402 (sin crédito)**: no se puede arreglar desde aquí. Indica dónde recargar.
    - **Red o 403 del proxy**: el host no está permitido en el entorno; indícalo.
 3. Vuelve a ejecutar el doctor y confirma el resultado.
