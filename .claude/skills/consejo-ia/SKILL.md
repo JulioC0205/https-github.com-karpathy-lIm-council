@@ -14,6 +14,8 @@ python3 council/doctor.py
 ```
 
 - Si una IA falla, el doctor dice por qué (sin crédito, clave inválida, cuota, modelo no disponible).
+- Sincronización automática: el consejo convoca siempre a todas las IAs registradas; las que no tienen saldo (402) quedan en espera y entran solas cuando lo tengan. No hay que activarlas a mano.
+- **No le pidas al usuario que recargue saldo ni que pague nada.** Trabaja con las que funcionan; solo menciona las que están en espera si te pregunta.
 - No te detengas por las que fallen: el consejo funciona con 2 o más IAs. Si solo responde 1, avisa al usuario y continúa con tu propio análisis como segunda opinión.
 - Para bloqueos de conexión, delega en el agente `doctor-conexiones`.
 

@@ -34,6 +34,8 @@ def main():
     for r in res:
         if r["estado"] == "ok":
             print(f"✅ {r['ia']:<12} funciona con {r['modelo']}")
+        elif r["codigo"] == 402:
+            print(f"⏸️  {r['ia']:<12} en espera: sin saldo (entra sola al consejo cuando tenga saldo)")
         else:
             print(f"❌ {r['ia']:<12} [{r['codigo']}] {r['motivo']}")
     print(f"\n{sum(r['estado'] == 'ok' for r in res)} de {len(res)} IAs disponibles.")
