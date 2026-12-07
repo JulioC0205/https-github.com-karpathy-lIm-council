@@ -1,0 +1,510 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Panel Kubbi Home</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE work, but premium: the owner's mission control for a new shop, in the brand's own crystal-and-gold look
+   IDEA the Kubbi crystal coin: deep night glass, gold rims, cyan light; every card is a pane of that glass
+   PICTURE the animated 3D logo beside a launch track and four live counters (sales, profit, orders, videos)
+   COLOUR the logo's own: night navy ground, glass panes, gold #e2b04a rims, cyan #5fd4ff light, coral #ff6b57 for alerts
+   TYPE Outfit 800 for figures and titles + Inter for text
+   LAYOUT top bar with tabs; hero = logo film left, status + launch track + counters right; tab views below. Phone: stacked */
+:root{--bg:#050c18;--bg2:#0a1830;--glass:rgba(140,190,255,.06);--glass2:rgba(140,190,255,.1);--rim:rgba(226,176,74,.35);--line:rgba(160,200,255,.14);--ink:#eef4ff;--muted:#9fb0cb;--gold:#e2b04a;--gold2:#f6d58c;--cyan:#5fd4ff;--coral:#ff6b57;--ok:#53e0a1;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px}
+body{margin:0;color:var(--ink);font:16px/1.55 Inter,system-ui,"Segoe UI",sans-serif;overflow-x:clip;background:radial-gradient(1200px 700px at 15% -10%,color-mix(in srgb,var(--cyan) 16%,transparent),transparent 60%),radial-gradient(900px 600px at 100% 0%,color-mix(in srgb,var(--gold) 12%,transparent),transparent 55%),linear-gradient(180deg,var(--bg2),var(--bg) 520px);background-color:var(--bg);min-height:100vh}
+h1,h2,h3{font-family:Outfit,Inter,sans-serif;margin:0;line-height:1.08;letter-spacing:-.02em}
+h1{font-size:clamp(28px,3.6vw,44px);font-weight:800}
+h2{font-size:clamp(22px,2.6vw,30px);font-weight:800;margin-bottom:6px}
+h3{font-size:18px;font-weight:600;margin-bottom:8px}
+p{margin:0 0 10px;max-width:70ch}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:0 max(3vw,16px)}
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:18px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);box-shadow:inset 0 1px 0 rgba(255,255,255,.06)}
+.rim{border-color:var(--rim)}
+.bar{position:sticky;top:0;z-index:20;background:color-mix(in srgb,var(--bg) 82%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;gap:14px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:800 19px Outfit,sans-serif;flex:none}
+.brand img{width:36px;height:36px;border-radius:50%;box-shadow:0 0 0 1px var(--rim),0 0 18px color-mix(in srgb,var(--gold) 35%,transparent)}
+.tabs{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;flex:1}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:none;text-decoration:none;font-weight:600;font-size:15px;color:var(--muted);padding:9px 13px;border-radius:10px}
+.tabs a[aria-current=page]{color:var(--ink);background:var(--glass2);box-shadow:inset 0 -2px 0 var(--gold)}
+.sync{flex:none;font-size:13px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.sync i{width:8px;height:8px;border-radius:50%;background:var(--muted)}
+.sync.on i{background:var(--ok);box-shadow:0 0 10px var(--ok)}
+.sync.off i{background:var(--coral)}
+main{padding:22px 0 60px}
+.view[hidden]{display:none}
+.hero{display:grid;grid-template-columns:minmax(0,400px) minmax(0,1fr);gap:22px;align-items:stretch}
+.film{position:relative;border-radius:22px;overflow:hidden;border:1px solid var(--rim);background:#030810;box-shadow:0 30px 80px -30px color-mix(in srgb,var(--cyan) 40%,transparent)}
+.film video{width:100%;height:100%;aspect-ratio:1;object-fit:cover;display:block}
+.status{padding:22px;display:flex;flex-direction:column;gap:16px}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;font-weight:600;font-size:14px;border:1px solid var(--rim);background:color-mix(in srgb,var(--gold) 12%,transparent);color:var(--gold2);width:max-content;max-width:100%}
+.pill i{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 10px var(--gold)}
+@media(prefers-reduced-motion:no-preference){.pill i{animation:blink 1.8s ease-in-out infinite}@keyframes blink{50%{opacity:.35}}}
+.track{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.stp{position:relative;padding-top:18px;font-size:13px;color:var(--muted);line-height:1.3}
+.stp::before{content:"";position:absolute;left:0;right:0;top:0;height:6px;border-radius:3px;background:var(--line)}
+.stp.done::before{background:linear-gradient(90deg,var(--gold),var(--gold2))}
+.stp.now::before{background:linear-gradient(90deg,var(--gold),var(--cyan));box-shadow:0 0 14px var(--cyan)}
+.stp b{display:block;color:var(--ink);font-size:14px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.kpi{padding:14px 16px}
+.kpi span{font-size:13px;color:var(--muted)}
+.kpi b{display:block;font:800 clamp(24px,2.6vw,34px)/1.1 Outfit,sans-serif;white-space:nowrap;margin-top:4px}
+.kpi b.g{color:var(--gold2)}
+.kpi small{font-size:12px;color:var(--muted)}
+.statebtns{display:flex;flex-wrap:wrap;gap:8px}
+button,.btn{font:600 15px Inter,system-ui,sans-serif;min-height:44px;padding:10px 16px;border-radius:12px;border:1px solid var(--line);background:var(--glass2);color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px}
+button:hover,.btn:hover{border-color:var(--gold)}
+button:focus-visible,.btn:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid var(--cyan);outline-offset:2px}
+.btn.gold,button.gold{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1203;border-color:transparent}
+button[aria-pressed=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1203;border-color:transparent}
+button.danger{color:var(--coral)}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:18px}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.card{padding:18px;display:flex;flex-direction:column;gap:10px}
+.card .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+.lead{font:600 19px/1.35 Outfit,sans-serif}
+.alert{display:grid;grid-template-columns:10px minmax(0,1fr);gap:10px;font-size:14.5px;padding:6px 0}
+.alert i{width:8px;height:8px;border-radius:50%;margin-top:7px;background:var(--gold)}
+.alert.red i{background:var(--coral)}
+.note{font-size:13.5px;color:var(--muted)}
+.chk{list-style:none;margin:0;padding:0}
+.chk li{display:grid;grid-template-columns:30px minmax(0,1fr);gap:8px;padding:9px 0;border-top:1px solid var(--line);align-items:start}
+.chk li:first-child{border-top:0}
+input[type=checkbox]{width:22px;height:22px;accent-color:var(--gold);margin:2px 0 0}
+.chk li.done label{color:var(--muted);text-decoration:line-through}
+.chart{display:grid;grid-template-columns:repeat(14,minmax(0,1fr));gap:6px;align-items:end;height:150px;margin-top:8px}
+.chart div{position:relative;height:100%;display:flex;align-items:flex-end}
+.chart span{display:block;width:100%;border-radius:6px 6px 2px 2px;background:linear-gradient(180deg,var(--cyan),color-mix(in srgb,var(--cyan) 30%,transparent));min-height:3px}
+.chart.labels{height:auto;align-items:start;font-size:11px;color:var(--muted);text-align:center;margin-top:4px}
+form.f{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.fld{display:flex;flex-direction:column;gap:5px;font-size:13.5px;color:var(--muted)}
+.fld.w2{grid-column:span 2}
+input,select,textarea{font:16px Inter,system-ui,sans-serif;color:var(--ink);background:color-mix(in srgb,var(--bg) 60%,transparent);border:1px solid var(--line);border-radius:10px;padding:10px 12px;min-height:44px;width:100%}
+textarea{min-height:44px;resize:vertical}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:15px}
+th{font-weight:600;color:var(--muted);font-size:13px;text-align:left;padding:10px 8px;border-bottom:1px solid var(--line)}
+td{padding:10px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+tr.click{cursor:pointer}
+tr.click:hover td{background:var(--glass)}
+.tag{display:inline-block;padding:3px 9px;border-radius:999px;font-size:12.5px;font-weight:600;border:1px solid var(--line);white-space:nowrap}
+.t-Nuevo{color:var(--cyan);border-color:color-mix(in srgb,var(--cyan) 50%,transparent)}
+.t-Entregado{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
+.t-Reclamo,.t-Cancelado,.t-Devuelto{color:var(--coral);border-color:color-mix(in srgb,var(--coral) 50%,transparent)}
+.empty{padding:28px;text-align:center;color:var(--muted)}
+.days{display:grid;grid-template-columns:repeat(auto-fill,minmax(15.5em,1fr));gap:12px;margin-top:14px}
+.day{padding:14px}
+.day h3{font-size:16px;display:flex;justify-content:space-between}
+.day h3 small{color:var(--gold2);font:600 13px Inter,sans-serif}
+.vid{display:grid;grid-template-columns:28px minmax(0,1fr) 84px;gap:8px;align-items:center;padding:6px 0;font-size:14px}
+.vid input[type=number]{min-height:36px;padding:6px 8px;font-size:14px}
+.copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px;align-items:start}
+.copy b{display:block;font-size:14px;color:var(--gold2)}
+.copy .en{font-weight:500;margin:4px 0}
+.copy .es{color:var(--muted);font-size:14px}
+pre{white-space:pre-wrap;font:15px/1.5 Inter,system-ui,sans-serif;margin:0;padding:14px}
+ol.steps{margin:0;padding-left:22px}
+ol.steps li{margin-bottom:7px}
+.subtabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.subtabs button[aria-selected=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1203;border-color:transparent}
+.logos{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;margin-top:14px}
+.logos figure{margin:0}
+.logos img,.logos video{width:100%;aspect-ratio:1;object-fit:cover;border-radius:16px;display:block;border:1px solid var(--rim);background:#030810}
+.logos figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+.logos figcaption b{color:var(--ink);display:block}
+.sec{margin-top:26px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(20px);background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1203;padding:12px 20px;border-radius:12px;font-weight:600;opacity:0;pointer-events:none;transition:.25s;z-index:50;max-width:calc(100% - 32px)}
+#toast.on{opacity:1;transform:translateX(-50%)}
+.banner{margin-bottom:16px;padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--coral) 50%,transparent);background:color-mix(in srgb,var(--coral) 10%,transparent);font-size:14.5px}
+footer{color:var(--muted);font-size:13px;margin-top:30px}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.film{max-width:420px;width:100%;margin:0 auto}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{grid-template-columns:repeat(2,minmax(0,1fr))}form.f{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.sync span{display:none}.copy{grid-template-columns:minmax(0,1fr)}form.f{grid-template-columns:minmax(0,1fr)}.fld.w2{grid-column:auto}table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.stack td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}table.stack td::before{content:attr(data-l);color:var(--muted);text-align:left}}
+@media(prefers-reduced-motion:reduce){#toast{transition:none}}
+</style>
+</head>
+<body>
+
+<div class="bar"><div class="wrap">
+  <div class="brand"><img src="archivos-marca/logo.jpg" alt="">Kubbi Home</div>
+  <nav class="tabs" aria-label="Secciones">
+    <a href="#hoy">Hoy</a><a href="#pedidos">Pedidos</a><a href="#videos">Videos</a><a href="#productos">Productos</a><a href="#clientes">Clientes</a><a href="#guia">Guía</a><a href="#marca">Marca</a>
+  </nav>
+  <div class="sync" id="sync"><i></i><span id="syncTxt">Conectando…</span></div>
+</div></div>
+
+<main class="wrap">
+<div class="banner" id="banner" hidden></div>
+
+<!-- HOY -->
+<section class="view" id="v-hoy">
+  <div class="hero">
+    <div class="film"><video src="archivos-marca/kubbi-animado.mp4" autoplay muted loop playsinline aria-label="Logo de Kubbi Home animado"></video></div>
+    <div class="status glass rim">
+      <span class="pill" id="pill"><i></i><span id="pillTxt">En revisión por TikTok</span></span>
+      <h1 id="heroTitle">La tienda está lista. Esperamos la aprobación de TikTok.</h1>
+      <p class="lead" id="heroAction" style="color:var(--muted);font-weight:500"></p>
+      <div class="track" id="track"></div>
+      <div class="kpis">
+        <div class="kpi glass"><span>Ventas</span><b id="kVentas">$0.00</b><small id="kVentasS">sin pedidos todavía</small></div>
+        <div class="kpi glass"><span>Ganancia estimada</span><b class="g" id="kGan">$0.00</b><small>después de costos y comisión</small></div>
+        <div class="kpi glass"><span>Pedidos</span><b id="kPed">0</b><small id="kPedS">0 por pasar a CJ</small></div>
+        <div class="kpi glass"><span>Videos publicados</span><b id="kVid">0 / 28</b><small id="kVidS">0 vistas</small></div>
+      </div>
+      <div>
+        <div class="note" style="margin-bottom:8px">Marca aquí el estado de la tienda cuando lo revises en TikTok:</div>
+        <div class="statebtns" id="stateBtns">
+          <button data-st="rev">En revisión</button><button data-st="apr">Aprobada</button><button data-st="act">Vendiendo</button><button data-st="rec">Rechazada</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="grid3">
+    <div class="card glass">
+      <h3>Rutina de hoy (10 minutos)</h3>
+      <ul class="chk" id="rutina"></ul>
+      <div class="note" id="rutinaNote"></div>
+    </div>
+    <div class="card glass">
+      <h3>Ventas de los últimos 14 días</h3>
+      <div class="chart" id="chart"></div>
+      <div class="chart labels" id="chartL"></div>
+      <div class="note" id="chartNote">Cuando lleguen pedidos, aquí se ven las ventas de cada día.</div>
+      <div class="acts"><a class="btn gold" href="#pedidos">Anotar un pedido</a></div>
+    </div>
+    <div class="card glass">
+      <h3>Alertas antes de vender</h3>
+      <div id="alerts"></div>
+      <div class="acts"><a class="btn" href="https://seller-us.tiktok.com" target="_blank" rel="noopener">Abrir TikTok Seller Center</a></div>
+    </div>
+  </div>
+
+  <div class="grid2 sec">
+    <div class="card glass">
+      <div class="row"><h3 style="margin:0">Tareas pendientes</h3><span class="note" id="tareasN"></span></div>
+      <ul class="chk" id="tareas"></ul>
+      <form id="tareaF" style="display:flex;gap:8px;margin-top:6px"><input id="tareaIn" placeholder="Nueva tarea…" aria-label="Nueva tarea"><button class="gold">Añadir</button></form>
+    </div>
+    <div class="card glass">
+      <h3>Videos de hoy</h3>
+      <div id="vidHoy"></div>
+      <div class="acts"><a class="btn" href="#videos">Ver el plan de 14 días</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- PEDIDOS -->
+<section class="view" id="v-pedidos" hidden>
+  <h2>Pedidos</h2>
+  <p class="note">Aquí anotas cada pedido. La ganancia se calcula sola. <b style="color:var(--coral)">No escribas nombres, direcciones ni teléfonos de clientes</b>; basta con el número del pedido de TikTok.</p>
+  <div class="glass card" style="margin-top:12px">
+    <h3 id="pedTitle">Nuevo pedido</h3>
+    <form class="f" id="pedF">
+      <label class="fld">Fecha<input type="date" id="pFecha" required></label>
+      <label class="fld">N.º pedido TikTok<input id="pNum" required autocomplete="off"></label>
+      <label class="fld">Producto<select id="pProd"></select></label>
+      <label class="fld">Cantidad<input type="number" id="pCant" min="1" value="1" required></label>
+      <label class="fld">Precio cobrado ($)<input type="number" id="pPrecio" step="0.01" min="0" required></label>
+      <label class="fld">Estado<select id="pEstado"></select></label>
+      <label class="fld">N.º pedido CJ<input id="pCJ" autocomplete="off"></label>
+      <label class="fld">Tracking<input id="pTrack" autocomplete="off"></label>
+      <label class="fld w2">Notas<input id="pNotas" autocomplete="off"></label>
+      <div class="fld w2" style="flex-direction:row;align-items:end;gap:8px;flex-wrap:wrap">
+        <button class="gold" type="submit" id="pSave">Guardar pedido</button>
+        <button type="button" id="pCancel" hidden>Cancelar</button>
+        <button type="button" class="danger" id="pDel" hidden>Borrar</button>
+      </div>
+    </form>
+    <div class="note" id="pCalc"></div>
+  </div>
+  <div class="glass sec scroll">
+    <table class="stack" id="pedT"><thead><tr><th>Fecha</th><th>Pedido</th><th>Producto</th><th class="n">Cant.</th><th class="n">Cobrado</th><th class="n">Ganancia</th><th>Estado</th><th>Tracking</th></tr></thead><tbody></tbody></table>
+    <div class="empty" id="pedEmpty">Todavía no hay pedidos. Cuando llegue el primero, anótalo arriba.</div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="view" id="v-videos" hidden>
+  <div class="row"><div><h2>Plan de videos de 14 días</h2><p class="note">Son 2 videos al día, sin hablar: manos, letras en inglés y música de moda. Marca el video al publicarlo y escribe sus vistas.</p></div><div class="kpi glass" style="min-width:12em"><span>Vistas totales</span><b id="vTot">0</b></div></div>
+  <div class="days" id="days"></div>
+</section>
+
+<!-- PRODUCTOS -->
+<section class="view" id="v-productos" hidden>
+  <h2>Productos y márgenes</h2>
+  <p class="note">Cambia el precio, el costo de CJ o el envío, y la ganancia se recalcula. El fondo dorado marca los datos que faltan por confirmar.</p>
+  <div class="glass sec card" style="max-width:520px">
+    <label class="fld">Comisión de TikTok (%) <span>estimada en 8 %; se confirma en el Seller Center</span><input type="number" id="comision" step="0.1" min="0" max="50"></label>
+  </div>
+  <div class="glass sec scroll">
+    <table class="stack" id="prodT"><thead><tr><th>Producto</th><th>Estado</th><th class="n">Precio</th><th class="n">Costo CJ</th><th class="n">Envío</th><th class="n">Ganancia</th><th class="n">Margen</th></tr></thead><tbody></tbody></table>
+  </div>
+  <div class="glass card sec">
+    <h3>Ficha del especiero para TikTok (en inglés)</h3>
+    <pre class="glass" id="fTitle">2-Tier 360° Rotating Spice Rack Organizer with 12 Glass Spice Jars & Labels – Countertop Lazy Susan for Kitchen, Pantry & Cabinet – Space-Saving Seasoning Storage</pre>
+    <div><button data-copy="fTitle">Copiar el título</button></div>
+    <pre class="glass" id="fDesc">Turn your messy spice cabinet into a neat, easy-to-reach display.
+
+• 360° rotation, 2 tiers – spin to grab any spice in seconds.
+• 12 glass jars included – clear glass so you can see what's inside.
+• Labels included – organize by name.
+• Space-saving – fits on the countertop, in the pantry or inside a cabinet.
+• Easy to clean – wipe clean.
+
+What's in the box: 1 two-tier rotating rack, 12 glass jars with lids, spice labels.
+Please check the dimensions before ordering.</pre>
+    <div><button data-copy="fDesc">Copiar la descripción</button></div>
+    <p class="note">Antes de subirla, ajusta las medidas a lo que diga CJ.</p>
+  </div>
+</section>
+
+<!-- CLIENTES -->
+<section class="view" id="v-clientes" hidden>
+  <h2>Respuestas para clientes</h2>
+  <p class="note">Contesta siempre dentro de TikTok. Un clic copia la respuesta en inglés; debajo dice qué significa.</p>
+  <div class="grid2 sec" id="resp"></div>
+</section>
+
+<!-- GUIA -->
+<section class="view" id="v-guia" hidden>
+  <h2>Guía</h2>
+  <div class="subtabs" role="tablist">
+    <button role="tab" data-g="g1" aria-selected="true">Llega un pedido</button>
+    <button role="tab" data-g="g2" aria-selected="false">Un cliente reclama</button>
+    <button role="tab" data-g="g3" aria-selected="false">TikTok rechaza la tienda</button>
+    <button role="tab" data-g="g4" aria-selected="false">Reglas para no ser bloqueados</button>
+  </div>
+  <div class="glass card" id="g1">
+    <p><b>Un pedido nuevo va primero.</b> No publiques más videos hasta dejarlo pasado a CJ.</p>
+    <ol class="steps">
+      <li>En TikTok, mira el número de pedido, el producto, la cantidad y la fecha límite de envío.</li>
+      <li>Anótalo en <a href="#pedidos">Pedidos</a>, con el estado <b>Nuevo</b>.</li>
+      <li>Abre CJ y busca el producto exacto, con la misma variante y la misma cantidad.</li>
+      <li>Revisa el costo, el envío y el inventario. Si el costo más el envío pasa de <b>$20</b>, para y mándame una foto.</li>
+      <li>Crea el pedido en CJ y pega la dirección del cliente desde TikTok. Revisa la calle, la ciudad, el estado y el ZIP.</li>
+      <li>Anota el número de pedido de CJ y cambia el estado a <b>Pedido en CJ</b>.</li>
+      <li>Cuando CJ dé el número de rastreo (tracking), súbelo en TikTok y cambia el estado a <b>Tracking subido</b>.</li>
+    </ol>
+    <div class="acts"><a class="btn" href="https://cjdropshipping.com" target="_blank" rel="noopener">Abrir CJ</a></div>
+  </div>
+  <div class="glass card" id="g2" hidden>
+    <p><b>Contesta amable, corto y dentro de TikTok.</b> No prometas un reembolso, un cambio ni una fecha que no esté confirmada.</p>
+    <ol class="steps">
+      <li>Mira de qué se trata: no le llegó, le llegó tarde, llegó roto, recibió otro producto o quiere cancelar.</li>
+      <li>Busca el pedido en TikTok y en <a href="#pedidos">Pedidos</a>.</li>
+      <li>Copia la respuesta que corresponda en <a href="#clientes">Clientes</a>.</li>
+      <li>Si llegó roto, pide fotos del producto y de la caja por TikTok.</li>
+      <li>Cambia el estado a <b>Reclamo</b> y mándame una foto si no sabes qué hacer.</li>
+    </ol>
+  </div>
+  <div class="glass card" id="g3" hidden>
+    <p><b>Tranquilo. No abras otra tienda y no cambies todo.</b> Se corrige solo lo que TikTok pida.</p>
+    <ol class="steps">
+      <li>Lee en TikTok Seller Center el <b>motivo exacto</b> del rechazo.</li>
+      <li>Tómale una foto a la pantalla y mándamela.</li>
+      <li>Corrige solo eso: una foto más clara, el nombre igual al de la licencia o la dirección correcta.</li>
+      <li>Antes de reenviar, revisa que la foto se vea completa, sin cortes y con el nombre igual.</li>
+      <li>Reenvía una sola vez y espera.</li>
+    </ol>
+  </div>
+  <div class="glass card" id="g4" hidden>
+    <ol class="steps">
+      <li>Nada de videos robados ni con marca de agua de otros.</li>
+      <li>No prometer lo que el producto no hace: irrompible, hermético o que va en el lavaplatos.</li>
+      <li>No prometer fechas de entrega.</li>
+      <li>Nada de pedidos falsos ni reseñas falsas.</li>
+      <li>Nada de precios tachados falsos.</li>
+      <li>Nada de 20 productos el primer día ni 30 videos al día.</li>
+      <li>Contestar a todos los clientes.</li>
+      <li>Nunca mandar a un cliente a pagar fuera de TikTok.</li>
+      <li>Nunca compartir con nadie las contraseñas, los códigos, los datos del banco ni los de impuestos.</li>
+    </ol>
+  </div>
+</section>
+
+<!-- MARCA -->
+<section class="view" id="v-marca" hidden>
+  <h2>Logos de Kubbi Home</h2>
+  <div class="logos">
+    <figure><video src="archivos-marca/kubbi-animado.mp4" autoplay muted loop playsinline controls aria-label="Logo animado"></video><figcaption><b>Logo animado</b>Para el principio o el final de los videos</figcaption></figure>
+    <figure><img src="archivos-marca/logo.jpg" alt="Logo oficial"><figcaption><b>Logo oficial</b>Foto de perfil de @kubbihome</figcaption></figure>
+    <figure><img src="archivos-marca/logo-3d-flotante.jpg" alt="Logo 3D flotante"><figcaption><b>3D flotante</b>El que escogiste</figcaption></figure>
+    <figure><img src="archivos-marca/logo-3d-frontal.jpg" alt="Logo 3D de frente"><figcaption><b>3D de frente</b>Versión alterna</figcaption></figure>
+  </div>
+</section>
+
+<footer>Los datos se guardan en la nube, dentro de este panel; no ocupan espacio en tu computadora ni en tu teléfono. Los costos y la comisión son estimados hasta confirmarlos. Diseñado con el consejo de IAs (OpenAI y Gemini) y Claude.</footer>
+</main>
+<div id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const money=n=>(n<0?'−':'')+'$'+Math.abs(+n||0).toFixed(2);
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const today=ymd(new Date());
+function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
+
+/* ---------- state (defaults render before the cloud answers) ---------- */
+const DEF_PROD={P1:{nombre:'Especiero giratorio 2 pisos + 12 frascos',estado:'Listo',precio:32.99,costo:12,envio:7,orden:1},P2:{nombre:'Organizador deslizable bajo fregadero',estado:'Investigar',precio:29.99,costo:11,envio:7,orden:2},P3:{nombre:'Contenedores transparentes nevera/despensa',estado:'Investigar',precio:26.99,costo:9,envio:6,orden:3},P4:{nombre:'Organizador de sartenes y tapas',estado:'Investigar',precio:24.99,costo:8,envio:6,orden:4},P5:{nombre:'Divisores ajustables para gavetas',estado:'Investigar',precio:19.99,costo:5,envio:5,orden:5}};
+const S={estado:'rev',comision:8,prod:JSON.parse(JSON.stringify(DEF_PROD)),pedidos:[],plan:{done:{},vistas:{}},tareas:[],rutina:{done:{}}};
+let db=null;
+
+const ST={rev:{pill:'En revisión por TikTok',t:'La tienda está lista. Esperamos la aprobación de TikTok.',a:'Hoy: entra a TikTok Seller Center y mira si hay mensajes. Si no hay nada, no cambies nada.',step:2},
+apr:{pill:'Aprobada',t:'¡TikTok aprobó la tienda! Vamos a dejarla lista para vender.',a:'Hoy: pon los impuestos directamente en TikTok, crea @kubbihome y mándame una foto.',step:3},
+act:{pill:'Vendiendo',t:'Kubbi Home está vendiendo.',a:'Hoy: primero revisa los pedidos y los mensajes; después publica los 2 videos.',step:5},
+rec:{pill:'Rechazada: hay que corregir algo',t:'TikTok pidió una corrección. Tiene arreglo.',a:'Hoy: lee el motivo exacto en TikTok y mándame una foto. Mira la Guía.',step:2}};
+const STEPS=[['Solicitud','enviada'],['Preparación','logo, producto, videos'],['Revisión','TikTok, 1 a 3 días'],['Impuestos','y @kubbihome'],['Subir producto','especiero'],['Vender','2 videos al día']];
+const ESTADOS=['Nuevo','Pedido en CJ','Tracking subido','Entregado','Reclamo','Cancelado','Devuelto'];
+const PLAN=[['Welcome to Kubbi Home','Spice cabinet looks like this? Try this.'],['3 signs your spices are out of control','Spin. Grab. Done.'],['Small kitchen organization idea','Stop buying the same spice twice'],['POV: you can finally find the paprika','Does it include jars? Yes, 12 + labels'],['Kitchen organization find under $35','This makes spices easier to see'],['3 spice storage mistakes','Before you buy, check your cabinet size'],['Pantry reset idea for small homes','Launch week coupon (only if real)'],['No drilling. No complicated setup.','For anyone tired of messy spice jars'],['Loose bottles vs. organizer','3 benefits in 7 seconds'],['Tiny kitchen organization idea','One of the easiest spice cabinet fixes'],['Organize spices by how often you use them','This helps keep spices easy to find'],['Apartment kitchen organization idea','Countertop or cabinet? Comment below'],['Stop digging through spice bottles','Small pantry organization tip'],['Kubbi Home spice rack recap','Follow Kubbi Home for more finds']];
+const RUT=['Abrir TikTok Seller Center: ¿aprobación, rechazo o mensajes?','Marcar arriba el estado de la tienda','Revisar pedidos nuevos (si hay, atenderlos primero)','Contestar a los clientes con las respuestas seguras','Publicar los 2 videos del día','Anotar pedidos, videos y vistas en este panel'];
+const RESP=[['Gracias por comprar','Thank you so much for your order! 💛 We hope you love it.','¡Gracias por tu pedido! Esperamos que te encante.'],['Pedido sin tracking aún','Hi! Thank you for your order. We are processing it and will update the tracking information as soon as it is available.','Lo estamos procesando y pondremos el rastreo en cuanto esté.'],['¿Dónde está? (con tracking)',"Hi! Thanks for your order 😊 You can see the latest tracking update in your TikTok order. We'll keep an eye on it too!",'Puedes ver el rastreo en tu pedido de TikTok; nosotros también lo vigilamos.'],['Llegó roto o dañado',"I'm sorry for the inconvenience. Please send photos of the item and the packaging through TikTok Shop so we can review the issue and follow the correct process.",'Lo sentimos. Manda fotos del producto y la caja por TikTok para revisarlo.'],['Quiere cancelar o devolver','Thanks for letting us know. Please use the cancel/return option in your TikTok order and we will review it as soon as possible.','Usa la opción de cancelar o devolver en tu pedido de TikTok y lo revisamos.'],['¿Qué medidas tiene?','Great question! The exact size is listed in the product details. Please check your cabinet space before ordering.','Las medidas están en la ficha; revisa tu espacio antes de comprar.'],['¿Trae frascos?','Yes! It comes with 12 glass jars and labels.','Sí, trae 12 frascos de vidrio y etiquetas.'],['¿Cuánto tarda?','The estimated delivery date is shown at checkout and in your TikTok order.','La fecha estimada aparece al pagar y en tu pedido de TikTok.']];
+
+const gan=(p)=>{const c=S.comision/100;return p.precio-p.costo-p.envio-p.precio*c};
+const pedCalc=o=>{const p=S.prod[o.producto]||{costo:0,envio:0};const q=+o.cantidad||1;const cob=+o.precio||0;
+  if(o.estado==='Cancelado')return 0;return cob-q*(+p.costo||0)-q*(+p.envio||0)-cob*S.comision/100};
+
+/* ---------- rendering ---------- */
+function renderHoy(){
+  const st=ST[S.estado]||ST.rev;
+  $('pillTxt').textContent=st.pill;$('heroTitle').textContent=st.t;$('heroAction').textContent=st.a;
+  $('pill').style.borderColor=S.estado==='rec'?'var(--coral)':'';
+  document.querySelectorAll('#stateBtns button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.st===S.estado));
+  $('track').innerHTML=STEPS.map((s,i)=>'<div class="stp '+(i<st.step?'done':i===st.step?'now':'')+'"><b>'+esc(s[0])+'</b>'+esc(s[1])+'</div>').join('');
+  const val=S.pedidos.filter(o=>o.estado!=='Cancelado');
+  const ventas=val.reduce((a,o)=>a+(+o.precio||0),0),g=S.pedidos.reduce((a,o)=>a+pedCalc(o),0);
+  $('kVentas').textContent=money(ventas);$('kVentasS').textContent=val.length?val.length+' pedido'+(val.length>1?'s':'')+' válidos':'sin pedidos todavía';
+  $('kGan').textContent=money(g);$('kPed').textContent=val.length;
+  const nuevos=S.pedidos.filter(o=>o.estado==='Nuevo').length;$('kPedS').textContent=nuevos+' por pasar a CJ';
+  const pub=Object.values(S.plan.done||{}).filter(Boolean).length;const vis=Object.values(S.plan.vistas||{}).reduce((a,v)=>a+(+v||0),0);
+  $('kVid').textContent=pub+' / 28';$('kVidS').textContent=vis.toLocaleString('es')+' vistas';$('vTot').textContent=vis.toLocaleString('es');
+  // chart
+  const days=[...Array(14)].map((_,i)=>{const d=new Date();d.setDate(d.getDate()-13+i);return ymd(d)});
+  const tot=days.map(d=>val.filter(o=>o.fecha===d).reduce((a,o)=>a+(+o.precio||0),0));const mx=Math.max(...tot,1);
+  $('chart').innerHTML=tot.map((v,i)=>'<div title="'+esc(days[i])+': '+esc(money(v))+'"><span style="height:'+(v/mx*100)+'%"></span></div>').join('');
+  $('chartL').innerHTML=days.map((d,i)=>'<div>'+(i%2===1||i===13?+d.slice(8):'')+'</div>').join('');
+  $('chartNote').textContent=val.length?'Total de los 14 días: '+money(tot.reduce((a,b)=>a+b,0)):'Cuando lleguen pedidos, aquí se ven las ventas de cada día.';
+  // alerts
+  const p1=S.prod.P1||DEF_PROD.P1;const al=[];
+  al.push(['La comisión de TikTok ('+S.comision+' %) es un estimado. Se confirma en el Seller Center.','']);
+  al.push(['Falta confirmar el costo del especiero en CJ (ahora: '+money(p1.costo)+' más '+money(p1.envio)+' de envío).','']);
+  if(+p1.costo+ +p1.envio>20)al.push(['El costo más el envío del especiero pasa de $20: sube el precio o cambia de proveedor.','red']);
+  al.push(['Falta confirmar si CJ puede enviar con la etiqueta de TikTok Shipping.','']);
+  al.push(['Falta confirmar el permiso para usar los videos y fotos de CJ.','']);
+  al.push(['La clave de CJ no funciona: los pedidos se pasan a CJ a mano.','red']);
+  if(nuevos)al.unshift(['Hay '+nuevos+' pedido'+(nuevos>1?'s':'')+' nuevo'+(nuevos>1?'s':'')+' por pasar a CJ.','red']);
+  $('alerts').innerHTML=al.map(a=>'<div class="alert '+a[1]+'"><i></i><span>'+esc(a[0])+'</span></div>').join('');
+  // rutina
+  const rd=S.rutina.done||{};
+  $('rutina').innerHTML=RUT.map((t,i)=>'<li class="'+(rd[i]?'done':'')+'"><input type="checkbox" id="r'+i+'" data-rut="'+i+'" '+(rd[i]?'checked':'')+'><label for="r'+i+'">'+esc(t)+'</label></li>').join('');
+  const n=RUT.filter((_,i)=>rd[i]).length;$('rutinaNote').textContent=n===RUT.length?'¡Rutina de hoy completa!':n+' de '+RUT.length+' pasos hechos hoy. Mañana empieza en blanco.';
+  // tareas
+  const ts=[...S.tareas].sort((a,b)=>(a.hecha-b.hecha)||((a.orden||0)-(b.orden||0)));
+  $('tareas').innerHTML=ts.length?ts.map(t=>'<li class="'+(t.hecha?'done':'')+'"><input type="checkbox" id="t-'+esc(t.id)+'" data-tarea="'+esc(t.id)+'" '+(t.hecha?'checked':'')+'><label for="t-'+esc(t.id)+'">'+esc(t.texto)+(t.quien?' <span class="tag">'+esc(t.quien)+'</span>':'')+'</label></li>').join(''):'<li class="note" style="display:block">No hay tareas todavía.</li>';
+  $('tareasN').textContent=S.tareas.filter(t=>!t.hecha).length+' pendientes';
+  // video de hoy
+  const dn=S.plan.done||{};let k=PLAN.findIndex((_,i)=>!dn[i+'-0']||!dn[i+'-1']);
+  if(S.estado!=='act')$('vidHoy').innerHTML='<p>Los videos empiezan cuando la tienda esté vendiendo. El primero será:</p><p class="lead">“'+esc(PLAN[0][0])+'”</p><p class="note">Mientras tanto, mándame el video del especiero de CJ y yo lo edito.</p>';
+  else if(k<0)$('vidHoy').innerHTML='<p class="lead">¡Terminaste los 14 días!</p><p class="note">Mándame las vistas y armamos el plan siguiente.</p>';
+  else $('vidHoy').innerHTML='<p class="note">Día '+(k+1)+' de 14</p>'+PLAN[k].map((h,j)=>'<p class="lead" style="font-size:17px">'+(dn[k+'-'+j]?'✓ ':'○ ')+esc(h)+'</p>').join('');
+}
+function renderPedidos(){
+  const sel=$('pProd'),cur=sel.value;
+  sel.innerHTML=Object.entries(S.prod).sort((a,b)=>(a[1].orden||0)-(b[1].orden||0)).map(([id,p])=>'<option value="'+esc(id)+'">'+esc(id+' · '+p.nombre)+'</option>').join('');
+  if(cur)sel.value=cur;
+  const rows=[...S.pedidos].sort((a,b)=>String(b.fecha).localeCompare(String(a.fecha)));
+  $('pedT').tBodies[0].innerHTML=rows.map(o=>'<tr class="click" data-ped="'+esc(o.id)+'"><td data-l="Fecha">'+esc(o.fecha)+'</td><td data-l="Pedido">'+esc(o.numero)+'</td><td data-l="Producto">'+esc(o.producto)+'</td><td class="n" data-l="Cant.">'+esc(o.cantidad)+'</td><td class="n" data-l="Cobrado">'+esc(money(o.precio))+'</td><td class="n" data-l="Ganancia">'+esc(money(pedCalc(o)))+'</td><td data-l="Estado"><span class="tag t-'+esc(String(o.estado).split(' ')[0])+'">'+esc(o.estado)+'</span></td><td data-l="Tracking">'+esc(o.tracking||'—')+'</td></tr>').join('');
+  $('pedEmpty').hidden=rows.length>0;
+}
+function renderVideos(){
+  const dn=S.plan.done||{},vs=S.plan.vistas||{};
+  $('days').innerHTML=PLAN.map((p,i)=>{const n=(dn[i+'-0']?1:0)+(dn[i+'-1']?1:0);return '<div class="day glass"><h3>Día '+(i+1)+'<small>'+n+'/2</small></h3>'+p.map((h,j)=>{const k=i+'-'+j;return '<div class="vid"><input type="checkbox" id="v'+k+'" data-v="'+k+'" '+(dn[k]?'checked':'')+' aria-label="Publicado"><label for="v'+k+'">'+esc(h)+'</label><input type="number" min="0" placeholder="vistas" data-vv="'+k+'" value="'+esc(vs[k]??'')+'" aria-label="Vistas"></div>'}).join('')+'</div>'}).join('');
+}
+function renderProductos(){
+  $('comision').value=S.comision;
+  const rows=Object.entries(S.prod).sort((a,b)=>(a[1].orden||0)-(b[1].orden||0));
+  $('prodT').tBodies[0].innerHTML=rows.map(([id,p])=>{const g=gan(p),m=p.precio?g/p.precio:0;
+    const inp=(f,step)=>'<input type="number" step="'+step+'" min="0" data-pid="'+esc(id)+'" data-pf="'+f+'" value="'+esc(p[f])+'" style="max-width:7.5em;text-align:right'+((f==='costo'||f==='envio')?';background:color-mix(in srgb,var(--gold) 14%,transparent)':'')+'" aria-label="'+f+'">';
+    return '<tr><td data-l="Producto"><b>'+esc(id)+'</b> · '+esc(p.nombre)+'</td><td data-l="Estado"><span class="tag">'+esc(p.estado)+'</span></td><td class="n" data-l="Precio">'+inp('precio','0.01')+'</td><td class="n" data-l="Costo CJ">'+inp('costo','0.01')+'</td><td class="n" data-l="Envío">'+inp('envio','0.01')+'</td><td class="n" data-l="Ganancia" style="color:'+(m>=.3?'var(--ok)':'var(--coral)')+';font-weight:600">'+esc(money(g))+'</td><td class="n" data-l="Margen">'+esc((m*100).toFixed(1))+' %</td></tr>'}).join('');
+}
+$('resp').innerHTML=RESP.map((r,i)=>'<div class="copy glass"><div><b>'+esc(r[0])+'</b><div class="en">'+esc(r[1])+'</div><div class="es">'+esc(r[2])+'</div></div><button data-r="'+i+'">Copiar</button></div>').join('');
+$('pEstado').innerHTML=ESTADOS.map(e=>'<option>'+esc(e)+'</option>').join('');
+function renderAll(){renderHoy();renderPedidos();renderVideos();renderProductos()}
+
+/* ---------- copy ---------- */
+function copy(text){const ok=()=>toast('Copiado. Ahora pégalo en TikTok.');const fb=()=>{const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Selecciona el texto y cópialo a mano.')}a.remove()};
+  if(navigator.clipboard)navigator.clipboard.writeText(text).then(ok,fb);else fb()}
+document.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r)copy(RESP[+r.dataset.r][1]);const c=e.target.closest('[data-copy]');if(c)copy($(c.dataset.copy).textContent)});
+
+/* ---------- writes ---------- */
+const need=()=>{if(!db){toast('Sin conexión con la base de datos: no se guardó.');return false}return true};
+const fail=e=>{console.error(e);toast(e&&e.code==='quota_exceeded'?'La base de datos está llena.':'No se pudo guardar. Inténtalo otra vez.')};
+async function w(path,data,merge){if(!need())return;try{const ref=db.doc(path);if(merge)await ref.update(data);else await ref.set(data)}catch(e){fail(e)}}
+
+document.querySelectorAll('#stateBtns button').forEach(b=>b.addEventListener('click',async()=>{S.estado=b.dataset.st;renderHoy();await w('tienda/estado',{estado:S.estado,fecha:today});toast('Estado guardado: '+ST[S.estado].pill)}));
+$('rutina').addEventListener('change',async e=>{const i=e.target.dataset.rut;if(i==null)return;const done={...(S.rutina.done||{}),[i]:e.target.checked};S.rutina={done};renderHoy();await w('rutina/'+today,{done})});
+$('tareas').addEventListener('change',async e=>{const id=e.target.dataset.tarea;if(!id)return;const t=S.tareas.find(x=>x.id===id);if(!t)return;t.hecha=e.target.checked;renderHoy();await w('tareas/'+id,{hecha:t.hecha},true)});
+$('tareaF').addEventListener('submit',async e=>{e.preventDefault();const v=$('tareaIn').value.trim();if(!v||!need())return;$('tareaIn').value='';try{await db.collection('tareas').add({texto:v,quien:'Julio',hecha:false,orden:Date.now()});toast('Tarea añadida')}catch(er){fail(er)}});
+$('days').addEventListener('change',async e=>{const k=e.target.dataset.v,kv=e.target.dataset.vv;
+  if(k){S.plan.done={...S.plan.done,[k]:e.target.checked};renderHoy();renderVideos();await w('tienda/plan',{done:{[k]:e.target.checked}},true)}
+  if(kv){const n=Math.max(0,parseInt(e.target.value,10)||0);S.plan.vistas={...S.plan.vistas,[kv]:n};renderHoy();await w('tienda/plan',{vistas:{[kv]:n}},true)}});
+$('comision').addEventListener('change',async e=>{const v=Math.min(50,Math.max(0,parseFloat(e.target.value)||0));S.comision=v;renderAll();await w('tienda/supuestos',{comision:v})});
+$('prodT').addEventListener('change',async e=>{const id=e.target.dataset.pid,f=e.target.dataset.pf;if(!id)return;const v=Math.max(0,parseFloat(e.target.value)||0);S.prod[id]={...S.prod[id],[f]:v};renderAll();await w('productos/'+id,{[f]:v},true)});
+
+/* pedidos form */
+let editing=null,delArm=false;
+function resetForm(){editing=null;delArm=false;$('pedF').reset();$('pFecha').value=today;$('pCant').value=1;$('pProd').value='P1';$('pPrecio').value=(S.prod.P1||DEF_PROD.P1).precio;$('pEstado').value='Nuevo';$('pedTitle').textContent='Nuevo pedido';$('pCancel').hidden=true;$('pDel').hidden=true;$('pDel').textContent='Borrar';$('pSave').textContent='Guardar pedido';calcPreview()}
+function calcPreview(){const o={producto:$('pProd').value,cantidad:$('pCant').value,precio:$('pPrecio').value,estado:$('pEstado').value};$('pCalc').textContent=o.precio?'Ganancia estimada de este pedido: '+money(pedCalc(o)):''}
+$('pProd').addEventListener('change',()=>{const p=S.prod[$('pProd').value];if(p&&!editing)$('pPrecio').value=(p.precio*(+$('pCant').value||1)).toFixed(2);calcPreview()});
+$('pCant').addEventListener('input',()=>{const p=S.prod[$('pProd').value];if(p&&!editing)$('pPrecio').value=(p.precio*(+$('pCant').value||1)).toFixed(2);calcPreview()});
+['pPrecio','pEstado'].forEach(id=>$(id).addEventListener('input',calcPreview));
+$('pedT').addEventListener('click',e=>{const tr=e.target.closest('[data-ped]');if(!tr)return;const o=S.pedidos.find(x=>x.id===tr.dataset.ped);if(!o)return;editing=o.id;
+  $('pFecha').value=o.fecha||today;$('pNum').value=o.numero||'';$('pProd').value=o.producto||'P1';$('pCant').value=o.cantidad||1;$('pPrecio').value=o.precio??'';$('pEstado').value=o.estado||'Nuevo';$('pCJ').value=o.cj||'';$('pTrack').value=o.tracking||'';$('pNotas').value=o.notas||'';
+  $('pedTitle').textContent='Editar pedido '+(o.numero||'');$('pSave').textContent='Guardar cambios';$('pCancel').hidden=false;$('pDel').hidden=false;calcPreview();$('pedF').scrollIntoView({behavior:'smooth',block:'center'})});
+$('pCancel').addEventListener('click',resetForm);
+$('pDel').addEventListener('click',async()=>{if(!editing)return;if(!delArm){delArm=true;$('pDel').textContent='¿Seguro? Toca otra vez';return}if(!need())return;try{await db.doc('pedidos/'+editing).delete();toast('Pedido borrado');resetForm()}catch(e){fail(e)}});
+$('pedF').addEventListener('submit',async e=>{e.preventDefault();if(!need())return;
+  const o={fecha:$('pFecha').value,numero:$('pNum').value.trim(),producto:$('pProd').value,cantidad:Math.max(1,parseInt($('pCant').value,10)||1),precio:Math.max(0,parseFloat($('pPrecio').value)||0),estado:$('pEstado').value,cj:$('pCJ').value.trim(),tracking:$('pTrack').value.trim(),notas:$('pNotas').value.trim()};
+  try{if(editing)await db.doc('pedidos/'+editing).set(o);else await db.collection('pedidos').add(o);toast(editing?'Cambios guardados':'Pedido guardado');resetForm()}catch(er){fail(er)}});
+
+/* guia tabs */
+document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-selected',x===b));['g1','g2','g3','g4'].forEach(id=>$(id).hidden=id!==b.dataset.g)}));
+
+/* routing */
+const VIEWS=['hoy','pedidos','videos','productos','clientes','guia','marca'];
+function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'hoy';VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));window.scrollTo(0,0)}
+addEventListener('hashchange',route);route();
+resetForm();renderAll();
+
+/* ---------- cloud ---------- */
+function setSync(s,t){$('sync').className='sync '+s;$('syncTxt').textContent=t}
+(async()=>{
+  try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
+  if(!db){setSync('off','Sin base de datos');$('banner').hidden=false;$('banner').textContent='Esta vista no está conectada a la base de datos: se ven los datos de ejemplo y no se guardan cambios. Ábrela desde tu enlace de Claude con tu cuenta.';return}
+  let got=false;const timer=setTimeout(()=>{if(!got){setSync('off','Sin conexión');$('banner').hidden=false;$('banner').textContent='La base de datos no responde todavía. Lo que ves puede no estar al día.'}},10000);
+  const okSnap=m=>{if(m&&m.fromCache===false&&!got){got=true;clearTimeout(timer);setSync('on','Guardado en la nube');$('banner').hidden=true}};
+  const err=e=>{clearTimeout(timer);setSync('off','Sin conexión');console.error(e)};
+  db.doc('tienda/estado').onSnapshot(s=>{okSnap(s.metadata);if(s.exists){S.estado=s.data().estado||'rev';renderHoy()}},err);
+  db.doc('tienda/supuestos').onSnapshot(s=>{okSnap(s.metadata);if(s.exists&&typeof s.data().comision==='number'){S.comision=s.data().comision;renderAll()}},err);
+  db.doc('tienda/plan').onSnapshot(s=>{okSnap(s.metadata);if(s.exists){const d=s.data();S.plan={done:{...(d.done||{})},vistas:{...(d.vistas||{})}};renderHoy();renderVideos()}},err);
+  db.doc('rutina/'+today).onSnapshot(s=>{okSnap(s.metadata);S.rutina={done:s.exists?{...(s.data().done||{})}:{}};renderHoy()},err);
+  db.collection('productos').onSnapshot(q=>{okSnap(q.metadata);if(!q.empty){const p={};q.docs.forEach(d=>{const x=d.data();p[d.id]={...DEF_PROD[d.id],...x,precio:+x.precio||0,costo:+x.costo||0,envio:+x.envio||0}});S.prod=p;renderAll()}},err);
+  db.collection('pedidos').onSnapshot(q=>{okSnap(q.metadata);S.pedidos=q.docs.map(d=>({id:d.id,...d.data()}));renderHoy();renderPedidos()},err);
+  db.collection('tareas').onSnapshot(q=>{okSnap(q.metadata);S.tareas=q.docs.map(d=>({id:d.id,...d.data()}));renderHoy()},err);
+})();
+}
+</script>
+</body>
+</html>
