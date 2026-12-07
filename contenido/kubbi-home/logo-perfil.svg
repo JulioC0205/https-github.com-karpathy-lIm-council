@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080">
+<circle cx="540" cy="540" r="540" fill="#0B1020"/>
+<circle cx="540" cy="540" r="500" fill="none" stroke="#C8A45D" stroke-width="10"/>
+<g transform="translate(0 40) scale(1)">
+  <path d="M340 450 L340 290 C340 170 430 100 540 100 C650 100 740 170 740 290 L740 450 C740 482 714 508 682 508 L398 508 C366 508 340 482 340 450 Z" fill="none" stroke="#C8A45D" stroke-width="26" stroke-linejoin="round"/>
+  <path d="M450 210 L450 430 M450 320 L590 225 M450 320 L590 415" fill="none" stroke="#F7F0E3" stroke-width="44" stroke-linecap="round" stroke-linejoin="round"/>
+  <rect x="612" y="196" width="76" height="76" rx="14" fill="#0B1020" stroke="#C8A45D" stroke-width="14"/>
+  <rect x="612" y="370" width="76" height="76" rx="14" fill="#0B1020" stroke="#4FD1C5" stroke-width="14"/>
+  <circle cx="450" cy="320" r="17" fill="#4FD1C5"/>
+</g>
+<text x="540" y="740" text-anchor="middle" font-family="sans-serif" font-size="160" font-weight="800" letter-spacing="12" fill="#F7F0E3">KUBBI</text>
+<line x1="285" y1="808" x2="380" y2="808" stroke="#C8A45D" stroke-width="6" stroke-linecap="round"/>
+<line x1="700" y1="808" x2="795" y2="808" stroke="#C8A45D" stroke-width="6" stroke-linecap="round"/>
+<text x="552" y="828" text-anchor="middle" font-family="serif" font-size="60" font-weight="700" letter-spacing="24" fill="#C8A45D">HOME</text>
+<line x1="470" y1="872" x2="610" y2="872" stroke="#4FD1C5" stroke-width="7" stroke-linecap="round"/>
+</svg>
