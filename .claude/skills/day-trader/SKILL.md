@@ -27,7 +27,7 @@ Usa el script en lugar de calcular de cabeza:
 python3 .claude/skills/day-trader/scripts/position_size.py --cuenta 10000 --riesgo 1 --entrada 50.20 --stop 49.80 --objetivo 51.00
 ```
 
-Opciones: `--cuenta` (capital), `--riesgo` (% por operación), `--entrada`, `--stop`, `--objetivo` (opcional), `--multiplicador` (valor por punto, para futuros; por defecto 1).
+Opciones: `--cuenta` (capital), `--riesgo` (% por operación), `--entrada`, `--stop`, `--objetivo` (opcional), `--multiplicador` (valor por punto, para futuros; por defecto 1), `--comision` (ida y vuelta por unidad), `--deslizamiento` (por lado), `--lote` (tamaño mínimo; 0.001 para fracciones o cripto). Rechaza datos inválidos y bloquea riesgos mayores del 5 % por operación.
 
 Devuelve unidades, capital expuesto, riesgo en dinero y relación R:B. Si la R:B es menor que 1:2, adviértelo.
 
