@@ -1,0 +1,73 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1080" role="img" aria-labelledby="title desc">
+  <title id="title">Kubbi Home Logo Final</title>
+  <desc id="desc">Logo optimizado para Kubbi Home, combinando el concepto de organizador modular y estética futurista-clásica.</desc>
+
+  <defs>
+    <style>
+      .bg-circle { fill: #0B1020; }
+      .border-ring { fill: none; stroke: #D4AF37; stroke-width: 8; stroke-opacity: 0.8; }
+      .kubbi-text {
+        font-family: 'Montserrat', 'Helvetica Neue', Arial, sans-serif;
+        font-weight: 800;
+        font-size: 140px;
+        fill: #F4EFE4;
+        letter-spacing: 22px;
+      }
+      .home-text {
+        font-family: Georgia, 'Times New Roman', serif;
+        font-weight: 600;
+        font-size: 52px;
+        fill: #D4AF37;
+        letter-spacing: 28px;
+      }
+    </style>
+  </defs>
+
+  <!-- Fondo circular optimizado para TikTok Avatar -->
+  <circle cx="540" cy="540" r="512" class="bg-circle" />
+  <circle cx="540" cy="540" r="475" class="border-ring" />
+
+  <!-- SÍMBOLO: Cubby Isométrico + K Futurista -->
+  <g transform="translate(340, 155)">
+    <!-- Contenedor exterior tipo cajón / compartimento -->
+    <path 
+      d="M 200 0 L 400 115 L 400 345 L 200 460 L 0 345 L 0 115 Z" 
+      fill="none" 
+      stroke="#D4AF37" 
+      stroke-width="14" 
+      stroke-linejoin="round"
+    />
+    
+    <!-- Compartimentos internos / Cajas de organización -->
+    <path d="M 200 55 L 340 135 L 200 215 L 60 135 Z" fill="#3A98B9" fill-opacity="0.25" stroke="#3A98B9" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M 200 245 L 340 325 L 200 405 L 60 325 Z" fill="#3A98B9" fill-opacity="0.15" stroke="#3A98B9" stroke-width="7" stroke-linejoin="round"/>
+
+    <!-- Letra K Geométrica Central -->
+    <polyline 
+      points="90,140 90,320 200,380 310,320" 
+      fill="none" 
+      stroke="#F4EFE4" 
+      stroke-width="22" 
+      stroke-linecap="round" 
+      stroke-linejoin="round"
+    />
+    <line x1="180" y1="230" x2="305" y2="150" stroke="#F4EFE4" stroke-width="22" stroke-linecap="round"/>
+    
+    <!-- Nodo central de precisión tecnológica -->
+    <circle cx="200" cy="230" r="16" fill="#3A98B9" />
+  </g>
+
+  <!-- TIPOGRAFÍA -->
+  <!-- KUBBI -->
+  <text x="551" y="730" text-anchor="middle" class="kubbi-text">KUBBI</text>
+
+  <!-- Líneas decorativas de separación elegante -->
+  <line x1="320" y1="775" x2="420" y2="775" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" />
+  <line x1="660" y1="775" x2="760" y2="775" stroke="#D4AF37" stroke-width="4" stroke-linecap="round" />
+
+  <!-- HOME -->
+  <text x="554" y="845" text-anchor="middle" class="home-text">HOME</text>
+
+  <!-- Acento inferior sutil -->
+  <path d="M 450 885 H 630" fill="none" stroke="#3A98B9" stroke-width="6" stroke-linecap="round" stroke-opacity="0.8" />
+</svg>
