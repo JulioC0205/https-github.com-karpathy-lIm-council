@@ -41,6 +41,9 @@ a{color:inherit}
 .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
 .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px}
+.anim{margin:18px 0 8px;display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:22px;align-items:center}
+.anim video{width:100%;aspect-ratio:1;border-radius:16px;display:block;background:#030810}
+@media(max-width:700px){.anim{grid-template-columns:minmax(0,1fr)}}
 .logos figure{margin:0;text-align:center}
 .logos img{width:100%;max-width:260px;aspect-ratio:1;object-fit:cover;border-radius:50%;display:block;margin:0 auto 10px;background:#0b1526}
 .logos figcaption{font-size:15px;color:var(--muted)}
@@ -98,7 +101,9 @@ footer{font-size:14px;color:var(--muted)}
 <section class="band">
 <div class="wrap">
   <h2>El logo de la tienda</h2>
-  <p>Escogiste el hexágono dorado redondo. También hay dos versiones en 3D de cristal. Dime cuál de las dos 3D te gusta más y con esa hago el logo animado.</p>
+  <p>Escogiste el hexágono dorado redondo y la versión 3D flotante. Esta es la animación, para los videos de TikTok y las historias de Instagram.</p>
+  <div class="anim"><video src="kubbi-animado.mp4" autoplay muted loop playsinline controls aria-label="Logo de Kubbi Home animado"></video>
+  <p class="small">Logo animado: 14 segundos que se repiten. Aparece girando, se cierra en círculo, hace una falla digital, da 2 vueltas como moneda, se deshace en franjas, sale disparado y estalla en un punto de luz.</p></div>
   <div class="grid3 logos" style="margin-top:16px">
     <figure><img src="logo.jpg" alt="Logo oficial plano"><figcaption><b>Logo oficial</b>Para la foto de perfil de TikTok e Instagram</figcaption></figure>
     <figure><img src="logo-3d-frontal.jpg" alt="Logo 3D de frente"><figcaption><b>3D de frente</b>Cristal con borde dorado</figcaption></figure>
@@ -116,7 +121,7 @@ footer{font-size:14px;color:var(--muted)}
       <ul class="chk">
         <li><span class="ic i-ok">✓</span><span>La solicitud de la tienda está en revisión, ya sin errores en la licencia.</span></li>
         <li><span class="ic i-ok">✓</span><span>Envío configurado con TikTok Shipping (envío gratis desde $15).</span></li>
-        <li><span class="ic i-ok">✓</span><span>El nombre (Kubbi Home) y el logo oficial.</span></li>
+        <li><span class="ic i-ok">✓</span><span>El nombre (Kubbi Home), el logo oficial y el logo animado.</span></li>
         <li><span class="ic i-ok">✓</span><span>Investigación de mercado: el especiero es el producto que más se vende en su categoría.</span></li>
         <li><span class="ic i-ok">✓</span><span>La ficha del especiero, con título, descripción y precio, en inglés.</span></li>
         <li><span class="ic i-ok">✓</span><span>El guion del primer video y el plan de 14 días, que revisó el consejo de IAs.</span></li>
@@ -132,8 +137,7 @@ footer{font-size:14px;color:var(--muted)}
         <li><span class="ic i-no">!</span><span><b>Clave de CJ.</b> La que tenemos guardada no funciona. Sin ella, los pedidos se pasan a mano en CJ, y te enseño cómo.</span></li>
         <li><span class="ic i-to">Yo</span><span>Confirmar el costo real del producto en CJ y la comisión de TikTok antes de publicar.</span></li>
         <li><span class="ic i-to">Yo</span><span>Escribir los 10 primeros videos y las respuestas para los clientes en inglés.</span></li>
-        <li><span class="ic i-to">Yo</span><span>Hacer el logo animado cuando escojas la versión 3D.</span></li>
-      </ul>
+              </ul>
     </div>
   </div>
 </div>
