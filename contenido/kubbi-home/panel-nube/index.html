@@ -109,6 +109,12 @@ tr.click:hover td{background:var(--glass)}
 .vid input[type=number]{min-height:36px;padding:6px 8px;font-size:14px}
 .copy{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;padding:14px;align-items:start}
 .copy b{display:block;font-size:14px;color:var(--gold2)}
+.resp{padding:16px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.resp .rt{grid-column:1/-1;font:600 17px Outfit,sans-serif;color:var(--gold2)}
+.lang{display:flex;flex-direction:column;gap:8px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line)}
+.lang p{margin:0;flex:1}
+.lang button{align-self:flex-start}
+.flag{font-size:12px;font-weight:600;color:var(--cyan)}
 .copy .en{font-weight:500;margin:4px 0}
 .copy .es{color:var(--muted);font-size:14px}
 pre{white-space:pre-wrap;font:15px/1.5 Inter,system-ui,sans-serif;margin:0;padding:14px}
@@ -128,7 +134,7 @@ ol.steps li{margin-bottom:7px}
 .banner{margin-bottom:16px;padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--coral) 50%,transparent);background:color-mix(in srgb,var(--coral) 10%,transparent);font-size:14.5px}
 footer{color:var(--muted);font-size:13px;margin-top:30px}
 @media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.film{max-width:420px;width:100%;margin:0 auto}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{grid-template-columns:repeat(2,minmax(0,1fr))}form.f{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.grid3,.grid2{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.sync span{display:none}.copy{grid-template-columns:minmax(0,1fr)}form.f{grid-template-columns:minmax(0,1fr)}.fld.w2{grid-column:auto}table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.stack td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}table.stack td::before{content:attr(data-l);color:var(--muted);text-align:left}}
+@media(max-width:640px){.resp{grid-template-columns:minmax(0,1fr)}.grid3,.grid2{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.sync span{display:none}.copy{grid-template-columns:minmax(0,1fr)}form.f{grid-template-columns:minmax(0,1fr)}.fld.w2{grid-column:auto}table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.stack td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}table.stack td::before{content:attr(data-l);color:var(--muted);text-align:left}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
@@ -271,8 +277,8 @@ Please check the dimensions before ordering.</pre>
 <!-- CLIENTES -->
 <section class="view" id="v-clientes" hidden>
   <h2>Respuestas para clientes</h2>
-  <p class="note">Contesta siempre dentro de TikTok. Un clic copia la respuesta en inglés; debajo dice qué significa.</p>
-  <div class="grid2 sec" id="resp"></div>
+  <p class="note">Contesta siempre dentro de TikTok y <b>en el mismo idioma en que te escribe el cliente</b>: si escribe en inglés, copia la de inglés; si escribe en español, copia la de español. Las dos dicen lo mismo.</p>
+  <div class="sec" id="resp" style="display:grid;gap:14px"></div>
 </section>
 
 <!-- GUIA -->
@@ -302,7 +308,7 @@ Please check the dimensions before ordering.</pre>
     <ol class="steps">
       <li>Mira de qué se trata: no le llegó, le llegó tarde, llegó roto, recibió otro producto o quiere cancelar.</li>
       <li>Busca el pedido en TikTok y en <a href="#pedidos">Pedidos</a>.</li>
-      <li>Copia la respuesta que corresponda en <a href="#clientes">Clientes</a>.</li>
+      <li>Copia la respuesta que corresponda en <a href="#clientes">Clientes</a>, en el idioma del cliente.</li>
       <li>Si llegó roto, pide fotos del producto y de la caja por TikTok.</li>
       <li>Cambia el estado a <b>Reclamo</b> y mándame una foto si no sabes qué hacer.</li>
     </ol>
@@ -369,8 +375,16 @@ rec:{pill:'Rechazada: hay que corregir algo',t:'TikTok pidió una corrección. T
 const STEPS=[['Solicitud','enviada'],['Preparación','logo, producto, videos'],['Revisión','TikTok, 1 a 3 días'],['Impuestos','y @kubbihome'],['Subir producto','especiero'],['Vender','2 videos al día']];
 const ESTADOS=['Nuevo','Pedido en CJ','Tracking subido','Entregado','Reclamo','Cancelado','Devuelto'];
 const PLAN=[['Welcome to Kubbi Home','Spice cabinet looks like this? Try this.'],['3 signs your spices are out of control','Spin. Grab. Done.'],['Small kitchen organization idea','Stop buying the same spice twice'],['POV: you can finally find the paprika','Does it include jars? Yes, 12 + labels'],['Kitchen organization find under $35','This makes spices easier to see'],['3 spice storage mistakes','Before you buy, check your cabinet size'],['Pantry reset idea for small homes','Launch week coupon (only if real)'],['No drilling. No complicated setup.','For anyone tired of messy spice jars'],['Loose bottles vs. organizer','3 benefits in 7 seconds'],['Tiny kitchen organization idea','One of the easiest spice cabinet fixes'],['Organize spices by how often you use them','This helps keep spices easy to find'],['Apartment kitchen organization idea','Countertop or cabinet? Comment below'],['Stop digging through spice bottles','Small pantry organization tip'],['Kubbi Home spice rack recap','Follow Kubbi Home for more finds']];
-const RUT=['Abrir TikTok Seller Center: ¿aprobación, rechazo o mensajes?','Marcar arriba el estado de la tienda','Revisar pedidos nuevos (si hay, atenderlos primero)','Contestar a los clientes con las respuestas seguras','Publicar los 2 videos del día','Anotar pedidos, videos y vistas en este panel'];
-const RESP=[['Gracias por comprar','Thank you so much for your order! 💛 We hope you love it.','¡Gracias por tu pedido! Esperamos que te encante.'],['Pedido sin tracking aún','Hi! Thank you for your order. We are processing it and will update the tracking information as soon as it is available.','Lo estamos procesando y pondremos el rastreo en cuanto esté.'],['¿Dónde está? (con tracking)',"Hi! Thanks for your order 😊 You can see the latest tracking update in your TikTok order. We'll keep an eye on it too!",'Puedes ver el rastreo en tu pedido de TikTok; nosotros también lo vigilamos.'],['Llegó roto o dañado',"I'm sorry for the inconvenience. Please send photos of the item and the packaging through TikTok Shop so we can review the issue and follow the correct process.",'Lo sentimos. Manda fotos del producto y la caja por TikTok para revisarlo.'],['Quiere cancelar o devolver','Thanks for letting us know. Please use the cancel/return option in your TikTok order and we will review it as soon as possible.','Usa la opción de cancelar o devolver en tu pedido de TikTok y lo revisamos.'],['¿Qué medidas tiene?','Great question! The exact size is listed in the product details. Please check your cabinet space before ordering.','Las medidas están en la ficha; revisa tu espacio antes de comprar.'],['¿Trae frascos?','Yes! It comes with 12 glass jars and labels.','Sí, trae 12 frascos de vidrio y etiquetas.'],['¿Cuánto tarda?','The estimated delivery date is shown at checkout and in your TikTok order.','La fecha estimada aparece al pagar y en tu pedido de TikTok.']];
+const RUT=['Abrir TikTok Seller Center: ¿aprobación, rechazo o mensajes?','Marcar arriba el estado de la tienda','Revisar pedidos nuevos (si hay, atenderlos primero)','Contestar a los clientes en su idioma (inglés o español)','Publicar los 2 videos del día','Anotar pedidos, videos y vistas en este panel'];
+const RESP=[
+['Gracias por comprar','Thank you so much for your order! 💛 We hope you love it.','¡Muchas gracias por su pedido! 💛 Esperamos que le encante.'],
+['Pedido sin tracking aún','Hi! Thank you for your order. We are processing it and will update the tracking information as soon as it is available.','¡Hola! Gracias por su pedido. Lo estamos procesando y actualizaremos la información de rastreo en cuanto esté disponible.'],
+['¿Dónde está? (con tracking)',"Hi! Thanks for your order 😊 You can see the latest tracking update in your TikTok order. We'll keep an eye on it too!",'¡Hola! Gracias por su pedido 😊 Puede ver la última actualización del rastreo en su pedido de TikTok. ¡Nosotros también lo estamos vigilando!'],
+['Llegó roto o dañado',"I'm sorry for the inconvenience. Please send photos of the item and the packaging through TikTok Shop so we can review the issue and follow the correct process.",'Lamentamos mucho el inconveniente. Por favor, envíenos fotos del producto y del empaque por TikTok Shop para revisar el problema y seguir el proceso correcto.'],
+['Quiere cancelar o devolver','Thanks for letting us know. Please use the cancel/return option in your TikTok order and we will review it as soon as possible.','Gracias por avisarnos. Por favor, use la opción de cancelar o devolver en su pedido de TikTok y lo revisaremos lo antes posible.'],
+['¿Qué medidas tiene?','Great question! The exact size is listed in the product details. Please check your cabinet space before ordering.','¡Buena pregunta! Las medidas exactas están en los detalles del producto. Por favor, revise el espacio de su gabinete antes de comprar.'],
+['¿Trae frascos?','Yes! It comes with 12 glass jars and labels.','¡Sí! Incluye 12 frascos de vidrio y etiquetas.'],
+['¿Cuánto tarda?','The estimated delivery date is shown at checkout and in your TikTok order.','La fecha estimada de entrega aparece al pagar y en su pedido de TikTok.']];
 
 const gan=(p)=>{const c=S.comision/100;return p.precio-p.costo-p.envio-p.precio*c};
 const pedCalc=o=>{const p=S.prod[o.producto]||{costo:0,envio:0};const q=+o.cantidad||1;const cob=+o.precio||0;
@@ -439,14 +453,14 @@ function renderProductos(){
     const inp=(f,step)=>'<input type="number" step="'+step+'" min="0" data-pid="'+esc(id)+'" data-pf="'+f+'" value="'+esc(p[f])+'" style="max-width:7.5em;text-align:right'+((f==='costo'||f==='envio')?';background:color-mix(in srgb,var(--gold) 14%,transparent)':'')+'" aria-label="'+f+'">';
     return '<tr><td data-l="Producto"><b>'+esc(id)+'</b> · '+esc(p.nombre)+'</td><td data-l="Estado"><span class="tag">'+esc(p.estado)+'</span></td><td class="n" data-l="Precio">'+inp('precio','0.01')+'</td><td class="n" data-l="Costo CJ">'+inp('costo','0.01')+'</td><td class="n" data-l="Envío">'+inp('envio','0.01')+'</td><td class="n" data-l="Ganancia" style="color:'+(m>=.3?'var(--ok)':'var(--coral)')+';font-weight:600">'+esc(money(g))+'</td><td class="n" data-l="Margen">'+esc((m*100).toFixed(1))+' %</td></tr>'}).join('');
 }
-$('resp').innerHTML=RESP.map((r,i)=>'<div class="copy glass"><div><b>'+esc(r[0])+'</b><div class="en">'+esc(r[1])+'</div><div class="es">'+esc(r[2])+'</div></div><button data-r="'+i+'">Copiar</button></div>').join('');
+$('resp').innerHTML=RESP.map((r,i)=>'<div class="resp glass"><b class="rt">'+esc(r[0])+'</b><div class="lang"><span class="flag">English</span><p>'+esc(r[1])+'</p><button data-r="'+i+'" data-l="1">Copiar en inglés</button></div><div class="lang"><span class="flag">Español</span><p>'+esc(r[2])+'</p><button data-r="'+i+'" data-l="2">Copiar en español</button></div></div>').join('');
 $('pEstado').innerHTML=ESTADOS.map(e=>'<option>'+esc(e)+'</option>').join('');
 function renderAll(){renderHoy();renderPedidos();renderVideos();renderProductos()}
 
 /* ---------- copy ---------- */
 function copy(text){const ok=()=>toast('Copiado. Ahora pégalo en TikTok.');const fb=()=>{const a=document.createElement('textarea');a.value=text;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){toast('Selecciona el texto y cópialo a mano.')}a.remove()};
   if(navigator.clipboard)navigator.clipboard.writeText(text).then(ok,fb);else fb()}
-document.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r)copy(RESP[+r.dataset.r][1]);const c=e.target.closest('[data-copy]');if(c)copy($(c.dataset.copy).textContent)});
+document.addEventListener('click',e=>{const r=e.target.closest('[data-r]');if(r)copy(RESP[+r.dataset.r][+(r.dataset.l||1)]);const c=e.target.closest('[data-copy]');if(c)copy($(c.dataset.copy).textContent)});
 
 /* ---------- writes ---------- */
 const need=()=>{if(!db){toast('Sin conexión con la base de datos: no se guardó.');return false}return true};
