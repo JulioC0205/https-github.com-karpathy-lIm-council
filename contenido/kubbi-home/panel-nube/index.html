@@ -115,6 +115,38 @@ tr.click:hover td{background:var(--glass)}
 .lang p{margin:0;flex:1}
 .lang button{align-self:flex-start}
 .flag{font-size:12px;font-weight:600;color:var(--cyan)}
+.pgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
+.pcard{padding:18px;display:flex;flex-direction:column;gap:14px}
+.phead{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.phead h3{margin:0;font-size:20px}
+.ready{font-size:13px;color:var(--muted);text-align:right;flex:none}
+.ready b{display:block;font:800 22px Outfit,sans-serif;color:var(--gold2)}
+.gal{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:10px}
+.gmain{aspect-ratio:1;border-radius:14px;overflow:hidden;border:1px solid var(--rim);background:#030810;display:grid;place-items:center;text-align:center}
+.gmain img,.gmain video{width:100%;height:100%;object-fit:cover;display:block}
+.gph{padding:14px;font-size:13.5px;color:var(--muted)}
+.gph b{display:block;color:var(--ink);font:600 16px Outfit,sans-serif;margin-bottom:6px}
+.gph ol{text-align:left;margin:6px 0 0;padding-left:18px}
+.thumbs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;align-content:start}
+.th{position:relative;aspect-ratio:1;border-radius:10px;overflow:hidden;border:1px solid var(--line);background:#030810;padding:0;min-height:0}
+.th img,.th video{width:100%;height:100%;object-fit:cover;display:block}
+.th.sel{outline:2px solid var(--gold)}
+.th .x{position:absolute;top:4px;right:4px;width:26px;height:26px;min-height:0;padding:0;border-radius:50%;font-size:14px;background:rgba(0,0,0,.65);color:#fff;border:0}
+.th .x.arm{background:var(--coral)}
+.up{aspect-ratio:1;border-radius:10px;border:1.5px dashed var(--rim);display:grid;place-items:center;text-align:center;font-size:13px;color:var(--gold2);cursor:pointer;padding:6px}
+.up input{position:absolute;width:1px;height:1px;opacity:0}
+.prices{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;align-items:end}
+.prices .fld input{padding:8px;min-height:40px;text-align:right}
+.prices .res{font:800 20px Outfit,sans-serif;white-space:nowrap}
+.ftext{white-space:pre-wrap;font-size:14.5px;padding:12px;border-radius:12px;background:color-mix(in srgb,var(--bg) 55%,transparent);border:1px solid var(--line);max-height:220px;overflow:auto}
+.ftitle{font-weight:600;font-size:15px}
+.pmeta{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
+.ck{display:flex;gap:8px;align-items:center;font-size:14px;min-height:44px}
+.miss{display:flex;flex-wrap:wrap;gap:6px}
+.miss span{font-size:12.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.miss span.ok{color:var(--ok);border-color:color-mix(in srgb,var(--ok) 50%,transparent)}
+.meter{height:8px;border-radius:4px;background:var(--line);overflow:hidden}
+.meter span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--cyan),var(--gold))}
 .langsw{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px;padding:8px 10px;border-radius:14px;margin-top:6px}
 .langsw span{font-size:14px;color:var(--muted);font-weight:600;padding:0 4px}
 .langsw button[aria-pressed=true]{background:linear-gradient(180deg,var(--gold2),var(--gold));color:#1a1203;border-color:transparent}
@@ -140,8 +172,8 @@ ol.steps li{margin-bottom:7px}
 #toast.on{opacity:1;transform:translateX(-50%)}
 .banner{margin-bottom:16px;padding:12px 16px;border-radius:12px;border:1px solid color-mix(in srgb,var(--coral) 50%,transparent);background:color-mix(in srgb,var(--coral) 10%,transparent);font-size:14.5px}
 footer{color:var(--muted);font-size:13px;margin-top:30px}
-@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr)}.film{max-width:420px;width:100%;margin:0 auto}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{grid-template-columns:repeat(2,minmax(0,1fr))}form.f{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:640px){.resp1{grid-template-columns:minmax(0,1fr)}.resp{grid-template-columns:minmax(0,1fr)}.grid3,.grid2{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.sync span{display:none}.copy{grid-template-columns:minmax(0,1fr)}form.f{grid-template-columns:minmax(0,1fr)}.fld.w2{grid-column:auto}table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.stack td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}table.stack td::before{content:attr(data-l);color:var(--muted);text-align:left}}
+@media(max-width:1000px){.pgrid{grid-template-columns:minmax(0,1fr)}.hero{grid-template-columns:minmax(0,1fr)}.film{max-width:420px;width:100%;margin:0 auto}.kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.grid3{grid-template-columns:repeat(2,minmax(0,1fr))}.logos{grid-template-columns:repeat(2,minmax(0,1fr))}form.f{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:640px){.prices{grid-template-columns:repeat(3,minmax(0,1fr))}.gal{grid-template-columns:minmax(0,1fr)}.resp1{grid-template-columns:minmax(0,1fr)}.resp{grid-template-columns:minmax(0,1fr)}.grid3,.grid2{grid-template-columns:minmax(0,1fr)}.track{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:14px}.sync span{display:none}.copy{grid-template-columns:minmax(0,1fr)}form.f{grid-template-columns:minmax(0,1fr)}.fld.w2{grid-column:auto}table.stack thead{display:none}table.stack tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)}table.stack td{border:0;padding:3px 0;display:flex;justify-content:space-between;gap:12px;text-align:right}table.stack td::before{content:attr(data-l);color:var(--muted);text-align:left}}
 @media(prefers-reduced-motion:reduce){#toast{transition:none}}
 </style>
 </head>
@@ -150,7 +182,7 @@ footer{color:var(--muted);font-size:13px;margin-top:30px}
 <div class="bar"><div class="wrap">
   <div class="brand"><img src="archivos-marca/logo.jpg" alt="">Kubbi Home</div>
   <nav class="tabs" aria-label="Secciones">
-    <a href="#hoy">Hoy</a><a href="#pedidos">Pedidos</a><a href="#videos">Videos</a><a href="#productos">Productos</a><a href="#clientes">Clientes</a><a href="#guia">Guía</a><a href="#marca">Marca</a>
+    <a href="#hoy">Hoy</a><a href="#pedidos">Pedidos</a><a href="#videos">Videos</a><a href="#productos">Productos</a><a href="#clientes">Clientes</a><a href="#guia">Guía</a><a href="#marca">Marca</a><a href="#respaldo">Respaldo</a>
   </nav>
   <div class="sync" id="sync"><i></i><span id="syncTxt">Conectando…</span></div>
 </div></div>
@@ -254,21 +286,30 @@ footer{color:var(--muted);font-size:13px;margin-top:30px}
 
 <!-- PRODUCTOS -->
 <section class="view" id="v-productos" hidden>
-  <h2>Productos y márgenes</h2>
-  <p class="note">Cambia el precio, el costo de CJ o el envío, y la ganancia se recalcula. El fondo dorado marca los datos que faltan por confirmar.</p>
-  <div class="glass sec card" style="max-width:520px">
-    <label class="fld">Comisión de TikTok (%) <span>estimada en 8 %; se confirma en el Seller Center</span><input type="number" id="comision" step="0.1" min="0" max="50"></label>
+  <div class="row"><div><h2>Productos</h2><p class="note">Cada producto con sus fotos, su ficha en inglés y en español, sus medidas y su ganancia. Las fotos se achican solas antes de guardarse para ocupar poco espacio.</p></div>
+  <div class="langsw glass" role="group" aria-label="Idioma de la ficha"><span>Idioma de la ficha:</span><button data-lang="en">🇺🇸 English</button><button data-lang="es">🇪🇸 Español</button></div></div>
+  <div class="glass card sec" style="max-width:560px"><label class="fld">Comisión de TikTok (%) <span>estimada en 8 %; se confirma en el Seller Center</span><input type="number" id="comision" step="0.1" min="0" max="50"></label></div>
+  <div class="pgrid sec" id="prodCards"></div>
+  <p class="note sec">La tienda de TikTok en EE. UU. se sube en inglés. La versión en español sirve para los clientes que escriben en español o para publicaciones en español. Las fotos deben ser las reales del proveedor (CJ), nunca de otras marcas.</p>
+</section>
+
+<!-- RESPALDO -->
+<section class="view" id="v-respaldo" hidden>
+  <h2>Copia de respaldo y espacio</h2>
+  <p class="note">El panel guarda todo en la nube con un límite fijo y gratis; no ocupa espacio en tu computadora ni en tu teléfono. Cuando quieras, baja una copia a la computadora.</p>
+  <div class="grid3 sec">
+    <div class="card glass"><h3>Datos guardados</h3><div class="kpi" style="padding:0"><b id="useDocs">0</b><small>registros (pedidos, tareas, productos)</small></div><div class="meter"><span id="useDocsBar"></span></div><div class="note">Límite: 25,000 registros.</div></div>
+    <div class="card glass"><h3>Fotos guardadas</h3><div class="kpi" style="padding:0"><b id="useFotos">—</b><small id="useFotosS">se calcula al abrir</small></div><div class="meter"><span id="useFotosBar"></span></div></div>
+    <div class="card glass"><h3>Bajar copia a la computadora</h3>
+      <button class="gold" id="bkJson">Copia completa (.json)</button>
+      <button id="bkCsv">Pedidos para Excel (.csv)</button>
+      <div class="note" id="bkNote">Hazlo cada domingo. El archivo se guarda en Descargas.</div></div>
   </div>
-  <div class="glass sec scroll">
-    <table class="stack" id="prodT"><thead><tr><th>Producto</th><th>Estado</th><th class="n">Precio</th><th class="n">Costo CJ</th><th class="n">Envío</th><th class="n">Ganancia</th><th class="n">Margen</th></tr></thead><tbody></tbody></table>
-  </div>
-  <div class="glass card sec">
-    <div class="row"><h3 style="margin:0">Ficha del especiero</h3><div class="langsw" role="group" aria-label="Idioma de la ficha"><span>Idioma:</span><button data-lang="en">🇺🇸 English</button><button data-lang="es">🇪🇸 Español</button></div></div>
-    <pre class="glass" id="fTitle"></pre>
-    <div><button data-copy="fTitle" class="cpT">Copiar el título</button></div>
-    <pre class="glass" id="fDesc"></pre>
-    <div><button data-copy="fDesc" class="cpD">Copiar la descripción</button></div>
-    <p class="note">La tienda de TikTok en EE. UU. se sube en inglés; la versión en español sirve para clientes que escriben en español o para publicaciones en español. Antes de subirla, ajusta las medidas a lo que diga CJ.</p>
+  <div class="card glass sec" style="max-width:720px">
+    <h3>Restaurar una copia</h3>
+    <p class="note">Solo si algo se borró por error. Escoge el archivo .json que bajaste; los pedidos, tareas, productos y el plan vuelven como estaban en esa copia. Las fotos no van en la copia.</p>
+    <input type="file" id="rsFile" accept=".json,application/json" aria-label="Archivo de copia">
+    <button class="danger" id="rsBtn" disabled>Restaurar</button>
   </div>
 </section>
 
@@ -363,7 +404,7 @@ const today=ymd(new Date());
 function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clearTimeout(toast.h);toast.h=setTimeout(()=>t.classList.remove('on'),1800)}
 
 /* ---------- state (defaults render before the cloud answers) ---------- */
-const DEF_PROD={P1:{nombre:'Especiero giratorio 2 pisos + 12 frascos',estado:'Listo',precio:32.99,costo:12,envio:7,orden:1},P2:{nombre:'Organizador deslizable bajo fregadero',estado:'Investigar',precio:29.99,costo:11,envio:7,orden:2},P3:{nombre:'Contenedores transparentes nevera/despensa',estado:'Investigar',precio:26.99,costo:9,envio:6,orden:3},P4:{nombre:'Organizador de sartenes y tapas',estado:'Investigar',precio:24.99,costo:8,envio:6,orden:4},P5:{nombre:'Divisores ajustables para gavetas',estado:'Investigar',precio:19.99,costo:5,envio:5,orden:5}};
+const DEF_PROD={"P1": {"nombre": "Especiero giratorio 2 pisos + 12 frascos", "estado": "Listo", "precio": 32.99, "costo": 12, "envio": 7, "orden": 1, "medidas": "", "costoOk": false, "fotos": [], "titulo_en": "2-Tier 360° Rotating Spice Rack Organizer with 12 Glass Spice Jars & Labels – Countertop Lazy Susan for Kitchen, Pantry & Cabinet – Space-Saving Seasoning Storage", "titulo_es": "Especiero giratorio 360° de 2 pisos con 12 frascos de vidrio y etiquetas – Organizador de especias para encimera, despensa y gabinete – Ahorra espacio", "desc_en": "Turn your messy spice cabinet into a neat, easy-to-reach display.\n\n• 360° rotation, 2 tiers – spin to grab any spice in seconds.\n• 12 glass jars included – clear glass so you can see what's inside.\n• Labels included – organize by name.\n• Space-saving – fits on the countertop, in the pantry or inside a cabinet.\n• Easy to clean – wipe clean.\n\nWhat's in the box: 1 two-tier rotating rack, 12 glass jars with lids, spice labels.\nPlease check the dimensions before ordering.", "desc_es": "Convierta su gabinete de especias desordenado en un exhibidor ordenado y fácil de alcanzar.\n\n• Gira 360°, 2 pisos – gírelo y tome cualquier especia en segundos.\n• Incluye 12 frascos de vidrio – vidrio transparente para ver lo que hay dentro.\n• Incluye etiquetas – organice por nombre.\n• Ahorra espacio – cabe en la encimera, en la despensa o dentro de un gabinete.\n• Fácil de limpiar – se limpia con un paño.\n\nQué incluye la caja: 1 especiero giratorio de 2 pisos, 12 frascos de vidrio con tapa y etiquetas para especias.\nPor favor, revise las medidas antes de comprar."}, "P2": {"nombre": "Organizador deslizable bajo fregadero", "estado": "Investigar", "precio": 29.99, "costo": 11, "envio": 7, "orden": 2, "medidas": "", "costoOk": false, "fotos": [], "titulo_en": "2-Tier Pull-Out Under Sink Organizer – Sliding Storage Shelf for Kitchen & Bathroom Cabinets – Cleaning Supplies Caddy", "titulo_es": "Organizador deslizable de 2 niveles para debajo del fregadero – Repisa con cajón para gabinetes de cocina y baño – Para productos de limpieza", "desc_en": "Make the space under your sink easy to use again.\n\n• 2 tiers – double the storage in the same space.\n• Pull-out sliding baskets – reach the back without digging.\n• Kitchen or bathroom – cleaning supplies, sponges, toiletries.\n• Simple setup.\n\nWhat's in the box: see the product details for exact contents.\nPlease measure your cabinet (width, depth and pipe space) before ordering.", "desc_es": "Vuelva a aprovechar el espacio debajo de su fregadero.\n\n• 2 niveles – el doble de espacio en el mismo lugar.\n• Canastas deslizables – llegue al fondo sin tener que buscar.\n• Para cocina o baño – productos de limpieza, esponjas, artículos de aseo.\n• Fácil de armar.\n\nQué incluye la caja: vea los detalles del producto para el contenido exacto.\nPor favor, mida su gabinete (ancho, fondo y espacio de la tubería) antes de comprar."}, "P3": {"nombre": "Contenedores transparentes nevera/despensa", "estado": "Investigar", "precio": 26.99, "costo": 9, "envio": 6, "orden": 3, "medidas": "", "costoOk": false, "fotos": [], "titulo_en": "Clear Stackable Fridge & Pantry Organizer Bins Set – See-Through Storage Containers with Handles for Refrigerator, Freezer & Cabinets", "titulo_es": "Juego de contenedores transparentes apilables para nevera y despensa – Organizadores con asas para refrigerador, congelador y gabinetes", "desc_en": "See everything at a glance and keep your fridge and pantry tidy.\n\n• Clear bins – find what you need without moving everything.\n• Stackable – use vertical space.\n• Built-in handles – pull out easily.\n• Fridge, pantry or cabinets.\n\nWhat's in the box: see the product details for the number and sizes of bins.\nPlease check the sizes before ordering.", "desc_es": "Vea todo de un vistazo y mantenga ordenadas su nevera y su despensa.\n\n• Contenedores transparentes – encuentre lo que busca sin mover todo.\n• Apilables – aproveche el espacio hacia arriba.\n• Con asas – se sacan con facilidad.\n• Para nevera, despensa o gabinetes.\n\nQué incluye la caja: vea los detalles del producto para la cantidad y los tamaños.\nPor favor, revise los tamaños antes de comprar."}, "P4": {"nombre": "Organizador de sartenes y tapas", "estado": "Investigar", "precio": 24.99, "costo": 8, "envio": 6, "orden": 4, "medidas": "", "costoOk": false, "fotos": [], "titulo_en": "Adjustable Pan & Lid Organizer Rack – Cabinet Storage for Pots, Pans, Cutting Boards & Baking Sheets", "titulo_es": "Organizador ajustable de sartenes y tapas – Repisa para gabinete de ollas, sartenes, tablas de cortar y bandejas", "desc_en": "Stop the pile of pans in your cabinet.\n\n• Adjustable dividers – fit pans, lids, cutting boards and baking sheets.\n• Stand them up – grab one without moving the rest.\n• Cabinet or countertop.\n\nWhat's in the box: see the product details for exact contents.\nPlease check the dimensions and your cabinet space before ordering.", "desc_es": "Acabe con la montaña de sartenes en su gabinete.\n\n• Divisores ajustables – para sartenes, tapas, tablas de cortar y bandejas.\n• De pie – tome una sin mover las demás.\n• En el gabinete o en la encimera.\n\nQué incluye la caja: vea los detalles del producto para el contenido exacto.\nPor favor, revise las medidas y el espacio de su gabinete antes de comprar."}, "P5": {"nombre": "Divisores ajustables para gavetas", "estado": "Investigar", "precio": 19.99, "costo": 5, "envio": 5, "orden": 5, "medidas": "", "costoOk": false, "fotos": [], "titulo_en": "Adjustable Drawer Dividers – Expandable Organizers for Kitchen Utensils, Dresser, Bathroom & Office Drawers", "titulo_es": "Divisores ajustables para gavetas – Organizadores extensibles para cubiertos, cómoda, baño y oficina", "desc_en": "Give every drawer a place for everything.\n\n• Expandable – adjust to the length of your drawer.\n• Kitchen utensils, clothes, makeup or office supplies.\n• No tools needed.\n\nWhat's in the box: see the product details for the number of dividers.\nPlease measure your drawer before ordering.", "desc_es": "Que cada gaveta tenga un lugar para todo.\n\n• Extensibles – se ajustan al largo de su gaveta.\n• Para cubiertos, ropa, maquillaje o artículos de oficina.\n• No necesita herramientas.\n\nQué incluye la caja: vea los detalles del producto para la cantidad de divisores.\nPor favor, mida su gaveta antes de comprar."}};
 const S={estado:'rev',comision:8,prod:JSON.parse(JSON.stringify(DEF_PROD)),pedidos:[],plan:{done:{},vistas:{}},tareas:[],rutina:{done:{}}};
 let db=null;
 
@@ -447,21 +488,35 @@ function renderVideos(){
 }
 function renderProductos(){
   $('comision').value=S.comision;
+  const L=LANG==='es'?'es':'en';
   const rows=Object.entries(S.prod).sort((a,b)=>(a[1].orden||0)-(b[1].orden||0));
-  $('prodT').tBodies[0].innerHTML=rows.map(([id,p])=>{const g=gan(p),m=p.precio?g/p.precio:0;
-    const inp=(f,step)=>'<input type="number" step="'+step+'" min="0" data-pid="'+esc(id)+'" data-pf="'+f+'" value="'+esc(p[f])+'" style="max-width:7.5em;text-align:right'+((f==='costo'||f==='envio')?';background:color-mix(in srgb,var(--gold) 14%,transparent)':'')+'" aria-label="'+f+'">';
-    return '<tr><td data-l="Producto"><b>'+esc(id)+'</b> · '+esc(p.nombre)+'</td><td data-l="Estado"><span class="tag">'+esc(p.estado)+'</span></td><td class="n" data-l="Precio">'+inp('precio','0.01')+'</td><td class="n" data-l="Costo CJ">'+inp('costo','0.01')+'</td><td class="n" data-l="Envío">'+inp('envio','0.01')+'</td><td class="n" data-l="Ganancia" style="color:'+(m>=.3?'var(--ok)':'var(--coral)')+';font-weight:600">'+esc(money(g))+'</td><td class="n" data-l="Margen">'+esc((m*100).toFixed(1))+' %</td></tr>'}).join('');
+  $('prodCards').innerHTML=rows.map(([id,p])=>{
+    const g=gan(p),m=p.precio?g/p.precio:0,f=Array.isArray(p.fotos)?p.fotos:[];
+    const sel=Math.min(SELF[id]||0,Math.max(f.length-1,0));
+    const media=x=>x&&x.tipo==='video'?'<video src="/_blob/'+esc(x.id)+'" muted loop playsinline autoplay></video>':'<img src="/_blob/'+esc(x.id)+'" alt="" loading="lazy">';
+    const checks=[['5 fotos o más',f.length>=5],['Medidas',!!(p.medidas||'').trim()],['Costo confirmado en CJ',!!p.costoOk],['Ficha EN/ES',!!(p.titulo_en&&p.titulo_es)]];
+    const n=checks.filter(c=>c[1]).length;
+    const main=f.length?media(f[sel]):'<div class="gph"><b>Faltan las fotos reales</b>Bájalas de CJ y súbelas aquí:<ol><li>Producto solo, fondo blanco</li><li>En uso, en una cocina</li><li>Antes y después</li><li>Medidas</li><li>Qué trae la caja</li></ol></div>';
+    const th=f.map((x,i)=>'<div class="th'+(i===sel?' sel':'')+'"><button class="th" style="border:0;width:100%;height:100%" data-pick="'+esc(id)+'|'+i+'" aria-label="Ver foto '+(i+1)+'">'+media(x)+'</button><button class="x'+(DELARM===id+'|'+i?' arm':'')+'" data-delf="'+esc(id)+'|'+i+'" aria-label="Borrar foto">'+(DELARM===id+'|'+i?'✓':'×')+'</button></div>').join('');
+    const up=ASSETS?'<label class="up">'+(UPL[id]?esc(UPL[id]):'+ Subir fotos<br>o video')+'<input type="file" accept="image/*,video/mp4" multiple data-up="'+esc(id)+'"></label>':'';
+    const inp=(fl,lab)=>'<label class="fld">'+lab+'<input type="number" step="0.01" min="0" data-pid="'+esc(id)+'" data-pf="'+fl+'" value="'+esc(p[fl])+'"'+((fl!=='precio'&&!p.costoOk)?' style="background:color-mix(in srgb,var(--gold) 14%,transparent)"':'')+'></label>';
+    return '<article class="pcard glass rim"><div class="phead"><div><span class="note">'+esc(id)+' · <span class="tag">'+esc(p.estado)+'</span></span><h3>'+esc(p.nombre)+'</h3></div><div class="ready"><b>'+n+'/4</b>lista para subir</div></div>'+
+    '<div class="gal"><div class="gmain">'+main+'</div><div class="thumbs">'+th+up+'</div></div>'+
+    '<div class="miss">'+checks.map(c=>'<span class="'+(c[1]?'ok':'')+'">'+(c[1]?'✓ ':'○ ')+esc(c[0])+'</span>').join('')+'</div>'+
+    '<div class="prices">'+inp('precio','Precio')+inp('costo','Costo CJ')+inp('envio','Envío')+'<div class="fld">Ganancia<span class="res" style="color:'+(m>=.3?'var(--ok)':'var(--coral)')+'">'+esc(money(g))+'</span></div><div class="fld">Margen<span class="res">'+esc((m*100).toFixed(0))+' %</span></div></div>'+
+    '<div class="pmeta"><label class="fld">Medidas (según CJ)<input data-pid="'+esc(id)+'" data-pt="medidas" value="'+esc(p.medidas||'')+'" placeholder="ej. 9.8 × 9.8 × 11 in"></label><label class="ck"><input type="checkbox" data-pid="'+esc(id)+'" data-pc="costoOk" '+(p.costoOk?'checked':'')+'>Costo confirmado</label></div>'+
+    '<div><div class="flag" style="margin-bottom:6px">'+(L==='es'?'Ficha en español':'Ficha en inglés')+'</div><div class="ftext ftitle">'+esc(p['titulo_'+L]||'')+'</div></div>'+
+    '<div class="acts" style="display:flex;gap:8px;flex-wrap:wrap"><button data-pcopy="'+esc(id)+'|t">Copiar título</button></div>'+
+    '<div class="ftext">'+esc(p['desc_'+L]||'')+((p.medidas||'').trim()?'\n\n'+esc(L==='es'?'Medidas: ':'Dimensions: ')+esc(p.medidas):'')+'</div>'+
+    '<div style="display:flex;gap:8px;flex-wrap:wrap"><button class="gold" data-pcopy="'+esc(id)+'|d">Copiar descripción</button></div></article>'}).join('');
 }
-const FICHA={en:{t:"2-Tier 360° Rotating Spice Rack Organizer with 12 Glass Spice Jars & Labels – Countertop Lazy Susan for Kitchen, Pantry & Cabinet – Space-Saving Seasoning Storage",d:"Turn your messy spice cabinet into a neat, easy-to-reach display.\n\n• 360° rotation, 2 tiers – spin to grab any spice in seconds.\n• 12 glass jars included – clear glass so you can see what's inside.\n• Labels included – organize by name.\n• Space-saving – fits on the countertop, in the pantry or inside a cabinet.\n• Easy to clean – wipe clean.\n\nWhat's in the box: 1 two-tier rotating rack, 12 glass jars with lids, spice labels.\nPlease check the dimensions before ordering."},
-es:{t:"Especiero giratorio 360° de 2 pisos con 12 frascos de vidrio y etiquetas – Organizador de especias para encimera, despensa y gabinete – Ahorra espacio",d:"Convierta su gabinete de especias desordenado en un exhibidor ordenado y fácil de alcanzar.\n\n• Gira 360°, 2 pisos – gírelo y tome cualquier especia en segundos.\n• Incluye 12 frascos de vidrio – vidrio transparente para ver lo que hay dentro.\n• Incluye etiquetas – organice por nombre.\n• Ahorra espacio – cabe en la encimera, en la despensa o dentro de un gabinete.\n• Fácil de limpiar – se limpia con un paño.\n\nQué incluye la caja: 1 especiero giratorio de 2 pisos, 12 frascos de vidrio con tapa y etiquetas para especias.\nPor favor, revise las medidas antes de comprar."}};
+const SELF={},UPL={};let DELARM=null,ASSETS=null;
 let LANG='en';try{LANG=localStorage.getItem('kubbi-lang')||'en'}catch(e){}
 function renderLang(){
   const k=LANG==='es'?2:1,o=LANG==='es'?1:2;
   document.querySelectorAll('[data-lang]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.lang===LANG));
   $('resp').innerHTML=RESP.map((r,i)=>'<div class="resp1 glass"><div><b>'+esc(r[0])+'</b><p>'+esc(r[k])+'</p><span class="alt">'+(LANG==='es'?'En inglés: ':'En español: ')+esc(r[o])+'</span></div><button class="gold" data-r="'+i+'" data-l="'+k+'">'+(LANG==='es'?'Copiar en español':'Copiar en inglés')+'</button></div>').join('');
-  $('fTitle').textContent=FICHA[LANG].t;$('fDesc').textContent=FICHA[LANG].d;
-  document.querySelectorAll('.cpT').forEach(b=>b.textContent=LANG==='es'?'Copiar el título en español':'Copiar el título en inglés');
-  document.querySelectorAll('.cpD').forEach(b=>b.textContent=LANG==='es'?'Copiar la descripción en español':'Copiar la descripción en inglés');
+  if($('prodCards'))renderProductos();
 }
 document.addEventListener('click',e=>{const b=e.target.closest('[data-lang]');if(!b)return;LANG=b.dataset.lang;try{localStorage.setItem('kubbi-lang',LANG)}catch(er){}renderLang();toast(LANG==='es'?'Idioma del cliente: español':'Idioma del cliente: inglés')});
 renderLang();
@@ -486,7 +541,60 @@ $('days').addEventListener('change',async e=>{const k=e.target.dataset.v,kv=e.ta
   if(k){S.plan.done={...S.plan.done,[k]:e.target.checked};renderHoy();renderVideos();await w('tienda/plan',{done:{[k]:e.target.checked}},true)}
   if(kv){const n=Math.max(0,parseInt(e.target.value,10)||0);S.plan.vistas={...S.plan.vistas,[kv]:n};renderHoy();await w('tienda/plan',{vistas:{[kv]:n}},true)}});
 $('comision').addEventListener('change',async e=>{const v=Math.min(50,Math.max(0,parseFloat(e.target.value)||0));S.comision=v;renderAll();await w('tienda/supuestos',{comision:v})});
-$('prodT').addEventListener('change',async e=>{const id=e.target.dataset.pid,f=e.target.dataset.pf;if(!id)return;const v=Math.max(0,parseFloat(e.target.value)||0);S.prod[id]={...S.prod[id],[f]:v};renderAll();await w('productos/'+id,{[f]:v},true)});
+$('prodCards').addEventListener('change',async e=>{const t=e.target,id=t.dataset.pid;
+  if(t.dataset.up){await subir(t.dataset.up,[...t.files]);t.value='';return}
+  if(!id)return;
+  if(t.dataset.pf){const f=t.dataset.pf,v=Math.max(0,parseFloat(t.value)||0);S.prod[id]={...S.prod[id],[f]:v};renderAll();await w('productos/'+id,{[f]:v},true)}
+  else if(t.dataset.pt){const v=t.value.trim().slice(0,120);S.prod[id]={...S.prod[id],medidas:v};renderProductos();await w('productos/'+id,{medidas:v},true)}
+  else if(t.dataset.pc){S.prod[id]={...S.prod[id],costoOk:t.checked};renderAll();await w('productos/'+id,{costoOk:t.checked},true)}});
+$('prodCards').addEventListener('click',async e=>{
+  const pk=e.target.closest('[data-pick]');if(pk){const [id,i]=pk.dataset.pick.split('|');SELF[id]=+i;DELARM=null;renderProductos();return}
+  const cp=e.target.closest('[data-pcopy]');if(cp){const [id,k]=cp.dataset.pcopy.split('|');const p=S.prod[id];const L=LANG==='es'?'es':'en';
+    copy(k==='t'?(p['titulo_'+L]||''):(p['desc_'+L]||'')+((p.medidas||'').trim()?'\n\n'+(L==='es'?'Medidas: ':'Dimensions: ')+p.medidas:''));return}
+  const dl=e.target.closest('[data-delf]');if(dl){const key=dl.dataset.delf;if(DELARM!==key){DELARM=key;renderProductos();toast('Toca otra vez para borrar la foto');return}
+    DELARM=null;const [id,i]=key.split('|');const f=[...(S.prod[id].fotos||[])];const [gone]=f.splice(+i,1);S.prod[id]={...S.prod[id],fotos:f};SELF[id]=0;renderProductos();
+    await w('productos/'+id,{fotos:f},true);if(ASSETS&&gone){try{await ASSETS.delete(gone.id)}catch(er){console.error(er)}}toast('Foto borrada');usage()}});
+async function achicar(file){
+  if(!/^image\/(jpeg|png|webp|heic|heif)/.test(file.type)&&!/^image\//.test(file.type))return file;
+  try{const bmp=await createImageBitmap(file);const M=1600,r=Math.min(1,M/Math.max(bmp.width,bmp.height));
+    const c=document.createElement('canvas');c.width=Math.round(bmp.width*r);c.height=Math.round(bmp.height*r);c.getContext('2d').drawImage(bmp,0,0,c.width,c.height);
+    return await new Promise(res=>c.toBlob(b=>res(b||file),'image/jpeg',.82))}catch(e){return file}}
+async function subir(id,files){
+  if(!ASSETS){toast('Solo tú, como dueño, puedes subir fotos.');return}if(!need())return;
+  files=files.filter(f=>/^image\//.test(f.type)||f.type==='video/mp4').slice(0,10);if(!files.length){toast('Escoge fotos o un video MP4.');return}
+  const add=[];let n=0;
+  for(const f of files){n++;UPL[id]='Subiendo '+n+' de '+files.length+'…';renderProductos();
+    try{const isV=f.type==='video/mp4';const blob=isV?f:await achicar(f);
+      if(blob.size>20*1024*1024){toast('Un archivo pasa de 20 MB y no se subió.');continue}
+      const r=await ASSETS.upload(blob,{type:isV?'video/mp4':(blob.type||'image/jpeg')});add.push({id:r.id,tipo:isV?'video':'foto'})}
+    catch(er){console.error(er);toast(er&&er.code==='quota_or_state'?'No hay más espacio para fotos.':'Una foto no se pudo subir.')}}
+  delete UPL[id];
+  if(add.length){const f=[...(S.prod[id].fotos||[]),...add];S.prod[id]={...S.prod[id],fotos:f};renderProductos();await w('productos/'+id,{fotos:f},true);toast(add.length+(add.length>1?' fotos guardadas':' foto guardada'));usage()}else renderProductos();
+}
+/* ---------- respaldo ---------- */
+let DL=null;
+function snapshot(){return {app:'Kubbi Home',fecha:new Date().toISOString(),estado:S.estado,comision:S.comision,plan:S.plan,productos:S.prod,pedidos:S.pedidos,tareas:S.tareas}}
+async function guardar(nombre,data){if(!DL){toast('Esta vista no puede descargar. Ábrela en la computadora.');return}
+  try{await DL.save({filename:nombre,data});$('bkNote').textContent='Copia guardada en Descargas: '+nombre}catch(e){if(e&&e.code==='declined')toast('Descarga cancelada');else toast('No se pudo descargar.')}}
+$('bkJson').addEventListener('click',()=>guardar('kubbi-home-copia-'+today+'.json',JSON.stringify(snapshot(),null,2)));
+$('bkCsv').addEventListener('click',()=>{const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const head=['Fecha','Pedido TikTok','Producto','Cantidad','Cobrado','Ganancia estimada','Estado','Pedido CJ','Tracking','Notas'];
+  const rows=[...S.pedidos].sort((a,b)=>String(a.fecha).localeCompare(String(b.fecha))).map(o=>[o.fecha,o.numero,o.producto,o.cantidad,(+o.precio||0).toFixed(2),pedCalc(o).toFixed(2),o.estado,o.cj,o.tracking,o.notas]);
+  guardar('kubbi-home-pedidos-'+today+'.csv','﻿'+[head,...rows].map(r=>r.map(q).join(',')).join('\r\n'))});
+let RS=null;
+$('rsFile').addEventListener('change',async e=>{RS=null;$('rsBtn').disabled=true;$('rsBtn').textContent='Restaurar';const f=e.target.files[0];if(!f)return;
+  try{const d=JSON.parse(await f.text());if(d.app!=='Kubbi Home')throw 0;RS=d;$('rsBtn').disabled=false;toast('Copia del '+String(d.fecha).slice(0,10)+' lista para restaurar')}catch(er){toast('Ese archivo no es una copia de Kubbi Home.')}});
+let rsArm=false;
+$('rsBtn').addEventListener('click',async()=>{if(!RS||!need())return;if(!rsArm){rsArm=true;$('rsBtn').textContent='¿Seguro? Toca otra vez';return}rsArm=false;$('rsBtn').disabled=true;$('rsBtn').textContent='Restaurando…';
+  try{await db.doc('tienda/estado').set({estado:RS.estado||'rev',fecha:today});await db.doc('tienda/supuestos').set({comision:+RS.comision||8});await db.doc('tienda/plan').set({done:{...(RS.plan&&RS.plan.done||{})},vistas:{...(RS.plan&&RS.plan.vistas||{})}});
+    for(const [id,p] of Object.entries(RS.productos||{}))if(/^[A-Za-z0-9_-]{1,40}$/.test(id))await db.doc('productos/'+id).set({...p,fotos:(S.prod[id]&&S.prod[id].fotos)||[]});
+    for(const o of RS.pedidos||[]){if(!o.id||!/^[A-Za-z0-9_-]{1,64}$/.test(o.id))continue;const {id,...x}=o;await db.doc('pedidos/'+id).set(x)}
+    for(const t of RS.tareas||[]){if(!t.id||!/^[A-Za-z0-9_-]{1,64}$/.test(t.id))continue;const {id,...x}=t;await db.doc('tareas/'+id).set(x)}
+    toast('Copia restaurada')}catch(er){fail(er)}$('rsBtn').textContent='Restaurar';$('rsBtn').disabled=false});
+async function usage(){
+  const n=S.pedidos.length+S.tareas.length+Object.keys(S.prod).length+3;$('useDocs').textContent=n.toLocaleString('es');$('useDocsBar').style.width=Math.max(1,n/25000*100)+'%';
+  if(!ASSETS){$('useFotos').textContent='—';$('useFotosS').textContent='disponible para el dueño';return}
+  try{const r=await ASSETS.list();const u=r.usage;$('useFotos').textContent=u.files+' archivos';$('useFotosS').textContent=(u.bytes/1048576).toFixed(1)+' MB de '+(u.maxBytes/1073741824>=1?(u.maxBytes/1073741824).toFixed(0)+' GB':(u.maxBytes/1048576).toFixed(0)+' MB');$('useFotosBar').style.width=Math.max(1,u.bytes/u.maxBytes*100)+'%'}catch(e){$('useFotosS').textContent='no disponible ahora'}}
 
 /* pedidos form */
 let editing=null,delArm=false;
@@ -508,8 +616,8 @@ $('pedF').addEventListener('submit',async e=>{e.preventDefault();if(!need())retu
 document.querySelectorAll('[data-g]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-g]').forEach(x=>x.setAttribute('aria-selected',x===b));['g1','g2','g3','g4'].forEach(id=>$(id).hidden=id!==b.dataset.g)}));
 
 /* routing */
-const VIEWS=['hoy','pedidos','videos','productos','clientes','guia','marca'];
-function route(){const h=location.hash.slice(1);const v=VIEWS.includes(h)?h:'hoy';VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));window.scrollTo(0,0)}
+const VIEWS=['hoy','pedidos','videos','productos','clientes','guia','marca','respaldo'];
+function route(){const h=location.hash.slice(1);if(h==='respaldo')usage();const v=VIEWS.includes(h)?h:'hoy';VIEWS.forEach(x=>$('v-'+x).hidden=x!==v);document.querySelectorAll('.tabs a').forEach(a=>a.setAttribute('aria-current',a.getAttribute('href')==='#'+v?'page':'false'));window.scrollTo(0,0)}
 addEventListener('hashchange',route);route();
 resetForm();renderAll();
 
@@ -517,6 +625,9 @@ resetForm();renderAll();
 function setSync(s,t){$('sync').className='sync '+s;$('syncTxt').textContent=t}
 (async()=>{
   try{db=window.claude&&window.claude.use?await window.claude.use('db'):null}catch(e){db=null}
+  try{ASSETS=window.claude&&window.claude.use?await window.claude.use('assets'):null}catch(e){ASSETS=null}
+  try{DL=window.claude&&window.claude.use?await window.claude.use('downloads'):null}catch(e){DL=null}
+  renderProductos();
   if(!db){setSync('off','Sin base de datos');$('banner').hidden=false;$('banner').textContent='Esta vista no está conectada a la base de datos: se ven los datos de ejemplo y no se guardan cambios. Ábrela desde tu enlace de Claude con tu cuenta.';return}
   let got=false;const timer=setTimeout(()=>{if(!got){setSync('off','Sin conexión');$('banner').hidden=false;$('banner').textContent='La base de datos no responde todavía. Lo que ves puede no estar al día.'}},10000);
   const okSnap=m=>{if(m&&m.fromCache===false&&!got){got=true;clearTimeout(timer);setSync('on','Guardado en la nube');$('banner').hidden=true}};
