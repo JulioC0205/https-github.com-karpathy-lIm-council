@@ -18,10 +18,11 @@ import urllib.error
 import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 
-MIEMBROS = {
-    "OpenAI": ("https://api.openai.com/v1/chat/completions", "gpt-5.5"),
-    "Gemini": ("https://generativelanguage.googleapis.com/v1beta/openai/chat/completions", "gemini-3.5-flash"),
-}
+import os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from proveedores import PROVEEDORES, Fallo, llamar as llamar_proveedor  # noqa: E402
+
+MIEMBROS = PROVEEDORES
 
 PROMPT_CRITICA = """Eres experto en crecimiento de cuentas de Instagram de educación financiera en español.
 Revisa este post (imagen adjunta + texto). Público: principiantes hispanohablantes de day trading.
@@ -44,19 +45,12 @@ Termina con una línea: RANKING: Revisión X > Revisión Y
 {revisiones}"""
 
 
-def llamar(url, modelo, contenido):
-    body = json.dumps({"model": modelo, "messages": [{"role": "user", "content": contenido}]}).encode()
-    req = urllib.request.Request(url, data=body, headers={
-        "Content-Type": "application/json",
-        "Authorization": "Bearer proxy-injected",
-    })
+def llamar(nombre, contenido):
     try:
-        with urllib.request.urlopen(req, timeout=180) as r:
-            return json.load(r)["choices"][0]["message"]["content"]
-    except urllib.error.HTTPError as e:
-        return f"[ERROR {e.code}] {e.read().decode()[:300]}"
-    except Exception as e:  # red, timeout
-        return f"[ERROR] {e}"
+        texto, modelo = llamar_proveedor(nombre, [{"role": "user", "content": contenido}])
+        return f"[{modelo}]\n{texto}"
+    except Fallo as f:
+        return f"[ERROR {f.codigo}] {f.detalle[:300]}"
 
 
 def main():
@@ -75,7 +69,7 @@ def main():
     ]
 
     with ThreadPoolExecutor() as ex:
-        futuros = {n: ex.submit(llamar, u, m, contenido) for n, (u, m) in MIEMBROS.items()}
+        futuros = {n: ex.submit(llamar, n, contenido) for n in MIEMBROS}
         criticas = {n: f.result() for n, f in futuros.items()}
 
     validas = {n: c for n, c in criticas.items() if not c.startswith("[ERROR")}
@@ -84,8 +78,8 @@ def main():
     if len(validas) >= 2:
         bloque = "\n\n".join(f"=== {etiquetas[n]} ===\n{c}" for n, c in validas.items())
         with ThreadPoolExecutor() as ex:
-            futuros = {n: ex.submit(llamar, u, m, PROMPT_RANKING.format(revisiones=bloque))
-                       for n, (u, m) in MIEMBROS.items() if n in validas}
+            futuros = {n: ex.submit(llamar, n, PROMPT_RANKING.format(revisiones=bloque))
+                       for n in validas}
             rankings = {n: f.result() for n, f in futuros.items()}
 
     informe = {"criticas": criticas, "etiquetas": etiquetas, "rankings": rankings}
