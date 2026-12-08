@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kubbi Home – Sacar token de CJ</title>
+<style>
+  body{margin:0;font-family:Segoe UI,Arial,sans-serif;background:#0f1115;color:#f2efe6;display:flex;justify-content:center;padding:40px 16px}
+  .card{max-width:560px;width:100%;background:#181b22;border:1px solid #c9a24a55;border-radius:16px;padding:28px}
+  h1{margin:0 0 6px;font-size:22px;color:#e6c46a}
+  p{line-height:1.5;color:#cfcabd}
+  label{display:block;margin:18px 0 6px;font-weight:600}
+  input{width:100%;box-sizing:border-box;padding:12px;border-radius:10px;border:1px solid #444;background:#0f1115;color:#fff;font-size:15px}
+  button{margin-top:14px;padding:12px 18px;border:0;border-radius:10px;background:#e6c46a;color:#1a1a1a;font-weight:700;font-size:16px;cursor:pointer}
+  button:disabled{opacity:.5}
+  #res{margin-top:20px;display:none}
+  textarea{width:100%;box-sizing:border-box;height:90px;padding:10px;border-radius:10px;background:#0f1115;color:#9fe39f;border:1px solid #3c6;font-size:13px}
+  .err{color:#ff8a80;margin-top:14px}
+  .ok{color:#9fe39f;font-weight:700}
+  small{color:#8d887c}
+</style>
+</head>
+<body>
+<div class="card">
+  <h1>Sacar token de CJ</h1>
+  <p>Esta página corre <b>solo en su computadora</b>. La llave va directo a CJ y a ningún otro lugar. No se guarda nada.</p>
+
+  <label for="k">1. Pegue aquí su llave API de CJ</label>
+  <input id="k" type="password" autocomplete="off" placeholder="Llave API de CJ">
+  <button id="b">2. Obtener token</button>
+  <div id="e" class="err"></div>
+
+  <div id="res">
+    <p class="ok">¡Listo! Este es su token:</p>
+    <textarea id="t" readonly></textarea>
+    <button id="c">3. Copiar token</button>
+    <p><small id="v"></small></p>
+    <p>Ahora vuelva al chat y escriba <b>"tengo el token"</b>. Le abro el formulario seguro para pegarlo. <b>No lo pegue en el chat.</b></p>
+  </div>
+</div>
+<script>
+const URL_CJ = "https://developers.cjdropshipping.com/api2.0/v1/authentication/getAccessToken";
+async function pedir(key){
+  const r = await fetch(URL_CJ,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({apiKey:key})});
+  return r.json();
+}
+document.getElementById("b").onclick = async () => {
+  const e = document.getElementById("e"), b = document.getElementById("b");
+  e.textContent = "";
+  let key = document.getElementById("k").value.trim();
+  if(!key){ e.textContent = "Primero pegue la llave."; return; }
+  b.disabled = true; b.textContent = "Consultando a CJ...";
+  try{
+    let j = await pedir(key);
+    if(!(j && j.data && j.data.accessToken) && key.includes("@api@")){
+      j = await pedir(key.split("@api@")[1]);
+    }
+    if(j && j.data && j.data.accessToken){
+      document.getElementById("t").value = j.data.accessToken;
+      document.getElementById("v").textContent = j.data.accessTokenExpiryDate ? "Vence: " + j.data.accessTokenExpiryDate : "";
+      document.getElementById("res").style.display = "block";
+      document.getElementById("k").value = "";
+    } else {
+      e.textContent = "CJ dijo: " + ((j && j.message) || "error desconocido") + ". Revise que copió la llave completa.";
+    }
+  }catch(x){
+    e.textContent = "No se pudo conectar con CJ. Revise su internet e intente otra vez.";
+  }
+  b.disabled = false; b.textContent = "2. Obtener token";
+};
+document.getElementById("c").onclick = () => {
+  const t = document.getElementById("t"); t.select();
+  navigator.clipboard ? navigator.clipboard.writeText(t.value) : document.execCommand("copy");
+  document.getElementById("c").textContent = "¡Copiado!";
+};
+</script>
+</body>
+</html>
