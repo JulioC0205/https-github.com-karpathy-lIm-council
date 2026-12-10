@@ -420,3 +420,15 @@ Then render each sage card, then Risk Manager, then Portfolio Manager.
 ## Nota para Julio
 Responde siempre en español sencillo, frases cortas, sin palabras técnicas.
 Educativo, no es asesoría financiera. No ejecutes órdenes. Recuerda las reglas de riesgo de la skill day-trader.
+
+## STEP 5 — Versión Julio: datos reales, 5 agentes y PDF
+
+Sigue esto además de los pasos anteriores:
+
+1. **Datos de esta semana con fuente.** Antes de analizar, busca con WebSearch (y la API de Perplexity, `api.perplexity.ai`, si hace falta) el precio, la capitalización, el P/E, los ingresos, el crecimiento, la deuda, el flujo de caja libre y las noticias recientes. Guarda **cada número con su fuente y su enlace**. Prefiere fuentes oficiales (informes 10-K/10-Q en sec.gov, la página de inversionistas de la empresa) y después Yahoo Finance o Reuters. Si un dato no aparece, escribe "no encontrado"; nunca lo inventes.
+2. **5 agentes en paralelo.** Reparte los 13 sabios entre 5 subagentes lanzados a la vez, de 2 o 3 sabios cada uno. A cada agente pásale los mismos datos con sus fuentes. Cada uno devuelve, por sabio: voto (A FAVOR / ESPERA / EN CONTRA), confianza en % y razón en 1 o 2 frases sencillas.
+3. **Junta los votos** y escribe la conclusión en español sencillo (ejemplo: "Buena empresa, pero el precio está caro").
+4. **Informe PDF.** Guarda los resultados en un JSON con el formato descrito en `scripts/informe_pdf.py` y ejecuta:
+   `python3 .claude/skills/market-sages/scripts/informe_pdf.py datos.json informe-TICKER-FECHA.pdf`
+   Guárdalo en `contenido/trading/informes/` y mándaselo a Julio con SendUserFile.
+5. Termina siempre con: "Análisis educativo, no es asesoría financiera."
