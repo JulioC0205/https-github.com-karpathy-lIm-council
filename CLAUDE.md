@@ -25,3 +25,6 @@ python3 consejo.py --pregunta "<lo que pidió Julio>" --respuesta "<mi borrador>
 - ChatGPT, Gemini (ruta compatible con OpenAI), Grok, DeepSeek, Perplexity (API nueva `/v1/responses` con `preset`),
   Qwen (Hugging Face), Llama (Venice) y Kimi/Mistral (OpenRouter). Lista única en `equipo.py`.
 - Reglas de los proyectos: `REGLAS.md` (versión 2). Rutina y estado: `PLAN_ARRANQUE.md`.
+
+## Errores que no se repiten
+Lee `LECCIONES.md` antes de responder a Julio y cúmplelo.
