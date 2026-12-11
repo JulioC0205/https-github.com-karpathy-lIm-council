@@ -37,7 +37,21 @@ def _serie(nombre):
                        na_values=".").iloc[:, 0]
 
 
+def descargar(nombres=("NASDAQ100", "DTB3", "VIXCLS"), forzar=False):
+    """Baja de FRED las series que falten (o todas con forzar=True, para tener el último cierre)."""
+    import urllib.request
+    from equipo import contexto_ssl
+    DATOS.mkdir(exist_ok=True)
+    for n in nombres:
+        f = DATOS / f"{n}.csv"
+        if forzar or not f.exists():
+            url = f"https://fred.stlouisfed.org/graph/fredgraph.csv?id={n}"
+            with urllib.request.urlopen(url, timeout=90, context=contexto_ssl()) as r:
+                f.write_bytes(r.read())
+
+
 def cargar():
+    descargar()
     px = _serie("NASDAQ100").dropna()
     px = px[px.index >= "1986-01-01"]
     rf = _serie("DTB3").reindex(px.index).ffill() / 100 / 252

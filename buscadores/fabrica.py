@@ -52,6 +52,7 @@ def main():
     hoy = date.today().isoformat()
     carpeta = Path(__file__).parent / "rondas" / hoy
     carpeta.mkdir(parents=True, exist_ok=True)
+    M.descargar(forzar=True)
     px, rf, vix = M.cargar()
     b_dis = M.base(px, rf, M.DISENO)
 
