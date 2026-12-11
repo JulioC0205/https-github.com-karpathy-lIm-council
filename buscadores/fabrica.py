@@ -49,8 +49,12 @@ def pedir_json(nombre, sistema, usuario):
 
 
 def main():
-    hoy = date.today().isoformat()
+    from datetime import datetime
+    hoy = datetime.now().strftime("%Y-%m-%d_%H%M")
     carpeta = Path(__file__).parent / "rondas" / hoy
+    hist_f = Path(__file__).parent / "rondas" / "historial.json"
+    historial = json.loads(hist_f.read_text()) if hist_f.exists() else []
+    probadas_antes = {json.dumps([h["filtros"], h.get("escala")], sort_keys=True) for h in historial}
     carpeta.mkdir(parents=True, exist_ok=True)
     M.descargar(forzar=True)
     px, rf, vix = M.cargar()
@@ -76,7 +80,9 @@ def main():
                    '[{"nombre":"...","idea":"una frase","filtros":[...],"escala":{...} o null}]')
         usuario = ("Busca rentabilidad constante con caídas pequeñas. Referencia en DISEÑO 1990-2018: "
                    f"comprar y mantener rinde {b_dis['anual']:.1%} anual con caída máx. {b_dis['caida']:.0%} "
-                   f"y Sharpe {b_dis['sharpe']}.\nIdeas publicadas que trajo el investigador:\n{ideas}")
+                   f"y Sharpe {b_dis['sharpe']}.\nIdeas publicadas que trajo el investigador:\n{ideas}\n"
+                   "NO repitas estas, ya probadas en rondas anteriores: "
+                   + json.dumps([[h["filtros"], h.get("escala")] for h in historial[-60:]]))
         lista, fallo = pedir_json(nombre, sistema, usuario)
         if fallo:
             fallos[nombre] = fallo
@@ -101,7 +107,7 @@ def main():
         if "diseno" not in f:
             continue
         clave = json.dumps([f["filtros"], f.get("escala")], sort_keys=True)
-        if clave in vistas:
+        if clave in vistas or clave in probadas_antes:
             f["repetida"] = True
             continue
         vistas.add(clave)
@@ -114,6 +120,13 @@ def main():
     (carpeta / "2_PREREGISTRO.json").write_text(json.dumps(
         {"fecha": hoy, "regla_pasa": "REGLAS.md punto 3: Sharpe mayor y caída menor que comprar y mantener en 2019-hoy, también con coste doble, y mejor Sharpe en 2 de 3 subperíodos",
          "probadas_en_diseno": len(validas), "preregistradas": prereg}, ensure_ascii=False, indent=1))
+
+    # Historial de todo lo probado (cuenta las variantes para vigilar el sobreajuste)
+    for f in validas:
+        historial.append({"ronda": hoy, "nombre": f["nombre"], "autor": f["autor"],
+                          "filtros": f["filtros"], "escala": f.get("escala"),
+                          "sharpe_diseno": f["diseno"]["sharpe"]})
+    hist_f.write_text(json.dumps(historial, ensure_ascii=False, indent=1))
 
     # 3. Prueba única
     b_pru = M.base(px, rf, M.PRUEBA)
@@ -142,7 +155,7 @@ def main():
     # Resumen legible
     lin = [f"# Ronda {hoy} de la fábrica de estrategias (solo simulación)",
            f"Agentes que propusieron: {len(AGENTES) - len(fallos)} de {len(AGENTES)}. "
-           f"Estrategias válidas probadas en diseño: {len(validas)}. Preregistradas: {len(prereg)}.",
+           f"Estrategias nuevas probadas en diseño: {len(validas)} (total acumulado: {len(historial)}). Preregistradas: {len(prereg)}.",
            f"\nComprar y mantener 2019-hoy: {b_pru['anual']:.1%} anual, caída {b_pru['caida']:.1%}, Sharpe {b_pru['sharpe']}.\n",
            "| Estrategia | Agente | Diseño Sharpe | Prueba anual | Prueba caída | Prueba Sharpe | Pasa |", "|---|---|---|---|---|---|---|"]
     for f in prereg:
