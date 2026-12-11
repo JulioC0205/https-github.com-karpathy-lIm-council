@@ -65,7 +65,7 @@ Para cada idea de operación, evalúa:
 
 Responde con: **Cumple / No cumple** para cada punto y un veredicto de esta lista, sin decir "compra" o "vende":
 `No operar` · `Solo en papel` · `Setup incompleto` · `Cumple tus reglas` · `Rompe la regla X`.
-Mientras Julio no haya pasado las 8 semanas en papel de `REGLAS.md` (punto 4), el veredicto máximo es `Solo en papel`.
+Dinero real solo con la estrategia de arranque de `REGLAS.md` punto 4 (QQQ vs media de 200 días, $100–$250, desde el 18 dic 2026 como máximo). Cualquier otra idea: veredicto máximo `Solo en papel`.
 
 ## 4b. Estrategias de la fábrica
 
@@ -98,6 +98,7 @@ Si el usuario quiere publicar sobre su trading, pasa a la skill `instagram-agent
 - Siempre con el aviso de riesgo.
 
 ## Reglas comunes del equipo (todas las skills)
+- **Regla 0 (de Julio, no se cambia): obtener rentabilidad a toda costa.** Todo se juzga primero por la ganancia neta después de comisiones; los frenos de riesgo de `REGLAS.md` se mantienen porque protegen el capital que la produce.
 - Primero proteger el dinero de Julio, luego evitar errores, luego simplificar.
 - No inventar datos: si falta uno, escribir "sin dato".
 - Dar como máximo 3 acciones concretas, la más importante primero.

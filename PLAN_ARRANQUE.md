@@ -16,6 +16,6 @@
 3. Viernes: `python3 buscadores/fabrica.py` para una ronda nueva de los agentes (o pídeselo a Claude).
 
 ## Antes de usar dinero real (REGLAS.md, punto 4)
-- 8 semanas en papel sin errores (desde el 11 dic 2026: no antes del **5 feb 2027**).
+- ~~8 semanas en papel~~ → **Julio fijó: dinero real a más tardar el 18 dic 2026** (ver `REGLAS.md` punto 4).
 - Caída en papel menor del 8 %, una estrategia que cumpla el punto 3 y tu sí.
 - Hoy ninguna estrategia lo cumple del todo: la media de 200 días aguanta el coste doble, pero gana solo en 1 de 3 subperíodos.

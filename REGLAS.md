@@ -31,19 +31,23 @@ La escalera se quita: subir el riesgo tras una racha buena aumenta las caídas j
 4. **Puerta de datos:** ninguna estrategia se aprueba con datos sin verificar (fuente, fecha, huecos).
 5. Máximo **3 estrategias activas** a la vez. Las descartadas van a la lista de descartadas y no se vuelven a proponer sin una idea nueva.
 
-## 4. Paso a dinero real (Trady)
-Solo si se cumplen las cuatro:
-- 8 semanas en papel siguiendo las reglas sin errores;
-- caída en papel menor del 8 %;
-- la estrategia pasó el punto 3;
-- **Julio dice que sí.** Ningún programa compra por él.
-
-Empieza con **$100–$250** en **un solo fondo** (QQQ o equivalente), cuenta en efectivo (sin margen), una sola estrategia.
+## 4. Paso a dinero real (Trady) — cambiado por orden de Julio (11 dic 2026)
+Julio fijó el plazo: **empezar con dinero real como máximo el 18 dic 2026** (se quita la espera de 8 semanas).
+- Estrategia de arranque: **QQQ contra su media de 200 días** (`trady_real/senal.py`): por encima → tener QQQ; por debajo → efectivo.
+- Empieza con **$100–$250**, **un solo fondo**, cuenta en efectivo (sin margen), sin opciones ni apalancamiento.
+- El programa solo da la señal; **Julio pone la orden él mismo** y la anota (`--hice`). Ningún programa compra por él.
+- Se sube el capital solo si tras 3 meses la ganancia neta es positiva y no saltó ningún freno del punto 2.
+- Las estrategias de la fábrica entran solo si pasan el punto 3 y ganan más que la de arranque.
 
 ## 5. Calci (Kalshi) — en cuarentena
 - **No se apuesta dinero real**, ni se simula como si fuera una estrategia, hasta que una regla dé **más de +1 ¢ por dólar después de comisiones** en al menos 2 períodos distintos con 300 apuestas o más cada uno.
 - Los mercados de Bitcoin a 15 minutos dejan de ser el foco: con 874 apuestas a precios reales ninguna regla simple ganó (8 de 8 IAs).
 - La investigación sigue solo con datos: mercados diarios o semanales y eventos (Fed, inflación) comparados con fuentes públicas.
+
+## 5b. Medir la ganancia (sirve a la regla 0)
+- Cada proyecto muestra cada semana su **ganancia neta en dólares** (después de comisiones, anuncios y coste de las IAs) en el Panel JC / Panel Kubbi.
+- Lo que pierde 4 semanas seguidas se cambia o se apaga; el dinero y el tiempo van a lo que gana.
+- El gasto en IAs y servicios cuenta como coste: tope de **$1 al día** salvo que Julio apruebe más.
 
 ## 6. Tiempo de Julio
 - La rutina de mercado no puede pasar de **10 minutos al día** y sin vigilar la pantalla durante la sesión.
