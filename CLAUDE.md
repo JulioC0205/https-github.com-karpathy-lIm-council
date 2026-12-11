@@ -25,3 +25,10 @@ Julio habla español y no es técnico. Estas reglas valen en todas las conversac
 ## Proyectos
 - Tienda TikTok Shop "Kubbi Home": `contenido/kubbi-home/` y la skill `tiktok-shop`.
 - Trading: las skills `day-trader` y `market-sages`. Siempre es educativo, no asesoría financiera.
+
+## Búsqueda de trabajo de Julio
+- Busca: trabajo remoto desde la computadora, con horario flexible, en inglés o en español, en tareas donde la IA le pueda ayudar a hacer el trabajo.
+- Lugares: Florida (West Palm Beach, Miami), todo Estados Unidos y también fuera de EE. UU., siempre que sea remoto.
+- **No quiere:** recibir ni hacer llamadas, ni atención al cliente (tampoco por chat o correo), ni ventas.
+- Antes de darle una oferta, comprueba que la página abre, que no está cerrada, que es de esta semana y que la compañía es real. Avisa si parece engaño.
+- Una compañía real nunca cobra por aplicar.
