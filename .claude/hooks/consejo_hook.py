@@ -31,8 +31,10 @@ def ultima_pregunta_y_respuesta(ruta):
         if d.get("type") == "user":
             es_resultado = isinstance(c, list) and any(isinstance(b, dict) and b.get("type") == "tool_result" for b in c)
             t = textos(c).strip()
-            if not es_resultado and t and not t.startswith("<"):
-                pregunta, respuesta = t, []
+            imagen = isinstance(c, list) and any(isinstance(b, dict) and b.get("type") == "image" for b in c)
+            if not es_resultado and (t or imagen) and not t.startswith("<"):
+                pregunta = (t + "\n[Julio mandó una captura de pantalla que Claude sí ve]").strip() if imagen else t
+                respuesta = []
         elif d.get("type") == "assistant":
             t = textos(c).strip()
             if t:
