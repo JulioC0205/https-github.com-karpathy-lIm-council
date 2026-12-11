@@ -1,0 +1,56 @@
+# Reglas de los proyectos de Julio — versión 2 (11 dic 2026)
+
+Acordadas por el equipo de 8 IAs (ChatGPT, Gemini, Grok, DeepSeek, Perplexity, Qwen,
+Llama, Kimi) con Claude como coordinadora. Detalle de cada opinión en `mesa_2026-12-11/`.
+Objetivo de siempre: **sobrevivir ganando**. Ninguna regla garantiza ganancias.
+
+## 1. Riesgo (sustituye a la escalera del 1 % al 5 %)
+La escalera se quita: subir el riesgo tras una racha buena aumenta las caídas justo cuando la suerte cambia (6 de 8 IAs).
+- **Papel:** riesgo fijo del 1 % de la cuenta por operación.
+- **Dinero real, primeros 3 meses:** 0,5 % por operación. Después, como máximo 1 %. **Nunca más del 2 %.**
+- **Riesgo abierto total** (sumando todas las posiciones): máximo 3 %.
+- Antes de cada operación se calcula cuánto se puede perder (`position_size.py`).
+
+## 2. Frenos por caída (medida desde el punto más alto de la cuenta)
+- **−5 %:** el riesgo por operación se reduce a la mitad.
+- **−8 %:** pausa de 30 días y revisión con el consejo.
+- **−10 %:** parada total; se revisa todo desde cero.
+- Con 3 pérdidas seguidas en un día, no se opera más ese día.
+
+## 3. Cómo se aprueba una estrategia
+1. **Preregistro:** reglas escritas y fechadas antes de probar, con el número de variantes probadas.
+2. **Diseño 1990-2018** para elegir; **prueba 2019-hoy una sola vez por versión**. Si falla, se descarta; no se retoca para la misma prueba.
+3. **Pasa** si en la prueba: Sharpe mayor y caída máxima menor que comprar y mantener, **y** sigue siendo así con el coste duplicado (0,20 %), **y** gana en al menos 2 de 3 subperíodos.
+4. **Puerta de datos:** ninguna estrategia se aprueba con datos sin verificar (fuente, fecha, huecos).
+5. Máximo **3 estrategias activas** a la vez. Las descartadas van a la lista de descartadas y no se vuelven a proponer sin una idea nueva.
+
+## 4. Paso a dinero real (Trady)
+Solo si se cumplen las cuatro:
+- 8 semanas en papel siguiendo las reglas sin errores;
+- caída en papel menor del 8 %;
+- la estrategia pasó el punto 3;
+- **Julio dice que sí.** Ningún programa compra por él.
+
+Empieza con **$100–$250** en **un solo fondo** (QQQ o equivalente), cuenta en efectivo (sin margen), una sola estrategia.
+
+## 5. Calci (Kalshi) — en cuarentena
+- **No se apuesta dinero real**, ni se simula como si fuera una estrategia, hasta que una regla dé **más de +1 ¢ por dólar después de comisiones** en al menos 2 períodos distintos con 300 apuestas o más cada uno.
+- Los mercados de Bitcoin a 15 minutos dejan de ser el foco: con 874 apuestas a precios reales ninguna regla simple ganó (8 de 8 IAs).
+- La investigación sigue solo con datos: mercados diarios o semanales y eventos (Fed, inflación) comparados con fuentes públicas.
+
+## 6. Tiempo de Julio
+- La rutina de mercado no puede pasar de **10 minutos al día** y sin vigilar la pantalla durante la sesión.
+- Las reglas no se cambian "en caliente": solo en una revisión del consejo, por escrito.
+- Diario: cada operación (real o de papel) se anota antes y después.
+
+## 7. Tienda
+- Publicidad: máximo $1 al día y solo con aprobación de Julio, con una fecha de pausa automática.
+- Un producto se mantiene solo si el margen neto (precio − coste − envío − comisiones − anuncios) es positivo.
+
+## 8. Consejo de IAs
+- Toda respuesta a Julio con datos, precios o pasos pasa por `consejo.py` (las 8 IAs).
+- Las IAs revisan texto, no comprueban datos: **los números se verifican con código y archivos**, no solo con la opinión de otra IA (DeepSeek).
+- Si una corrección pide algo inseguro o contradice algo comprobado con una herramienta, no se acepta.
+
+## Lotería
+- Es entretenimiento, no inversión. Presupuesto fijo que se pueda perder. Ningún análisis cambia la probabilidad.

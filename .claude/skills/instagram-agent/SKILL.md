@@ -76,6 +76,7 @@ Si el contenido trata de trading o inversiones (por ejemplo, junto con la skill 
 - Contenido educativo, no recomendaciones de compra/venta de un activo concreto.
 - Nunca prometas ganancias ni muestres resultados sin contexto de riesgo.
 - Incluye un aviso breve: "Contenido educativo. No es asesoría financiera. Operar conlleva riesgo de pérdida."
+- Todo resultado de las cuentas de práctica lleva la etiqueta SIMULACIÓN. Nada de capturas triunfalistas.
 - Evita frases como "dinero fácil", "ganancia garantizada" o "hazte rico".
 
 ## 8. Revisión final (checklist)
@@ -86,3 +87,9 @@ Antes de entregar, verifica:
 - [ ] Ortografía y tono coherentes.
 - [ ] Sin promesas engañosas ni datos inventados.
 - [ ] Hashtags relevantes (3–8).
+
+## Reglas comunes del equipo (todas las skills)
+- Primero proteger el dinero de Julio, luego evitar errores, luego simplificar.
+- No inventar datos: si falta uno, escribir "sin dato".
+- Dar como máximo 3 acciones concretas, la más importante primero.
+- Nada se envía, se paga, se postula ni se borra sin el sí de Julio.

@@ -12,21 +12,9 @@ Si alguna IA no responde (sin saldo, saturada), se indica y se sigue con las dem
 import argparse
 import json
 import os
-import ssl
 import sys
-import urllib.error
-import urllib.request
 
-# Revisores: nombre, URL (formato compatible con OpenAI), modelos a probar en orden.
-# El proxy de la sesión inyecta las llaves; "dummy" solo rellena el encabezado.
-REVISORES = [
-    ("ChatGPT", "https://api.openai.com/v1/chat/completions",
-     ["gpt-5.4-mini", "gpt-4.1-mini"]),
-    ("Gemini", "https://generativelanguage.googleapis.com/v1beta/openai/chat/completions",
-     ["gemini-flash-lite-latest", "gemini-flash-latest"]),
-    ("Perplexity", "https://api.perplexity.ai/chat/completions", ["sonar"]),
-    ("Grok", "https://api.x.ai/v1/chat/completions", ["grok-4-fast", "grok-3-mini"]),
-]
+from equipo import EQUIPO, preguntar_todas  # todas las IAs del equipo
 
 INSTRUCCIONES = """Eres un revisor estricto. Otra IA (Claude) escribió una respuesta para un usuario
 llamado Julio, que no es técnico y tiene poco tiempo. Revísala con estos criterios:
@@ -41,30 +29,6 @@ Responde SOLO en JSON con esta forma:
  "respuesta_corregida": "versión mejorada, o vacío si está bien"}"""
 
 
-def contexto_ssl():
-    for ruta in (os.environ.get("SSL_CERT_FILE"), "/root/.ccr/ca-bundle.crt"):
-        if ruta and os.path.exists(ruta):
-            return ssl.create_default_context(cafile=ruta)
-    return ssl.create_default_context()
-
-
-def preguntar(url, modelo, pregunta, respuesta):
-    cuerpo = {
-        "model": modelo,
-        "messages": [
-            {"role": "system", "content": INSTRUCCIONES},
-            {"role": "user", "content": f"PREGUNTA DE JULIO:\n{pregunta}\n\nRESPUESTA DE CLAUDE:\n{respuesta}"},
-        ],
-    }
-    req = urllib.request.Request(
-        url, data=json.dumps(cuerpo).encode(),
-        headers={"Content-Type": "application/json", "Authorization": "Bearer dummy"},
-    )
-    with urllib.request.urlopen(req, timeout=90, context=contexto_ssl()) as r:
-        datos = json.load(r)
-    return datos["choices"][0]["message"]["content"]
-
-
 def limpiar_json(texto):
     texto = texto.strip()
     if texto.startswith("```"):
@@ -75,26 +39,18 @@ def limpiar_json(texto):
 
 
 def revisar(pregunta, respuesta):
+    usuario = f"PREGUNTA DE JULIO:\n{pregunta}\n\nRESPUESTA DE CLAUDE:\n{respuesta}"
     resultados = []
-    for nombre, url, modelos in REVISORES:
-        fallo = None
-        for modelo in modelos:
-            try:
-                texto = preguntar(url, modelo, pregunta, respuesta)
-                try:
-                    res = limpiar_json(texto)
-                except ValueError:
-                    res = {"veredicto": "?", "texto": texto}
-                res.update(revisor=nombre, modelo=modelo)
-                resultados.append(res)
-                fallo = None
-                break
-            except urllib.error.HTTPError as e:
-                fallo = f"HTTP {e.code}: {e.read()[:150].decode(errors='ignore')}"
-            except Exception as e:  # red, tiempo de espera, formato
-                fallo = str(e)[:150]
-        if fallo:
-            resultados.append({"revisor": nombre, "veredicto": "NO DISPONIBLE", "motivo": fallo})
+    for r in preguntar_todas(INSTRUCCIONES, usuario):
+        if not r["texto"]:
+            resultados.append({"revisor": r["ia"], "veredicto": "NO DISPONIBLE", "motivo": r["no_disponible"]})
+            continue
+        try:
+            res = limpiar_json(r["texto"])
+        except ValueError:
+            res = {"veredicto": "?", "texto": r["texto"]}
+        res.update(revisor=r["ia"], modelo=r["modelo"])
+        resultados.append(res)
     return resultados
 
 

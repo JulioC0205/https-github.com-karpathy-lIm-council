@@ -1,0 +1,148 @@
+{
+ "fecha": "2026-12-11",
+ "regla_pasa": "Sharpe mayor y caída menor que comprar y mantener en 2019-hoy",
+ "probadas_en_diseno": 15,
+ "preregistradas": [
+  {
+   "nombre": "Tendencia con reentrada en sobreventa",
+   "idea": "Mantener exposición en tendencia alcista, comprar caídas cortas con RSI bajo",
+   "filtros": [
+    {
+     "tipo": "cruce",
+     "rapida": 50,
+     "lenta": 200
+    },
+    {
+     "tipo": "rsi_rebote",
+     "n": 2,
+     "compra": 10,
+     "venta": 70
+    }
+   ],
+   "autor": "Qwen",
+   "diseno": {
+    "anual": 0.0939,
+    "caida": -0.2211,
+    "sharpe": 0.596,
+    "cambios": 502,
+    "tiempo_invertido": 0.163,
+    "mil_se_vuelven": 13490
+   }
+  },
+  {
+   "nombre": "Tendencia con media móvil",
+   "idea": "Mantener exposición al índice cuando está sobre su media móvil y reducirla cuando cae bajo ella",
+   "filtros": [
+    {
+     "tipo": "cruce",
+     "rapida": 50,
+     "lenta": 200
+    }
+   ],
+   "autor": "Llama",
+   "diseno": {
+    "anual": 0.1327,
+    "caida": -0.3574,
+    "sharpe": 0.589,
+    "cambios": 37,
+    "tiempo_invertido": 0.747,
+    "mil_se_vuelven": 37083
+   }
+  },
+  {
+   "nombre": "Momentum de serie temporal",
+   "idea": "Invertir cuando el Nasdaq-100 tiene una rentabilidad positiva en los últimos 252 días.",
+   "filtros": [
+    {
+     "tipo": "momentum",
+     "n": 252
+    }
+   ],
+   "autor": "Kimi",
+   "diseno": {
+    "anual": 0.1331,
+    "caida": -0.4212,
+    "sharpe": 0.576,
+    "cambios": 99,
+    "tiempo_invertido": 0.825,
+    "mil_se_vuelven": 37450
+   }
+  },
+  {
+   "nombre": "Momentum de serie temporal",
+   "idea": "Señal según el rendimiento pasado del propio índice",
+   "filtros": [
+    {
+     "tipo": "momentum",
+     "n": 252
+    }
+   ],
+   "autor": "Llama",
+   "diseno": {
+    "anual": 0.1331,
+    "caida": -0.4212,
+    "sharpe": 0.576,
+    "cambios": 99,
+    "tiempo_invertido": 0.825,
+    "mil_se_vuelven": 37450
+   }
+  },
+  {
+   "nombre": "Momentum con filtro de volatilidad baja",
+   "idea": "Seguir tendencia alcista solo si el mercado no está en estrés extremo",
+   "filtros": [
+    {
+     "tipo": "momentum",
+     "n": 252
+    },
+    {
+     "tipo": "vix_bajo",
+     "nivel": 30
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.15,
+    "n": 20
+   },
+   "autor": "Qwen",
+   "diseno": {
+    "anual": 0.0893,
+    "caida": -0.2571,
+    "sharpe": 0.507,
+    "cambios": 691,
+    "tiempo_invertido": 0.637,
+    "mil_se_vuelven": 11939
+   }
+  },
+  {
+   "nombre": "Momentum 12 meses con confirmación de cruce",
+   "idea": "Exigir rentabilidad positiva a 12 meses y media rápida (50) por encima de la lenta (200), con escala de volatilidad al 18 %, para entrar solo en tendencias de momentum confirmadas y suavizar los sustos.",
+   "filtros": [
+    {
+     "tipo": "momentum",
+     "n": 252
+    },
+    {
+     "tipo": "cruce",
+     "rapida": 50,
+     "lenta": 200
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.18,
+    "n": 20
+   },
+   "autor": "DeepSeek",
+   "diseno": {
+    "anual": 0.0896,
+    "caida": -0.2381,
+    "sharpe": 0.486,
+    "cambios": 451,
+    "tiempo_invertido": 0.611,
+    "mil_se_vuelven": 12050
+   }
+  }
+ ]
+}
