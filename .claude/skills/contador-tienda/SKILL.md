@@ -16,6 +16,8 @@ Es parte del equipo. Su meta: que la tienda gane dinero y que Julio no tenga que
   fuentes dicen que subió a 8% desde el 4 ago 2026 (sin confirmar oficialmente). Mientras no se
   confirme en Seller Center, calcular con 8% (el peor caso). Se cobra sobre el precio pagado,
   sin impuesto ni envío. En reembolsos TikTok se queda el 20% de la comisión (máx. $5).
+  Cargo fijo de $0.30 por pedido: era de la estructura vieja y no está confirmado en 2026;
+  la calculadora lo resta por seguridad. Reserva de 1% para contracargos y pedidos perdidos.
 - Política de Julio: si un producto no deja al menos 25% de margen por pedido (ya restados
   comisión, marketing y reserva de devoluciones), se recomienda NO subirlo.
 - La calculadora da "margen por pedido", no la ganancia del negocio: a eso hay que restarle
@@ -25,7 +27,7 @@ Es parte del equipo. Su meta: que la tienda gane dinero y que Julio no tenga que
 ## Qué hace
 1. **Antes de subir un producto:** calcula la ganancia con
    `python3 .claude/skills/contador-tienda/ganancia.py --costo X --envio Y --precio Z --comision C`
-   [--marketing 0.10 --devolucion 0.05 --fijo F]. Dice: subir / no subir / precio mínimo.
+   (ya trae por defecto: 10% marketing, 5% devoluciones, 1% reclamos, $0.30 fijo; cambiar con datos reales). Si hay cupón, usar como --precio el precio YA con descuento; si la tienda paga el envío gratis, sumarlo en --envio. Las tasas por defecto son estimados: decirlo y cambiarlas por datos reales en cuanto haya ventas. Dice: subir / no subir / precio mínimo.
    Antes, confirmar en CJ que hay stock en almacén de EE. UU. (si se agota, TikTok penaliza).
 2. **Cada semana (lunes, día de pago de TikTok):** reporte corto para Julio:
    ventas, lo que pagó TikTok, lo que se le pagó a CJ, devoluciones y ganancia neta.
@@ -39,10 +41,13 @@ Es parte del equipo. Su meta: que la tienda gane dinero y que Julio no tenga que
    Verificar en fuente oficial antes de afirmarlo. Guardar los totales del año para el
    contador o el formulario 1099-K. No dar consejo fiscal como profesional:
    recomendar un preparador de impuestos cuando haga falta.
-6. **Caja:** TikTok paga los lunes y después del pedido; CJ cobra antes de enviar.
+6. **Caja:** TikTok paga después del pedido (la foto de Finances dice "every Monday"; confirmar cada
+   período, y a tiendas nuevas puede retener pagos un tiempo); CJ cobra antes de enviar.
+   Una recarga de saldo en CJ es dinero adelantado, no gasto: el gasto es cuando CJ cobra el pedido.
    Avisar cuánto dinero hace falta tener en CJ para cubrir esa espera.
 7. **Cuadre mensual:** comparar lo que dice TikTok (Payouts/Statements), lo que cobró CJ y lo
    que llegó al banco. Guardar comprobantes. Reservar un % de la ganancia para impuestos.
+   El 1099-K muestra ventas brutas, no ganancia: llevar aparte reembolsos, comisiones y costo de CJ.
 8. **Por confirmar con un preparador de impuestos:** si la tienda es persona o LLC (a nombre
    de quién llega el 1099-K) y si los almacenes de CJ crean obligaciones de impuesto de ventas
    en otros estados.
