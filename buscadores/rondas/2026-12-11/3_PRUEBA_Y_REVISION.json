@@ -1,0 +1,209 @@
+{
+ "base_prueba": {
+  "anual": 0.1949,
+  "caida": -0.3556,
+  "sharpe": 0.736,
+  "cambios": 0,
+  "tiempo_invertido": 1.0,
+  "mil_se_vuelven": 4104
+ },
+ "resultados": [
+  {
+   "nombre": "Tendencia con reentrada en sobreventa",
+   "idea": "Mantener exposición en tendencia alcista, comprar caídas cortas con RSI bajo",
+   "filtros": [
+    {
+     "tipo": "cruce",
+     "rapida": 50,
+     "lenta": 200
+    },
+    {
+     "tipo": "rsi_rebote",
+     "n": 2,
+     "compra": 10,
+     "venta": 70
+    }
+   ],
+   "autor": "Qwen",
+   "diseno": {
+    "anual": 0.0939,
+    "caida": -0.2211,
+    "sharpe": 0.596,
+    "cambios": 502,
+    "tiempo_invertido": 0.163,
+    "mil_se_vuelven": 13490
+   },
+   "prueba": {
+    "anual": 0.072,
+    "caida": -0.1646,
+    "sharpe": 0.371,
+    "cambios": 136,
+    "tiempo_invertido": 0.156,
+    "mil_se_vuelven": 1735
+   },
+   "pasa": false
+  },
+  {
+   "nombre": "Tendencia con media móvil",
+   "idea": "Mantener exposición al índice cuando está sobre su media móvil y reducirla cuando cae bajo ella",
+   "filtros": [
+    {
+     "tipo": "cruce",
+     "rapida": 50,
+     "lenta": 200
+    }
+   ],
+   "autor": "Llama",
+   "diseno": {
+    "anual": 0.1327,
+    "caida": -0.3574,
+    "sharpe": 0.589,
+    "cambios": 37,
+    "tiempo_invertido": 0.747,
+    "mil_se_vuelven": 37083
+   },
+   "prueba": {
+    "anual": 0.1698,
+    "caida": -0.2803,
+    "sharpe": 0.715,
+    "cambios": 7,
+    "tiempo_invertido": 0.807,
+    "mil_se_vuelven": 3466
+   },
+   "pasa": false
+  },
+  {
+   "nombre": "Momentum de serie temporal",
+   "idea": "Invertir cuando el Nasdaq-100 tiene una rentabilidad positiva en los últimos 252 días.",
+   "filtros": [
+    {
+     "tipo": "momentum",
+     "n": 252
+    }
+   ],
+   "autor": "Kimi",
+   "diseno": {
+    "anual": 0.1331,
+    "caida": -0.4212,
+    "sharpe": 0.576,
+    "cambios": 99,
+    "tiempo_invertido": 0.825,
+    "mil_se_vuelven": 37450
+   },
+   "prueba": {
+    "anual": 0.1229,
+    "caida": -0.3305,
+    "sharpe": 0.527,
+    "cambios": 29,
+    "tiempo_invertido": 0.852,
+    "mil_se_vuelven": 2508
+   },
+   "pasa": false
+  },
+  {
+   "nombre": "Momentum de serie temporal",
+   "idea": "Señal según el rendimiento pasado del propio índice",
+   "filtros": [
+    {
+     "tipo": "momentum",
+     "n": 252
+    }
+   ],
+   "autor": "Llama",
+   "diseno": {
+    "anual": 0.1331,
+    "caida": -0.4212,
+    "sharpe": 0.576,
+    "cambios": 99,
+    "tiempo_invertido": 0.825,
+    "mil_se_vuelven": 37450
+   },
+   "prueba": {
+    "anual": 0.1229,
+    "caida": -0.3305,
+    "sharpe": 0.527,
+    "cambios": 29,
+    "tiempo_invertido": 0.852,
+    "mil_se_vuelven": 2508
+   },
+   "pasa": false
+  },
+  {
+   "nombre": "Momentum con filtro de volatilidad baja",
+   "idea": "Seguir tendencia alcista solo si el mercado no está en estrés extremo",
+   "filtros": [
+    {
+     "tipo": "momentum",
+     "n": 252
+    },
+    {
+     "tipo": "vix_bajo",
+     "nivel": 30
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.15,
+    "n": 20
+   },
+   "autor": "Qwen",
+   "diseno": {
+    "anual": 0.0893,
+    "caida": -0.2571,
+    "sharpe": 0.507,
+    "cambios": 691,
+    "tiempo_invertido": 0.637,
+    "mil_se_vuelven": 11939
+   },
+   "prueba": {
+    "anual": 0.1016,
+    "caida": -0.1659,
+    "sharpe": 0.581,
+    "cambios": 218,
+    "tiempo_invertido": 0.654,
+    "mil_se_vuelven": 2154
+   },
+   "pasa": false
+  },
+  {
+   "nombre": "Momentum 12 meses con confirmación de cruce",
+   "idea": "Exigir rentabilidad positiva a 12 meses y media rápida (50) por encima de la lenta (200), con escala de volatilidad al 18 %, para entrar solo en tendencias de momentum confirmadas y suavizar los sustos.",
+   "filtros": [
+    {
+     "tipo": "momentum",
+     "n": 252
+    },
+    {
+     "tipo": "cruce",
+     "rapida": 50,
+     "lenta": 200
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.18,
+    "n": 20
+   },
+   "autor": "DeepSeek",
+   "diseno": {
+    "anual": 0.0896,
+    "caida": -0.2381,
+    "sharpe": 0.486,
+    "cambios": 451,
+    "tiempo_invertido": 0.611,
+    "mil_se_vuelven": 12050
+   },
+   "prueba": {
+    "anual": 0.1104,
+    "caida": -0.1843,
+    "sharpe": 0.58,
+    "cambios": 134,
+    "tiempo_invertido": 0.694,
+    "mil_se_vuelven": 2294
+   },
+   "pasa": false
+  }
+ ],
+ "probadas_en_diseno": 15,
+ "escéptico": "**Análisis escéptico:**\n\nSe probaron 15 estrategias en diseño y solo 6 aparecen. Eso indica sobreajuste fuerte: se buscaron combinaciones hasta encontrar las que parecían buenas en la muestra de entrenamiento. Todas fallan en la prueba (out-of-sample), con rentabilidades y Sharpe claramente peores.\n\nVarias estrategias generan 500-691 cambios (ej. “Tendencia con reentrada” y “Momentum con filtro de volatilidad”). En cuenta real, los costes de transacción las destrozarían. Además, dos estrategias son idénticas (momentum 252 días), lo que sugiere cherry-picking.\n\nNinguna muestra robustez. Los periodos favorables (probablemente alcistas largos) inflan los resultados de diseño. La base ya tiene una caída del -35 %, y las estrategias no mejoran consistentemente ese riesgo.\n\n**Conclusión:** Ninguna merece pasar a cuenta de práctica. Todas parecen producto de optimización excesiva y suerte en el periodo de prueba."
+}

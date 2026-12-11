@@ -1,0 +1,283 @@
+[
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Tendencia defensiva 200d con VIX",
+  "autor": "ChatGPT",
+  "filtros": [
+   {
+    "tipo": "media",
+    "n": 200
+   },
+   {
+    "tipo": "vix_bajo",
+    "nivel": 30
+   }
+  ],
+  "escala": {
+   "tipo": "vol_objetivo",
+   "objetivo": 0.15,
+   "n": 20
+  },
+  "sharpe_diseno": 0.384
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Cruce 50/200 con confirmación de momentum",
+  "autor": "ChatGPT",
+  "filtros": [
+   {
+    "tipo": "cruce",
+    "rapida": 50,
+    "lenta": 200
+   },
+   {
+    "tipo": "momentum",
+    "n": 252
+   }
+  ],
+  "escala": {
+   "tipo": "vol_objetivo",
+   "objetivo": 0.12,
+   "n": 20
+  },
+  "sharpe_diseno": 0.449
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Ruptura de 55 días filtrada por tendencia",
+  "autor": "ChatGPT",
+  "filtros": [
+   {
+    "tipo": "ruptura",
+    "entrada": 55,
+    "salida": 20
+   },
+   {
+    "tipo": "media",
+    "n": 200
+   },
+   {
+    "tipo": "vix_bajo",
+    "nivel": 30
+   }
+  ],
+  "escala": {
+   "tipo": "vol_objetivo",
+   "objetivo": 0.12,
+   "n": 20
+  },
+  "sharpe_diseno": 0.253
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Tendencia 200 con volatilidad objetivo",
+  "autor": "DeepSeek",
+  "filtros": [
+   {
+    "tipo": "media",
+    "n": 200
+   }
+  ],
+  "escala": {
+   "tipo": "vol_objetivo",
+   "objetivo": 0.15,
+   "n": 20
+  },
+  "sharpe_diseno": 0.446
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Momentum 12 meses con confirmación de cruce",
+  "autor": "DeepSeek",
+  "filtros": [
+   {
+    "tipo": "momentum",
+    "n": 252
+   },
+   {
+    "tipo": "cruce",
+    "rapida": 50,
+    "lenta": 200
+   }
+  ],
+  "escala": {
+   "tipo": "vol_objetivo",
+   "objetivo": 0.18,
+   "n": 20
+  },
+  "sharpe_diseno": 0.486
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Ruptura 55/20 con filtro VIX",
+  "autor": "DeepSeek",
+  "filtros": [
+   {
+    "tipo": "ruptura",
+    "entrada": 55,
+    "salida": 20
+   },
+   {
+    "tipo": "vix_bajo",
+    "nivel": 35
+   }
+  ],
+  "escala": {
+   "tipo": "vol_objetivo",
+   "objetivo": 0.15,
+   "n": 20
+  },
+  "sharpe_diseno": 0.356
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Tendencia con reentrada en sobreventa",
+  "autor": "Qwen",
+  "filtros": [
+   {
+    "tipo": "cruce",
+    "rapida": 50,
+    "lenta": 200
+   },
+   {
+    "tipo": "rsi_rebote",
+    "n": 2,
+    "compra": 10,
+    "venta": 70
+   }
+  ],
+  "escala": null,
+  "sharpe_diseno": 0.596
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Momentum con filtro de volatilidad baja",
+  "autor": "Qwen",
+  "filtros": [
+   {
+    "tipo": "momentum",
+    "n": 252
+   },
+   {
+    "tipo": "vix_bajo",
+    "nivel": 30
+   }
+  ],
+  "escala": {
+   "tipo": "vol_objetivo",
+   "objetivo": 0.15,
+   "n": 20
+  },
+  "sharpe_diseno": 0.507
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Reversión técnica en tendencia alcista",
+  "autor": "Qwen",
+  "filtros": [
+   {
+    "tipo": "media",
+    "n": 200
+   },
+   {
+    "tipo": "rsi_rebote",
+    "n": 2,
+    "compra": 10,
+    "venta": 70
+   }
+  ],
+  "escala": {
+   "tipo": "vol_objetivo",
+   "objetivo": 0.15,
+   "n": 20
+  },
+  "sharpe_diseno": 0.418
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Tendencia con media móvil",
+  "autor": "Kimi",
+  "filtros": [
+   {
+    "tipo": "media",
+    "n": 200
+   }
+  ],
+  "escala": null,
+  "sharpe_diseno": 0.442
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Momentum de serie temporal",
+  "autor": "Kimi",
+  "filtros": [
+   {
+    "tipo": "momentum",
+    "n": 252
+   }
+  ],
+  "escala": null,
+  "sharpe_diseno": 0.576
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Escalado por volatilidad",
+  "autor": "Kimi",
+  "filtros": [
+   {
+    "tipo": "media",
+    "n": 200
+   }
+  ],
+  "escala": {
+   "tipo": "vol_objetivo",
+   "objetivo": 0.15,
+   "n": 20
+  },
+  "sharpe_diseno": 0.446
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Tendencia con media móvil",
+  "autor": "Llama",
+  "filtros": [
+   {
+    "tipo": "cruce",
+    "rapida": 50,
+    "lenta": 200
+   }
+  ],
+  "escala": null,
+  "sharpe_diseno": 0.589
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Momentum de serie temporal",
+  "autor": "Llama",
+  "filtros": [
+   {
+    "tipo": "momentum",
+    "n": 252
+   }
+  ],
+  "escala": null,
+  "sharpe_diseno": 0.576
+ },
+ {
+  "ronda": "2026-12-11",
+  "nombre": "Escalado por volatilidad",
+  "autor": "Llama",
+  "filtros": [
+   {
+    "tipo": "vix_bajo",
+    "nivel": 30
+   }
+  ],
+  "escala": {
+   "tipo": "vol_objetivo",
+   "objetivo": 0.15,
+   "n": 20
+  },
+  "sharpe_diseno": 0.407
+ }
+]

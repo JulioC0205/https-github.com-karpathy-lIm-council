@@ -1,0 +1,396 @@
+{
+ "fallos": {
+  "Gemini": "HTTP 503: [{\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try "
+ },
+ "base_diseno": {
+  "anual": 0.1221,
+  "caida": -0.829,
+  "sharpe": 0.459,
+  "cambios": 0,
+  "tiempo_invertido": 1.0,
+  "mil_se_vuelven": 28279
+ },
+ "estrategias": [
+  {
+   "nombre": "Tendencia defensiva 200d con VIX",
+   "idea": "Seguir la tendencia principal del Nasdaq-100 y cortar exposición en mercados débiles o con estrés alto para buscar caídas menores.",
+   "filtros": [
+    {
+     "tipo": "media",
+     "n": 200
+    },
+    {
+     "tipo": "vix_bajo",
+     "nivel": 30
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.15,
+    "n": 20
+   },
+   "autor": "ChatGPT",
+   "diseno": {
+    "anual": 0.0698,
+    "caida": -0.263,
+    "sharpe": 0.384,
+    "cambios": 726,
+    "tiempo_invertido": 0.582,
+    "mil_se_vuelven": 7078
+   }
+  },
+  {
+   "nombre": "Cruce 50/200 con confirmación de momentum",
+   "idea": "Entrar solo cuando la tendencia intermedia y la fuerza de 12 meses apuntan en la misma dirección para priorizar consistencia.",
+   "filtros": [
+    {
+     "tipo": "cruce",
+     "rapida": 50,
+     "lenta": 200
+    },
+    {
+     "tipo": "momentum",
+     "n": 252
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.12,
+    "n": 20
+   },
+   "autor": "ChatGPT",
+   "diseno": {
+    "anual": 0.0717,
+    "caida": -0.192,
+    "sharpe": 0.449,
+    "cambios": 594,
+    "tiempo_invertido": 0.485,
+    "mil_se_vuelven": 7457
+   }
+  },
+  {
+   "nombre": "Ruptura de 55 días filtrada por tendencia",
+   "idea": "Capturar tramos alcistas persistentes con una ruptura tipo trend-following y salida más rápida cuando el mercado se deteriora.",
+   "filtros": [
+    {
+     "tipo": "ruptura",
+     "entrada": 55,
+     "salida": 20
+    },
+    {
+     "tipo": "media",
+     "n": 200
+    },
+    {
+     "tipo": "vix_bajo",
+     "nivel": 30
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.12,
+    "n": 20
+   },
+   "autor": "ChatGPT",
+   "diseno": {
+    "anual": 0.0459,
+    "caida": -0.1522,
+    "sharpe": 0.253,
+    "cambios": 549,
+    "tiempo_invertido": 0.338,
+    "mil_se_vuelven": 3674
+   }
+  },
+  {
+   "nombre": "Tendencia 200 con volatilidad objetivo",
+   "idea": "Seguir el Nasdaq-100 solo cuando cotiza sobre su media de 200 sesiones y recortar exposición cuando la volatilidad reciente supera el 15 %, para capturar la tendencia alcista con caídas contenidas.",
+   "filtros": [
+    {
+     "tipo": "media",
+     "n": 200
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.15,
+    "n": 20
+   },
+   "autor": "DeepSeek",
+   "diseno": {
+    "anual": 0.0788,
+    "caida": -0.2216,
+    "sharpe": 0.446,
+    "cambios": 706,
+    "tiempo_invertido": 0.592,
+    "mil_se_vuelven": 9016
+   }
+  },
+  {
+   "nombre": "Momentum 12 meses con confirmación de cruce",
+   "idea": "Exigir rentabilidad positiva a 12 meses y media rápida (50) por encima de la lenta (200), con escala de volatilidad al 18 %, para entrar solo en tendencias de momentum confirmadas y suavizar los sustos.",
+   "filtros": [
+    {
+     "tipo": "momentum",
+     "n": 252
+    },
+    {
+     "tipo": "cruce",
+     "rapida": 50,
+     "lenta": 200
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.18,
+    "n": 20
+   },
+   "autor": "DeepSeek",
+   "diseno": {
+    "anual": 0.0896,
+    "caida": -0.2381,
+    "sharpe": 0.486,
+    "cambios": 451,
+    "tiempo_invertido": 0.611,
+    "mil_se_vuelven": 12050
+   }
+  },
+  {
+   "nombre": "Ruptura 55/20 con filtro VIX",
+   "idea": "Comprar en máximos de 55 sesiones y salir en mínimos de 20, evitando operar con VIX por encima de 35 y ajustando el tamaño por volatilidad objetivo del 15 %, para reducir la exposición en pánicos.",
+   "filtros": [
+    {
+     "tipo": "ruptura",
+     "entrada": 55,
+     "salida": 20
+    },
+    {
+     "tipo": "vix_bajo",
+     "nivel": 35
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.15,
+    "n": 20
+   },
+   "autor": "DeepSeek",
+   "diseno": {
+    "anual": 0.0596,
+    "caida": -0.1556,
+    "sharpe": 0.356,
+    "cambios": 449,
+    "tiempo_invertido": 0.398,
+    "mil_se_vuelven": 5357
+   }
+  },
+  {
+   "nombre": "Tendencia con reentrada en sobreventa",
+   "idea": "Mantener exposición en tendencia alcista, comprar caídas cortas con RSI bajo",
+   "filtros": [
+    {
+     "tipo": "cruce",
+     "rapida": 50,
+     "lenta": 200
+    },
+    {
+     "tipo": "rsi_rebote",
+     "n": 2,
+     "compra": 10,
+     "venta": 70
+    }
+   ],
+   "autor": "Qwen",
+   "diseno": {
+    "anual": 0.0939,
+    "caida": -0.2211,
+    "sharpe": 0.596,
+    "cambios": 502,
+    "tiempo_invertido": 0.163,
+    "mil_se_vuelven": 13490
+   }
+  },
+  {
+   "nombre": "Momentum con filtro de volatilidad baja",
+   "idea": "Seguir tendencia alcista solo si el mercado no está en estrés extremo",
+   "filtros": [
+    {
+     "tipo": "momentum",
+     "n": 252
+    },
+    {
+     "tipo": "vix_bajo",
+     "nivel": 30
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.15,
+    "n": 20
+   },
+   "autor": "Qwen",
+   "diseno": {
+    "anual": 0.0893,
+    "caida": -0.2571,
+    "sharpe": 0.507,
+    "cambios": 691,
+    "tiempo_invertido": 0.637,
+    "mil_se_vuelven": 11939
+   }
+  },
+  {
+   "nombre": "Reversión técnica en tendencia alcista",
+   "idea": "Comprar caídas breves solo dentro de estructura alcista sostenida",
+   "filtros": [
+    {
+     "tipo": "media",
+     "n": 200
+    },
+    {
+     "tipo": "rsi_rebote",
+     "n": 2,
+     "compra": 10,
+     "venta": 70
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.15,
+    "n": 20
+   },
+   "autor": "Qwen",
+   "diseno": {
+    "anual": 0.054,
+    "caida": -0.1137,
+    "sharpe": 0.418,
+    "cambios": 577,
+    "tiempo_invertido": 0.109,
+    "mil_se_vuelven": 4590
+   }
+  },
+  {
+   "nombre": "Tendencia con media móvil",
+   "idea": "Mantener exposición cuando el Nasdaq-100 está sobre su media móvil de 200 días.",
+   "filtros": [
+    {
+     "tipo": "media",
+     "n": 200
+    }
+   ],
+   "autor": "Kimi",
+   "diseno": {
+    "anual": 0.0976,
+    "caida": -0.5923,
+    "sharpe": 0.442,
+    "cambios": 227,
+    "tiempo_invertido": 0.744,
+    "mil_se_vuelven": 14897
+   }
+  },
+  {
+   "nombre": "Momentum de serie temporal",
+   "idea": "Invertir cuando el Nasdaq-100 tiene una rentabilidad positiva en los últimos 252 días.",
+   "filtros": [
+    {
+     "tipo": "momentum",
+     "n": 252
+    }
+   ],
+   "autor": "Kimi",
+   "diseno": {
+    "anual": 0.1331,
+    "caida": -0.4212,
+    "sharpe": 0.576,
+    "cambios": 99,
+    "tiempo_invertido": 0.825,
+    "mil_se_vuelven": 37450
+   }
+  },
+  {
+   "nombre": "Escalado por volatilidad",
+   "idea": "Reducir la exposición cuando la volatilidad reciente supera el 15% anualizado.",
+   "filtros": [
+    {
+     "tipo": "media",
+     "n": 200
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.15,
+    "n": 20
+   },
+   "autor": "Kimi",
+   "diseno": {
+    "anual": 0.0788,
+    "caida": -0.2216,
+    "sharpe": 0.446,
+    "cambios": 706,
+    "tiempo_invertido": 0.592,
+    "mil_se_vuelven": 9016
+   }
+  },
+  {
+   "nombre": "Tendencia con media móvil",
+   "idea": "Mantener exposición al índice cuando está sobre su media móvil y reducirla cuando cae bajo ella",
+   "filtros": [
+    {
+     "tipo": "cruce",
+     "rapida": 50,
+     "lenta": 200
+    }
+   ],
+   "autor": "Llama",
+   "diseno": {
+    "anual": 0.1327,
+    "caida": -0.3574,
+    "sharpe": 0.589,
+    "cambios": 37,
+    "tiempo_invertido": 0.747,
+    "mil_se_vuelven": 37083
+   }
+  },
+  {
+   "nombre": "Momentum de serie temporal",
+   "idea": "Señal según el rendimiento pasado del propio índice",
+   "filtros": [
+    {
+     "tipo": "momentum",
+     "n": 252
+    }
+   ],
+   "autor": "Llama",
+   "diseno": {
+    "anual": 0.1331,
+    "caida": -0.4212,
+    "sharpe": 0.576,
+    "cambios": 99,
+    "tiempo_invertido": 0.825,
+    "mil_se_vuelven": 37450
+   }
+  },
+  {
+   "nombre": "Escalado por volatilidad",
+   "idea": "Reducir la exposición cuando aumenta la varianza realizada reciente y aumentarla cuando baja",
+   "filtros": [
+    {
+     "tipo": "vix_bajo",
+     "nivel": 30
+    }
+   ],
+   "escala": {
+    "tipo": "vol_objetivo",
+    "objetivo": 0.15,
+    "n": 20
+   },
+   "autor": "Llama",
+   "diseno": {
+    "anual": 0.078,
+    "caida": -0.5095,
+    "sharpe": 0.407,
+    "cambios": 737,
+    "tiempo_invertido": 0.7,
+    "mil_se_vuelven": 8836
+   }
+  }
+ ]
+}

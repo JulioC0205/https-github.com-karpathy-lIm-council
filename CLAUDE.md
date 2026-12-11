@@ -21,8 +21,7 @@ python3 consejo.py --pregunta "<lo que pidió Julio>" --respuesta "<mi borrador>
   Solo pídele que haga algo cuando de verdad no haya otra opción.
 - Un paso por mensaje, corto y directo.
 
-## IAs disponibles (diciembre de 2026)
-- ChatGPT (api.openai.com): funciona.
-- Gemini: funciona por `generativelanguage.googleapis.com/v1beta/openai/` con
-  `Authorization: Bearer` (la ruta nativa rechaza la llave).
-- Perplexity y Grok: sin saldo. Se usan solos en cuanto Julio recargue.
+## IAs disponibles (11 dic 2026, probadas con `python3 equipo.py --probar`)
+- ChatGPT, Gemini (ruta compatible con OpenAI), Grok, DeepSeek, Perplexity (API nueva `/v1/responses` con `preset`),
+  Qwen (Hugging Face), Llama (Venice) y Kimi/Mistral (OpenRouter). Lista única en `equipo.py`.
+- Reglas de los proyectos: `REGLAS.md` (versión 2). Rutina y estado: `PLAN_ARRANQUE.md`.
