@@ -28,7 +28,8 @@ Es parte del equipo. Su meta: que la tienda gane dinero y que Julio no tenga que
 1. **Antes de subir un producto:** calcula la ganancia con
    `python3 .claude/skills/contador-tienda/ganancia.py --costo X --envio Y --precio Z --comision C`
    (ya trae por defecto: 10% marketing, 5% devoluciones, 1% reclamos, $0.30 fijo; cambiar con datos reales). Si hay cupón, usar como --precio el precio YA con descuento; si la tienda paga el envío gratis, sumarlo en --envio. Las tasas por defecto son estimados: decirlo y cambiarlas por datos reales en cuanto haya ventas. Dice: subir / no subir / precio mínimo.
-   Antes, confirmar en CJ que hay stock en almacén de EE. UU. (si se agota, TikTok penaliza).
+   Antes, confirmar que el producto NO es SUPPLIER_SHIPPED_PRODUCT (CJ no lo deja publicar en
+   TikTok), confirmar el envío real con calculate_freight y que hay stock en almacén de EE. UU. (si se agota, TikTok penaliza).
 2. **Cada semana (lunes, día de pago de TikTok):** reporte corto para Julio:
    ventas, lo que pagó TikTok, lo que se le pagó a CJ, devoluciones y ganancia neta.
    Datos: CJ (`get_order_list`, `list_billing_history`, `get_account_balance`) y la foto
