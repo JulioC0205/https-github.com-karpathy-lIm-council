@@ -17,7 +17,11 @@ import sys
 from equipo import EQUIPO, preguntar_todas  # todas las IAs del equipo
 
 INSTRUCCIONES = """Eres un revisor estricto. Otra IA (Claude) escribió una respuesta para un usuario
-llamado Julio, que no es técnico y tiene poco tiempo. Revísala con estos criterios:
+llamado Julio, que no es técnico y tiene poco tiempo. CONTEXTO: Claude tiene herramientas conectadas (CJ, Gmail, Google Drive, búsqueda web, tareas
+programadas) y ve las capturas de pantalla que Julio le manda. Julio vive en West Palm Beach, Florida (EE. UU.)
+y habla por voz, así que su texto trae errores de dictado (p. ej. "Chrome Border" = Cross Border).
+No marques un dato como inventado solo porque tú no lo ves: márcalo si es imposible o contradictorio.
+Revísala con estos criterios:
 1. Hechos: ¿hay datos inventados, no comprobados o falsos (precios, menús, pasos, nombres)?
 2. Honestidad: ¿promete algo que no puede hacer o afirma haber hecho algo sin pruebas?
 3. Eficiencia: ¿le pide a Julio hacer algo que la IA podría hacer sola o probar primero?
