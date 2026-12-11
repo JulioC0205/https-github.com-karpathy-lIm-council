@@ -38,7 +38,8 @@ Lee también `LECCIONES.md` y la skill `contador-tienda` (ganancia mínima del 2
 - Solución según el soporte de CJ: crear en TikTok un almacén con la **dirección exacta del almacén de CJ**, copiada carácter por carácter (no aceptar la dirección "estandarizada" que sugiere TikTok). Después, en My CJ > Store Authorization > TikTok-US > Inventory Sync Settings, enlazarlo y pulsar "Sync and Save Now". El almacén Chino está desactivado; usar Ontario.
 - Almacén de CJ elegido: **US Ontario Warehouse** (id `57d5ba2de9904039af38f04948900fea`), que tiene los guantes (2447 unidades):
   1800 S. Archibald Ave.DOCK 1-10, Ontario, California 91761. Contacto ZHANGWEI, +1 626 550 6571.
-- **Estado:** el formulario de TikTok quedó con nombre, contacto, teléfono, dirección y ZIP escritos, pero **sin guardar**: faltaba elegir estado y ciudad en "Please select", y una lista de sugerencias de la dirección tapaba el campo. Siguiente paso: cerrar esa lista (Escape), elegir California > Ontario, NO marcar "Set as return address", guardar y luego reintentar publicar.
+- **Hecho (22:30 UTC):** almacén creado en TikTok: "CJ US Ontario Warehouse", **Warehouse ID 7718154640484501262**, con la dirección exacta de CJ (se eligió "Current address", no la sugerida). Estado/ciudad: California - Ontario. No es almacén de devoluciones.
+- **Siguiente paso:** reintentar `publish_product_async` de los guantes. Si sigue el error de almacén no enlazado, el enlace se hace en My CJ > Store Authorization > TikTok-US > Inventory Sync Settings (sitio web de CJ, entrar con Hyperbrowser o pedir a Julio), luego "Sync and Save Now".
 
 ## Producto listo para publicar
 - Guantes con calefacción USB, pid `2411260317241602700`. Variantes: Black `2411260317241602800`, Pink `2411260317241603000`.
