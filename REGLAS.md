@@ -4,6 +4,13 @@ Acordadas por el equipo de 8 IAs (ChatGPT, Gemini, Grok, DeepSeek, Perplexity, Q
 Llama, Kimi) con Claude como coordinadora. Detalle de cada opinión en `mesa_2026-12-11/`.
 Objetivo de siempre: **sobrevivir ganando**. Ninguna regla garantiza ganancias.
 
+## 0. REGLA FUNDAMENTAL (puesta por Julio, 11 dic 2026 — no se cambia)
+**Obtener rentabilidad a toda costa.** Es la regla principal de TODOS los proyectos de Julio.
+Todas las demás reglas existen para servirla: toda decisión, estrategia y cambio se juzga primero
+por si aumenta la ganancia neta (después de comisiones). Lo que no gana, se cambia o se quita.
+Nota del equipo: los frenos de riesgo se mantienen porque perder la cuenta acaba con toda
+rentabilidad futura; no limitan la ganancia, protegen el capital que la produce.
+
 ## 1. Riesgo (sustituye a la escalera del 1 % al 5 %)
 La escalera se quita: subir el riesgo tras una racha buena aumenta las caídas justo cuando la suerte cambia (6 de 8 IAs).
 - **Papel:** riesgo fijo del 1 % de la cuenta por operación.
